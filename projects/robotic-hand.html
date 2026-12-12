@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireless Gesture-Controlled Robotic Hand | Mouhameth Ba</title>
+  <meta name="description" content="Mouhameth Ba and Amna Ben Abdelkader built a flex-sensor glove that wirelessly controls five fingers on a 3D-printed hand.">
+  <meta property="og:title" content="Wireless Gesture-Controlled Robotic Hand">
+  <meta property="og:image" content="https://mouhamethba.com/projects/robotic-hand/tendon-diagram.png">
+  <meta property="og:type" content="article">
+  <style>
+    :root { color-scheme: dark; --bg: #101723; --ink: #f3f5f7; --muted: #c0cbd5; --link: #87dfec; --rule: #31404d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--link); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: .3rem; }
+    .wrap { width: min(calc(100% - 2.5rem), 71rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--rule); }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding-block: 1rem; }
+    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; }
+    nav a { color: var(--muted); font-size: .94rem; }
+    .hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(1.5rem, 4vw, 4.25rem); align-items: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
+    h1, h2, h3 { line-height: 1.14; text-wrap: balance; }
+    h1 { overflow-wrap: anywhere; font-size: clamp(2.05rem, 4.25vw, 3.9rem); letter-spacing: -.055em; margin: .7rem 0 1.1rem; }
+    .term { margin: 0; color: var(--link); font-size: .9rem; font-weight: 650; }
+    .intro { font-size: 1.14rem; }
+    .byline, figcaption { color: var(--muted); font-size: .92rem; }
+    figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; }
+    .diagram { width: min(100%, 29rem); justify-self: center; }
+    .diagram img { border-radius: .65rem; }
+    .diagram figcaption { text-align: center; }
+    .results { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .results div { border-left: 2px solid var(--link); padding-left: 1rem; }
+    dt { font-size: .96rem; color: var(--muted); }
+    dd { font-size: 1.6rem; line-height: 1.4; font-weight: 650; margin: .15rem 0 0; }
+    #bench { scroll-margin-top: 1rem; }
+    .comparison { max-width: 38rem; margin-top: 1.45rem; }
+    .row { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) 2rem; gap: .7rem; align-items: center; margin-block: .6rem; }
+    .track { background: #283846; }
+    .bar { display: block; height: .9rem; background: var(--link); }
+    .bar.original { background: #ffb25b; }
+    .bar.filtered { width: 2.27273%; min-width: 2px; }
+    .row strong { text-align: right; font-variant-numeric: tabular-nums; }
+    figcaption { margin-top: .55rem; }
+    .report { display: inline-block; padding: .65rem 1.05rem; margin-top: .3rem; color: #0c1a20; background: var(--link); font-weight: 700; border-radius: .28rem; text-decoration: none; }
+    .report:hover { background: #b4eef5; }
+    .section { border-top: 1px solid var(--rule); padding-block: 2.25rem; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 0 0 1.4rem; letter-spacing: -.025em; }
+    h3 { margin: 0 0 .55rem; color: var(--link); font-size: 1.13rem; }
+    .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .section p { margin: .4rem 0 1rem; max-width: 72ch; }
+    .results + p { margin-top: 1.6rem; }
+    .columns p { color: var(--muted); margin: 0; }
+    footer { padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--rule); }
+    @media (max-width: 48rem) { .hero, .columns, .results { grid-template-columns: minmax(0, 1fr); } .columns { gap: 1.35rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top wrap">
+      <a class="brand" href="../index.html">Mouhameth Ba</a>
+      <nav aria-label="Portfolio"><a href="../projects.html">Projects</a><a href="../bio.html">Bio</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="project-title">
+      <div>
+        <p class="term">University of Detroit Mercy · ELEE 4000 · Fall 2026</p>
+        <h1 id="project-title">Wireless Gesture-Controlled Robotic Hand</h1>
+        <p class="intro">Bend one finger in the glove and its counterpart curls on the 3D-printed hand. We built and tested all five fingers so each could follow its own sensor.</p>
+        <p class="byline">Mouhameth Ba and Amna Ben Abdelkader</p>
+        <a class="report" href="#bench">See the bench results ↓</a>
+      </div>
+      <figure class="diagram">
+        <img src="robotic-hand/tendon-diagram.png" width="800" height="800" alt="Schematic of five separate tendon paths, with the thumb in orange and the other fingers in teal">
+        <figcaption>Each servo pulls one tendon to curl one finger.</figcaption>
+      </figure>
+    </section>
+    <section class="section" aria-labelledby="how">
+      <h2 id="how">How a bend becomes motion</h2>
+      <div class="columns">
+        <div><h3>Read the glove</h3><p>Each flex sensor forms a voltage divider. The glove’s ESP32 averages 16 readings per finger and sends all five values together every 20 milliseconds.</p></div>
+        <div><h3>Check delivery</h3><p>The glove sends each ESP-NOW message twice. The receiver uses sequence numbers to discard duplicates and reports how many updates arrived.</p></div>
+        <div><h3>Pull the tendons</h3><p>Five MG996R servos share a separate 6 V supply. The receiver maps each bend to a pulse width, and the corresponding servo pulls the finger’s tendon.</p></div>
+      </div>
+    </section>
+    <section class="section" id="bench" aria-labelledby="bench-title">
+      <h2 id="bench-title">What we measured on the bench</h2>
+      <dl class="results">
+        <div><dt>Sensors with the glove flat</dt><dd>194–200 counts</dd></div>
+        <div><dt>Sensors at full bend</dt><dd>16–49 counts</dd></div>
+        <div><dt>Updates received at close range</dt><dd>≈ 50 of 50 per second</dd></div>
+      </dl>
+      <p>Across all five fingers, the sensor readings dropped as we bent the glove. We used that change to control how far each finger curled. During the close-range radio test, the glove also received 9 to 10 of the 10 status messages the hand sent each second.</p>
+    </section>
+    <section class="section" aria-labelledby="home">
+      <h2 id="home">Getting the fingers back home</h2>
+      <p>On the bench, a finger sometimes kept buzzing after we straightened the glove. We compared its sensor reading, its commanded pulse width, and the motion we could see. A straight glove reading could drift, and each tendon reached its limit at a different servo position.</p>
+      <p>Our receiver learns the straight reading when we enable a finger. Each servo has its own open and closed limits. The code also ignores small changes at rest and checks for a missing sensor before enabling that finger.</p>
+    </section>
+    <section class="section" aria-labelledby="model">
+      <h2 id="model">What the timing model showed</h2>
+      <p>We modeled the receiver’s filtering and speed limit in MATLAB. In a simulated quick fist, the servo command reached 90% of its closing travel 0.24 seconds after the glove finished closing.</p>
+      <p>We also simulated holding a finger halfway closed. Ignoring changes smaller than 20 microseconds in the target pulse width reduced the number of servo command changes from 44 to 1.</p>
+      <figure class="comparison">
+        <div class="row"><span>Without deadband</span><span class="track" aria-hidden="true"><span class="bar original"></span></span><strong>44</strong></div>
+        <div class="row"><span>With deadband</span><span class="track" aria-hidden="true"><span class="bar filtered"></span></span><strong>1</strong></div>
+        <figcaption>Servo command changes during the simulated half-bend hold.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../projects.html">← All engineering projects</a></div></footer>
+</body>
+</html>
