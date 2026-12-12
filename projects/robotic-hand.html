@@ -6,7 +6,7 @@
   <title>Wireless Gesture-Controlled Robotic Hand | Mouhameth Ba</title>
   <meta name="description" content="Mouhameth Ba and Amna Ben Abdelkader built a flex-sensor glove that wirelessly controls five fingers on a 3D-printed hand.">
   <meta property="og:title" content="Wireless Gesture-Controlled Robotic Hand">
-  <meta property="og:image" content="https://mouhamethba.com/projects/robotic-hand/tendon-diagram.png">
+  <meta property="og:image" content="https://mouhamethba.com/projects/robotic-hand/hand-and-glove.webp">
   <meta property="og:type" content="article">
   <style>
     :root { color-scheme: dark; --bg: #101723; --ink: #f3f5f7; --muted: #c0cbd5; --link: #87dfec; --rule: #31404d; }
@@ -20,7 +20,9 @@
     .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
     nav { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; }
     nav a { color: var(--muted); font-size: .94rem; }
-    .hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(1.5rem, 4vw, 4.25rem); align-items: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
+    .hero, .calibration { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4vw, 4.25rem); align-items: center; }
+    .hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
     h1, h2, h3 { line-height: 1.14; text-wrap: balance; }
     h1 { overflow-wrap: anywhere; font-size: clamp(2.05rem, 4.25vw, 3.9rem); letter-spacing: -.055em; margin: .7rem 0 1.1rem; }
     .term { margin: 0; color: var(--link); font-size: .9rem; font-weight: 650; }
@@ -28,9 +30,11 @@
     .byline, figcaption { color: var(--muted); font-size: .92rem; }
     figure { margin: 0; }
     img { display: block; width: 100%; height: auto; }
-    .diagram { width: min(100%, 29rem); justify-self: center; }
-    .diagram img { border-radius: .65rem; }
-    .diagram figcaption { text-align: center; }
+    .calibration { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+    .diagram { width: min(100%, 22rem); justify-self: center; }
+    figure img { border-radius: .65rem; }
+    .response { max-width: 55rem; margin: 1.5rem 0 2rem; }
+    .response a { display: block; cursor: zoom-in; }
     .results { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
     .results div { border-left: 2px solid var(--link); padding-left: 1rem; }
     dt { font-size: .96rem; color: var(--muted); }
@@ -44,7 +48,7 @@
     .bar.filtered { width: 2.27273%; min-width: 2px; }
     .row strong { text-align: right; font-variant-numeric: tabular-nums; }
     figcaption { margin-top: .55rem; }
-    .report { display: inline-block; padding: .65rem 1.05rem; margin-top: .3rem; color: #0c1a20; background: var(--link); font-weight: 700; border-radius: .28rem; text-decoration: none; }
+    .report { display: inline-block; padding: .65rem 1.05rem; color: #0c1a20; background: var(--link); font-weight: 700; border-radius: .28rem; text-decoration: none; }
     .report:hover { background: #b4eef5; }
     .section { border-top: 1px solid var(--rule); padding-block: 2.25rem; }
     h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 0 0 1.4rem; letter-spacing: -.025em; }
@@ -54,7 +58,7 @@
     .results + p { margin-top: 1.6rem; }
     .columns p { color: var(--muted); margin: 0; }
     footer { padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--rule); }
-    @media (max-width: 48rem) { .hero, .columns, .results { grid-template-columns: minmax(0, 1fr); } .columns { gap: 1.35rem; } }
+    @media (max-width: 48rem) { .hero, .calibration, .columns, .results { grid-template-columns: minmax(0, 1fr); } .columns { gap: 1.35rem; } }
   </style>
 </head>
 <body>
@@ -71,11 +75,14 @@
         <h1 id="project-title">Wireless Gesture-Controlled Robotic Hand</h1>
         <p class="intro">Bend one finger in the glove and its counterpart curls on the 3D-printed hand. We built and tested all five fingers so each could follow its own sensor.</p>
         <p class="byline">Mouhameth Ba and Amna Ben Abdelkader</p>
-        <a class="report" href="#bench">See the bench results ↓</a>
+        <div class="actions">
+          <a class="report" href="robotic-hand/ELEE4000_Robotic_Hand_Final_Report.pptx" download>Download final presentation (.pptx)</a>
+          <a href="#bench">Bench results ↓</a>
+        </div>
       </div>
-      <figure class="diagram">
-        <img src="robotic-hand/tendon-diagram.png" width="800" height="800" alt="Schematic of five separate tendon paths, with the thumb in orange and the other fingers in teal">
-        <figcaption>Each servo pulls one tendon to curl one finger.</figcaption>
+      <figure>
+        <img src="robotic-hand/hand-and-glove.webp" width="1365" height="768" alt="A black glove fitted with flex sensors and an ESP32 beside the white 3D-printed hand on our lab bench">
+        <figcaption>The hand mirrors the glove as the thumb and index finger meet.</figcaption>
       </figure>
     </section>
     <section class="section" aria-labelledby="how">
@@ -95,14 +102,26 @@
       </dl>
       <p>Across all five fingers, the sensor readings dropped as we bent the glove. We used that change to control how far each finger curled. During the close-range radio test, the glove also received 9 to 10 of the 10 status messages the hand sent each second.</p>
     </section>
-    <section class="section" aria-labelledby="home">
-      <h2 id="home">Getting the fingers back home</h2>
-      <p>On the bench, a finger sometimes kept buzzing after we straightened the glove. We compared its sensor reading, its commanded pulse width, and the motion we could see. A straight glove reading could drift, and each tendon reached its limit at a different servo position.</p>
-      <p>Our receiver learns the straight reading when we enable a finger. Each servo has its own open and closed limits. The code also ignores small changes at rest and checks for a missing sensor before enabling that finger.</p>
+    <section class="section calibration" aria-labelledby="home">
+      <div>
+        <h2 id="home">Getting the fingers back home</h2>
+        <p>On the bench, the ring finger sometimes buzzed and stayed bent after we straightened the glove. We swapped servos and compared sensor readings and pulse widths with the motion we could see.</p>
+        <p>The sensor reading for a straight finger could drift, and each tendon reached its limit at a different servo position. We programmed the receiver to learn the straight reading each time we enabled a finger and gave each servo its own open and closed limits.</p>
+      </div>
+      <figure class="diagram">
+        <img loading="lazy" src="robotic-hand/tendon-diagram.png" width="800" height="800" alt="Schematic of five separate tendon paths, with the thumb in orange and the other fingers in teal">
+        <figcaption>Each servo pulls one tendon to curl one finger.</figcaption>
+      </figure>
     </section>
     <section class="section" aria-labelledby="model">
       <h2 id="model">What the timing model showed</h2>
       <p>We modeled the receiver’s filtering and speed limit in MATLAB. In a simulated quick fist, the servo command reached 90% of its closing travel 0.24 seconds after the glove finished closing.</p>
+      <figure class="response">
+        <a href="robotic-hand/modeled-response.webp" aria-label="Open the full-size MATLAB response plot">
+          <img loading="lazy" src="robotic-hand/modeled-response.webp" width="1220" height="576" alt="For a simulated fist, the final control code follows the glove more closely than the original Butterworth filter during both closing and opening.">
+        </a>
+        <figcaption>The gray line shows the simulated glove motion. The red line shows the final servo command.</figcaption>
+      </figure>
       <p>We also simulated holding a finger halfway closed. Ignoring changes smaller than 20 microseconds in the target pulse width reduced the number of servo command changes from 44 to 1.</p>
       <figure class="comparison">
         <div class="row"><span>Without deadband</span><span class="track" aria-hidden="true"><span class="bar original"></span></span><strong>44</strong></div>
