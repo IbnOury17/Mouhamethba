@@ -33,116 +33,97 @@
     box-sizing: border-box;
   }
 
-  /* Hero Video Background */
+  /* Engineering montage */
   .hero-section {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
+    background:
+      linear-gradient(#50deef08 1px, transparent 1px) center / 44px 44px,
+      linear-gradient(90deg, #50deef08 1px, transparent 1px) center / 44px 44px,
+      radial-gradient(ellipse at 78% 44%, #153c4b, #070d14 67%);
+    border-bottom: 1px solid #264354;
+    color: #f3f5f7;
+    font: 400 1rem/1.55 system-ui, sans-serif;
+    padding: clamp(6rem, 10vh, 9rem) 5vw clamp(3rem, 7vh, 6rem);
+  }
+  .hero-inner {
+    max-width: 1240px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5vw;
+  }
+  .hero-section .hero-title {
+    font: 750 clamp(2.65rem, 6.35vw, 5.6rem)/1.02 system-ui, sans-serif;
+    text-transform: none;
+    color: white;
+    letter-spacing: -.055em;
+    margin: 1.15rem 0 1.5rem;
+  }
+  .hero-title span { display: block; color: #50deef; font: inherit; }
+  .hero-fields {
+    color: #90e7ef;
+    font: 600 clamp(.75rem, 1vw, .9rem)/1.6 ui-monospace, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .065em;
+    margin: 0;
+  }
+  .hero-intro { color: #cedde7; max-width: 39ch; font-size: clamp(1.05rem, 1.45vw, 1.3rem); margin: 0 0 2rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .hero-actions a {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 48px;
+    padding: .7rem 1.2rem;
+    font-weight: 650;
+    background: #102531;
+    border: 1px solid #496071;
+    border-radius: .5rem;
   }
-
-  #hero-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
+  .hero-actions a:first-child { color: #070d14; background: #50deef; border-color: transparent; }
+  .hero-actions a:hover { background: #b4eef5; color: #070d14 !important; }
+  .hero-reel {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: #0d1a26;
+    border: 1px solid #356275;
+    border-radius: 1.2rem;
+    box-shadow: 0 1.2rem 4rem #0005;
+  }
+  #hero-video { width: 100%; height: auto; aspect-ratio: 1; display: block; object-fit: cover; }
+  .hero-reel figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem 1rem;
+    min-height: 4.1rem;
+    font-size: .92rem;
+  }
+  #reel-control {
+    background: #102531;
+    box-shadow: none;
+    border: 1px solid #496071;
+    border-radius: .45rem;
+    font: 600 .9rem/1.2 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    padding: .65rem .85rem;
+    min-height: 44px;
     height: auto;
-    transform: translate(-50%, -50%);
-    z-index: -2;
-    object-fit: cover;
+    width: auto;
   }
-
-  .hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, 
-      rgba(0, 0, 0, 0.85) 0%, 
-      rgba(15, 15, 15, 0.75) 50%, 
-      rgba(0, 0, 0, 0.9) 100%);
-    z-index: -1;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 2rem;
-    max-width: 1000px;
-  }
-
-  .hero-title {
-    font-size: 5rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 50%, #5bc0de 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 1rem;
-    animation: glow 3s ease-in-out infinite;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-  }
-
-  @keyframes glow {
-    0%, 100% { filter: drop-shadow(0 0 20px rgba(91, 192, 222, 0.5)); }
-    50% { filter: drop-shadow(0 0 40px rgba(46, 204, 113, 0.8)); }
-  }
-
-  .hero-subtitle {
-    font-size: 1.5rem;
-    color: #ccc;
-    margin-bottom: 2rem;
-    font-weight: 300;
-    letter-spacing: 1px;
-  }
-
-  .scroll-indicator {
-    position: absolute;
-    bottom: 3rem;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: bounce 2s infinite;
-    cursor: pointer;
-  }
-
-  @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-    40% { transform: translateX(-50%) translateY(-20px); }
-    60% { transform: translateX(-50%) translateY(-10px); }
-  }
-
-  .scroll-indicator span {
-    display: block;
-    width: 30px;
-    height: 50px;
-    border: 3px solid #5bc0de;
-    border-radius: 25px;
-    position: relative;
-  }
-
-  .scroll-indicator span::before {
-    content: '';
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    background: #5bc0de;
-    border-radius: 50%;
-    transform: translateX(-50%);
-    animation: scroll 2s infinite;
-  }
-
-  @keyframes scroll {
-    0% { top: 10px; opacity: 1; }
-    100% { top: 30px; opacity: 0; }
+  #reel-control[hidden] { display: none; }
+  #reel-control:hover { border-color: #50deef; }
+  .hero-section :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  #project-filters, #hand-title { scroll-margin-top: 5rem; }
+  @media (max-width: 52rem) {
+    .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 34rem; }
+    .hero-section .hero-title { font-size: clamp(2.5rem, 11vw, 4.6rem); }
+    .hero-section { padding-top: 5.2rem; }
+    .hero-intro { margin-bottom: 1.35rem; }
+    .hero-actions a { flex: 1 1 auto; padding-inline: .8rem; }
   }
 
   /* Main Content */
@@ -482,8 +463,6 @@
 
   /* Responsive */
   @media (max-width: 768px) {
-    .hero-title { font-size: 3rem; }
-    .hero-subtitle { font-size: 1.2rem; }
     .projects-grid { 
       grid-template-columns: 1fr; 
       gap: 2rem;
@@ -617,19 +596,27 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero-section">
-    <video id="hero-video" autoplay muted loop playsinline poster="images/afrobot-poster.jpg">
-      <source src="videos/Hero1.pm4.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
-    
-    <div class="hero-content">
-      <h1 class="hero-title">Engineering Projects</h1>
-      <p class="hero-subtitle">Autonomous Systems • Real-World Solutions • Hands-On Innovation</p>
-    </div>
-
-    <div class="scroll-indicator">
-      <span></span>
+  <section class="hero-section" aria-labelledby="projects-title">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-fields">Robotics · Mechatronics · Embedded systems</p>
+        <h1 class="hero-title" id="projects-title">Engineering <span>Projects</span></h1>
+        <p class="hero-intro">I build robots that turn sensor readings into motion, from a mobile robot that follows a target to a hand that mirrors five fingers.</p>
+        <div class="hero-actions">
+          <a href="#project-filters">Explore projects ↓</a>
+          <a href="projects/robotic-hand.html">Featured project →</a>
+        </div>
+      </div>
+      <figure class="hero-reel">
+        <video id="hero-video" muted loop playsinline preload="none" width="900" height="900"
+               poster="images/engineering-hero.webp" aria-label="Electronics assembly, AFROBOT on the bench and in motion, and the robotic hand">
+          <source src="videos/engineering-hero.mp4" type="video/mp4" />
+        </video>
+        <figcaption>
+          <span id="reel-label">Electronics workbench</span>
+          <button type="button" id="reel-control" aria-controls="hero-video" hidden>Play video</button>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -664,7 +651,7 @@
     </section>
 
     <!-- Filter Section -->
-    <section class="filter-section">
+    <section class="filter-section" id="project-filters" tabindex="-1">
       <div class="filter-buttons">
         <button class="filter-btn active" data-filter="all">All Projects</button>
         <button class="filter-btn" data-filter="robotics">Robotics</button>
@@ -1039,24 +1026,68 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Smooth scroll for scroll indicator
-  const scrollIndicator = document.querySelector('.scroll-indicator');
-  if (scrollIndicator) {
-    scrollIndicator.addEventListener('click', () => {
-      document.querySelector('#main-content').scrollIntoView({ 
-        behavior: 'smooth' 
+  // Leave the poster visible until playback starts, including on reduced-motion devices.
+  const reel = document.getElementById('hero-video');
+  const control = document.getElementById('reel-control');
+  const caption = document.getElementById('reel-label');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = ['Electronics assembly', 'AFROBOT · Hardware', 'AFROBOT · In motion',
+                  'Robotic hand · Prototype', 'Electronics assembly'];
+  let requested = !reducedMotion.matches && !navigator.connection?.saveData;
+  let visible = true;
+
+  function syncPlayback() {
+    if (requested && visible && !document.hidden) {
+      reel.play().catch(error => {
+        if (error.name !== 'AbortError') {
+          requested = false;
+          control.textContent = 'Play video';
+        }
       });
-    });
+    } else {
+      reel.pause();
+    }
   }
 
-  // Parallax effect for hero
-  window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const heroVideo = document.getElementById('hero-video');
-    if (heroVideo) {
-      heroVideo.style.transform = `translate(-50%, calc(-50% + ${scrolled * 0.5}px))`;
+  function showPoster() {
+    requested = false;
+    control.hidden = true;
+    caption.textContent = 'Electronics workbench';
+    const still = new Image();
+    still.src = reel.poster;
+    still.alt = 'Assembling electronics at the lab bench';
+    still.style.cssText = 'display:block;width:100%;height:auto';
+    reel.replaceWith(still);
+  }
+
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    requested = reel.paused;
+    syncPlayback();
+  });
+  reel.addEventListener('playing', () => { control.textContent = 'Pause video'; });
+  reel.addEventListener('pause', () => { control.textContent = 'Play video'; });
+  reel.addEventListener('timeupdate', () => {
+    const label = scenes[Math.floor(reel.currentTime / 4)] || scenes[0];
+    if (caption.textContent !== label) caption.textContent = label;
+  });
+  reel.addEventListener('error', showPoster, { once: true });
+  reel.querySelector('source').addEventListener('error', showPoster, { once: true });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      requested = false;
+      syncPlayback();
     }
   });
+  document.addEventListener('visibilitychange', syncPlayback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }).observe(reel);
+  } else {
+    syncPlayback();
+  }
 });
 </script>
 
