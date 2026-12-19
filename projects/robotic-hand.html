@@ -4,39 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wireless Gesture-Controlled Robotic Hand | Mouhameth Ba</title>
-  <meta name="description" content="Mouhameth Ba and Amna Ben Abdelkader built a flex-sensor glove that wirelessly controls five fingers on a 3D-printed hand.">
-  <meta property="og:title" content="Wireless Gesture-Controlled Robotic Hand">
-  <meta property="og:image" content="https://mouhamethba.com/projects/robotic-hand/hand-and-glove.webp">
+  <meta name="description" content="Mouhameth Ba and Amna Ben Abdelkader built a five-finger robotic hand using ESP32 and ESP-NOW. Explore the simulator, bench tests and MATLAB analysis.">
+  <link rel="canonical" href="https://mouhamethba.com/projects/robotic-hand.html">
   <meta property="og:type" content="article">
+  <meta property="og:title" content="Wireless Gesture-Controlled Robotic Hand">
+  <meta property="og:description" content="Mouhameth Ba and Amna Ben Abdelkader built a five-finger robotic hand using ESP32 and ESP-NOW. Explore the simulator, bench tests and MATLAB analysis.">
+  <meta property="og:url" content="https://mouhamethba.com/projects/robotic-hand.html">
+  <meta property="og:image" content="https://mouhamethba.com/projects/robotic-hand/glove-demo.webp">
+  <meta property="og:image:width" content="1365">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Sensor glove and 3D-printed robotic hand on a lab bench">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Wireless Gesture-Controlled Robotic Hand",
+    "description": "Mouhameth Ba and Amna Ben Abdelkader built a five-finger robotic hand using ESP32 and ESP-NOW. Explore the simulator, bench tests and MATLAB analysis.",
+    "url": "https://mouhamethba.com/projects/robotic-hand.html",
+    "image": "https://mouhamethba.com/projects/robotic-hand/glove-demo.webp",
+    "inLanguage": "en",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Mouhameth Ba"
+      },
+      {
+        "@type": "Person",
+        "name": "Amna Ben Abdelkader"
+      }
+    ]
+  }
+  </script>
   <style>
-    :root { color-scheme: dark; --bg: #101723; --ink: #f3f5f7; --muted: #c0cbd5; --link: #87dfec; --rule: #31404d; }
+    :root { color-scheme: dark; --bg: #070d14; --ink: #f3f5f7; --muted: #c0cbd5; --link: #50deef; --rule: #31404d; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
     a { color: var(--link); text-underline-offset: .22em; }
     a:focus-visible { outline: 2px solid var(--link); outline-offset: .3rem; }
-    .wrap { width: min(calc(100% - 2.5rem), 71rem); margin-inline: auto; }
+    .wrap { width: min(calc(100% - 2.5rem), 76rem); margin-inline: auto; }
     header { border-bottom: 1px solid var(--rule); }
     .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding-block: 1rem; }
     .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
     nav { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; }
     nav a { color: var(--muted); font-size: .94rem; }
     .hero, .calibration { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4vw, 4.25rem); align-items: center; }
-    .hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding-block: clamp(2rem, 5vw, 4.75rem);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(#51ddff0c 1px, transparent 1px) center / 38px 38px,
+        linear-gradient(90deg, #51ddff0c 1px, transparent 1px) center / 38px 38px,
+        radial-gradient(ellipse, #103446 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse 62% 78% at 70% 50%, black, transparent);
+    }
+    .status, .hero figcaption span {
+      font: 600 .76rem/1.5 ui-monospace, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .status { display: flex; align-items: center; gap: .65rem; margin: 0; color: #62ebbc; }
+    .status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px #34d39920; }
     h1, h2, h3 { line-height: 1.14; text-wrap: balance; }
-    h1 { overflow-wrap: anywhere; font-size: clamp(2.05rem, 4.25vw, 3.9rem); letter-spacing: -.055em; margin: .7rem 0 1.1rem; }
-    .term { margin: 0; color: var(--link); font-size: .9rem; font-weight: 650; }
-    .intro { font-size: 1.14rem; }
+    h1 { font-size: clamp(2rem, 4.35vw, 3.65rem); letter-spacing: -.052em; line-height: 1.05; margin: 1rem 0 1.25rem; }
+    h1 span { display: block; color: var(--link); }
+    .intro { max-width: 46ch; font-size: 1.1rem; color: #d3e0ec; margin: 0 0 1.25rem; }
+    .hero .byline { font-weight: 650; color: var(--ink); margin: 0; }
+    .term { margin: .15rem 0 0; color: var(--muted); font-size: .87rem; }
+    .hero figure { background: #0e1c29; border: 1px solid #344959; border-radius: .85rem; overflow: hidden; }
+    .hero img { border-radius: 0; }
+    .hero figcaption { display: flex; gap: .85rem; align-items: baseline; margin: 0; padding: .85rem 1rem; }
+    .hero figcaption span { flex: none; color: var(--link); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+    .actions a { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 46px; padding: .65rem 1rem; font-size: .93rem; font-weight: 650; text-decoration: none; border: 1px solid #496071; border-radius: .42rem; }
+    .actions .primary { background: var(--link); color: #061722; border-color: transparent; }
+    .actions .primary:hover { background: #95f5ff; }
+    .report:hover { border-color: var(--link); background: #102531; }
+    nav a:hover { color: var(--link); }
     .byline, figcaption { color: var(--muted); font-size: .92rem; }
     figure { margin: 0; }
     img { display: block; width: 100%; height: auto; }
     .calibration { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
     .diagram { width: min(100%, 22rem); justify-self: center; }
     figure img { border-radius: .65rem; }
-    .response { max-width: 55rem; margin: 1.5rem 0 2rem; }
-    .response a { display: block; cursor: zoom-in; }
-    .results { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .results div { border-left: 2px solid var(--link); padding-left: 1rem; }
     dt { font-size: .96rem; color: var(--muted); }
     dd { font-size: 1.6rem; line-height: 1.4; font-weight: 650; margin: .15rem 0 0; }
     #bench { scroll-margin-top: 1rem; }
@@ -48,88 +105,758 @@
     .bar.filtered { width: 2.27273%; min-width: 2px; }
     .row strong { text-align: right; font-variant-numeric: tabular-nums; }
     figcaption { margin-top: .55rem; }
-    .report { display: inline-block; padding: .65rem 1.05rem; color: #0c1a20; background: var(--link); font-weight: 700; border-radius: .28rem; text-decoration: none; }
-    .report:hover { background: #b4eef5; }
     .section { border-top: 1px solid var(--rule); padding-block: 2.25rem; }
     h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 0 0 1.4rem; letter-spacing: -.025em; }
     h3 { margin: 0 0 .55rem; color: var(--link); font-size: 1.13rem; }
     .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
     .section p { margin: .4rem 0 1rem; max-width: 72ch; }
-    .results + p { margin-top: 1.6rem; }
     .columns p { color: var(--muted); margin: 0; }
     footer { padding-block: 1.4rem 2.5rem; border-top: 1px solid var(--rule); }
-    @media (max-width: 48rem) { .hero, .calibration, .columns, .results { grid-template-columns: minmax(0, 1fr); } .columns { gap: 1.35rem; } }
+    @media (max-width: 48rem) { .hero, .calibration, .columns { grid-template-columns: minmax(0, 1fr); } .columns { gap: 1.35rem; } }
+    @media (max-width: 56rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      h1 { font-size: clamp(1.7rem, 8.5vw, 3.65rem); }
+      .intro { max-width: 58ch; }
+    }
+    @media (max-width: 30rem) {
+      .actions { display: grid; }
+      .hero figcaption { display: grid; gap: .25rem; }
+    }
+    /* Interactive hand */
+    #simulator { scroll-margin-top: 1rem; }
+    #simulator h2 { margin: .45rem 0 .65rem; }
+    .sim-tag { font: 700 .8rem ui-monospace, monospace; color: #ffbf72; letter-spacing: .12em; text-transform: uppercase; }
+    .sim-layout { display: grid; grid-template-columns: 1.1fr 1fr; background: #0d1a26; border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; margin-top: 1.6rem; }
+    .sim-view {
+      display: grid; place-items: center; min-width: 0;
+      background: linear-gradient(#83e4ff0b 1px, transparent 1px) center / 26px 26px,
+                  linear-gradient(90deg,#83e4ff0b 1px, transparent 1px) center / 26px 26px,
+                  radial-gradient(ellipse, #153447, #08111b 76%);
+    }
+    .sim-view svg { width: 100%; max-height: 32rem; }
+    .sim-controls { min-width: 0; padding: clamp(1rem, 3vw, 2.8rem); align-self: center; }
+    .sim-controls fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .sim-controls legend { padding: 0; font-size: 1.25rem; font-weight: 650; }
+    .sim-controls .hint { color: var(--muted); font-size: .92rem; }
+    .sim-controls label { display: grid; grid-template-columns: 4rem 1fr 4ch; align-items: center; gap: .9rem; min-height: 3.25rem; }
+    .sim-controls label:focus-within, .sim-controls label:hover { color: var(--link); }
+    .sim-controls input { width: 100%; min-width: 0; height: 44px; margin: 0; cursor: pointer; accent-color: var(--link); }
+    .sim-controls .closure { text-align: right; font: 1rem ui-monospace, monospace; color: var(--link); }
+    .poses { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .poses button { flex: 1; background: transparent; color: var(--ink); border: 1px solid #496071; border-radius: .4rem; padding: .6rem; font: inherit; font-weight: 600; min-height: 44px; cursor: pointer; }
+    .poses button:hover { border-color: var(--link); }
+    .poses button[aria-pressed="true"] { background: var(--link); color: #061722; }
+    .sim-controls :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    @media (max-width: 50rem) {
+      .sim-layout { grid-template-columns: minmax(0, 1fr); }
+      .sim-view svg { height: min(37svh, 21rem); }
+      .sim-controls label { min-height: 44px; gap: .55rem; }
+      .poses { margin-top: .55rem; }
+    }
+    /* Signal path and performance dashboard */
+    .eyebrow { color: var(--link); font: 650 .8rem ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
+    #how, #bench-title { margin: .5rem 0 1rem; }
+    .flow-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+    .trace-controls { display: flex; align-items: center; gap: .7rem; }
+    #trace-stage { color: var(--link); font-size: .9rem; }
+    #trace-stage:empty { display: none; }
+    #trace { font: inherit; font-weight: 650; border: 1px solid var(--link); color: var(--link); background: #102531; min-height: 46px; padding: .55rem 1rem; border-radius: .45rem; cursor: pointer; }
+    #trace:hover { color: var(--bg); background: var(--link); }
+    #trace:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .signal-path, .aux-paths, .evidence dl { display: grid; gap: 1.5rem; }
+    .signal-path { list-style: none; grid-template-columns: repeat(5,1fr); padding: 0; margin: 1.8rem 0 1rem; }
+    .signal-path li, .aux-paths div, .evidence { border: 1px solid var(--rule); border-radius: .8rem; background: #0d1a26; padding: 1.1rem; }
+    .signal-path li { position: relative; }
+    .signal-path li:not(:last-child)::after {
+      content: "→"; color: var(--link); position: absolute; top: 1.5rem; left: 100%; width: calc(1.5rem + 2px); text-align: center;
+    }
+    .signal-icon { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; color: var(--link); }
+    .signal-icon svg { width: 2.45rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .signal-icon span { color: #9eb6c8; font: 1rem ui-monospace, monospace; }
+    .signal-path h3 { color: var(--ink); }
+    #architecture p, .aux-paths { font-size: .95rem; color: var(--muted); }
+    #architecture .signal-path p { margin: 0; }
+    .aux-paths { grid-template-columns: 3fr 2fr; gap: 1rem; }
+    .aux-paths strong { display: block; color: #ffbf72; }
+    #feedback strong { color: var(--link); }
+    #architecture .active-stage { background: #113647; border-color: var(--link); box-shadow: inset 0 3px var(--link); }
+    @media (prefers-reduced-motion: no-preference) {
+      .active-stage:not(:last-child)::after { animation: send-signal .85s ease-in-out both; }
+      @keyframes send-signal { from { transform: translateX(-20%); opacity: .4; } to { transform: translateX(20%); } }
+    }
+    .evidence { --accent: #62ebbc; margin-top: 1.2rem; padding: clamp(1.1rem, 3vw, 2rem); border-top: 3px solid var(--accent); }
+    .simulated { --accent: #ffbf72; background: #181b20; }
+    .evidence h3 { font-size: 1.3rem; color: var(--accent); }
+    .evidence dl { grid-template-columns: repeat(4,minmax(0,1fr)); margin: 1.5rem 0; }
+    .simulated dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .evidence dt { color: var(--ink); }
+    .evidence dd { color: var(--accent); font-size: clamp(1.6rem, 2.5vw, 2.15rem); font-variant-numeric: tabular-nums; }
+    .evidence small { display: block; font: 400 .93rem/1.5 system-ui, sans-serif; color: var(--muted); }
+    .evidence .source { max-width: none; color: var(--muted); font-size: .9rem; margin: 0; border-top: 1px solid var(--rule); padding-top: .9rem; }
+    @media (max-width: 68rem) {
+      .flow-heading { display: contents; }
+      .trace-controls { position: sticky; top: 0; z-index: 1; flex-direction: row-reverse; justify-content: flex-end; padding-block: .5rem; background: var(--bg); }
+      .signal-path, .aux-paths { grid-template-columns: 1fr; }
+      .signal-path li { padding-left: 5rem; }
+      .signal-icon { position: absolute; left: 1.25rem; flex-direction: column; gap: .25rem; }
+      .signal-path li:not(:last-child)::after { content: "↓"; top: 100%; left: 1.7rem; animation: none; }
+      .physical dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 32rem) {
+      .evidence dl { grid-template-columns: 1fr; gap: 1rem; }
+    }
+    /* Engineering specifications and model analysis */
+    #spec-title, #model { margin-top: .5rem; scroll-margin-top: 1.25rem; }
+    .spec-grid, .study { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .spec-grid > div, .pin-map { background: #0d1a26; border: 1px solid var(--rule); border-radius: .8rem; padding: clamp(1rem, 2.3vw, 2rem); }
+    .spec-grid dl { margin: 0; }
+    .spec-grid dt { margin-top: 1rem; color: var(--ink); font-weight: 650; }
+    .spec-grid dd { color: var(--muted); font: inherit; margin-top: .2rem; }
+    .pin-map { margin-top: 1rem; padding-block: .35rem; }
+    .pin-map summary { padding-block: .75rem; cursor: pointer; color: var(--link); font-weight: 600; }
+    .pin-map summary:focus-visible { outline: 2px solid var(--link); }
+    .pin-map table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .pin-map caption { text-align: left; color: var(--muted); padding-bottom: .75rem; }
+    .pin-map :is(th, td) { border-top: 1px solid var(--rule); padding: .6rem .25rem; }
+    .analysis .eyebrow, .analysis h3, .assumptions strong { color: #ffbf72; }
+    .study { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: 2rem; border-top: 1px solid var(--rule); }
+    .study h3 { font-size: 1.3rem; line-height: 1.3; }
+    .study p, .assumptions p { color: var(--muted); }
+    .study strong { color: var(--ink); }
+    .study a { display: block; cursor: zoom-in; }
+    .study .comparison { margin: 0; }
+    .assumptions { border-left: 3px solid #ffbf72; background: #181b20; padding: 1rem 1.3rem; }
+    .assumptions p { max-width: none; margin-bottom: 0; }
+    @media (max-width: 50rem) {
+      .spec-grid, .study { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .pin-map table { font-size: .9rem; }
+    }
+    /* Bench troubleshooting */
+    #challenges, #home { scroll-margin-top: 1.25rem; }
+    #challenge-title { margin-top: .5rem; }
+    #challenges .calibration { padding: clamp(1rem, 3vw, 2.25rem); background: #0d1a26; border: 1px solid var(--rule); border-radius: 1rem; }
+    #challenges h3 { font-size: 1.3rem; line-height: 1.3; }
+    #challenges dl { display: grid; gap: 1rem; margin: 0; }
+    #challenges dt { color: var(--link); font-weight: 650; }
+    #challenges dd { font: inherit; color: var(--muted); }
+    .findings div { padding-left: 1rem; border-left: 2px solid var(--link); }
+    #challenges .fault-heading { color: var(--ink); margin: 2rem 0 1rem; }
+    .fault-list { border-top: 1px solid var(--rule); }
+    .fault-list details { border-bottom: 1px solid var(--rule); }
+    .fault-list summary { display: grid; grid-template-columns: 12rem 1fr auto; gap: .5rem; align-items: center; cursor: pointer; list-style: none; padding: 1rem .75rem; font-weight: 650; }
+    .fault-list summary::-webkit-details-marker { display: none; }
+    .fault-list summary span { color: #ffbf72; }
+    .fault-list summary span { font: 600 .8rem ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .fault-list summary::after { content: "+"; color: var(--link); font-size: 1.3rem; }
+    .fault-list details[open] summary::after { content: "−"; }
+    .fault-list summary:hover, .fault-list details[open] { background: #0d1a26; }
+    .fault-list summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+    #challenges .fault-list dl { grid-template-columns: 1fr 1fr; padding: 0 .75rem 1.25rem; }
+    #challenges .fault-list div:first-child dt { color: #ffbf72; }
+    #challenges .test-note { max-width: 90ch; margin: 1.25rem 0 0; font-size: .92rem; color: var(--muted); }
+    @media (max-width: 56rem) {
+      #challenges .calibration, #challenges .fault-list dl { grid-template-columns: minmax(0, 1fr); }
+      .fault-list summary { grid-template-columns: 1fr auto; }
+      .fault-list summary span { grid-column: 1; }
+      .fault-list summary::after { grid-column: 2; grid-row: 1 / 3; }
+    }
+    /* Project development and documentation */
+    .project-record { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+    .project-record section { min-width: 0; scroll-margin-top: 1.25rem; }
+    .project-record h2 { margin-top: .5rem; }
+    .project-record p { color: var(--muted); margin: .35rem 0; }
+    .project-record a { display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; font-weight: 600; font-size: .95rem; }
+    .project-record a:hover { color: white; }
+    .milestones { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .milestones li { position: relative; padding: .35rem 0 1.25rem 3.55rem; counter-increment: step; }
+    .milestones li:not(:last-child)::before { content: ""; position: absolute; top: 1rem; bottom: -1rem; left: 1.15rem; width: 1px; background: #356275; }
+    .milestones li::after {
+      content: counter(step, decimal-leading-zero); position: absolute; top: 0; left: 0;
+      width: 2.3rem; height: 2.3rem; display: grid; place-items: center;
+      color: var(--link); background: #102531; border: 1px solid #356275; border-radius: 50%;
+      font: 650 .9rem ui-monospace, monospace;
+    }
+    .milestones h3, .record-file h3 { color: var(--ink); line-height: 1.35; }
+    .record-file { padding: 1.15rem 1.35rem .75rem; border: 1px solid var(--rule); border-radius: .8rem; background: #0d1a26; }
+    .record-file + .record-file { margin-top: 1rem; }
+    .team-file { background: linear-gradient(120deg, #123447, #0d1a26); border-color: #357486; }
+    .file-info { color: var(--link); font: 600 .84rem ui-monospace, monospace; }
+    .record-file h3 { margin: .5rem 0 .25rem; font-size: 1.25rem; }
+    @media (max-width: 56rem) {
+      .project-record { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    }
+    /* Navigation and future work */
+    .skip-link { position: absolute; top: .5rem; left: 1rem; z-index: 3; padding: .75rem; background: var(--bg); transform: translateY(-160%); }
+    .skip-link:focus { transform: none; }
+    nav a, .brand, .return-link { display: inline-flex; align-items: center; min-height: 44px; }
+    .case-nav { display: flex; flex-wrap: wrap; gap: 0 1.3rem; padding-block: .6rem; border-top: 1px solid var(--rule); }
+    .case-nav a { color: var(--link); }
+    .case-nav a:hover { color: white; }
+    .case-nav a[hidden] { display: none; }
+    :where(section, h2, h3) { scroll-margin-top: 1rem; }
+    #future-title { margin-top: .5rem; }
+    #future .eyebrow, .experiments strong { color: #ffbf72; }
+    .experiments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+    .experiments article { background: #0d1a26; border: 1px solid var(--rule); border-radius: .8rem; padding: clamp(1rem, 2.5vw, 2rem); }
+    .experiments h3 { line-height: 1.35; font-size: 1.25rem; color: var(--ink); }
+    .experiments p, .future-note { color: var(--muted); }
+    .experiments strong { display: block; margin-bottom: .25rem; }
+    .experiments p:last-child { border-top: 1px solid var(--rule); padding-top: 1rem; margin: 0; }
+    @media (max-width: 48rem) {
+      .experiments { grid-template-columns: 1fr; }
+      .case-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .5rem; }
+      .case-nav a { overflow-wrap: anywhere; }
+    }
+    @media (forced-colors: active) {
+      .poses button[aria-pressed="true"], #architecture .active-stage { outline: 3px solid Highlight; outline-offset: -4px; }
+      .bar { background: CanvasText; forced-color-adjust: none; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to project</a>
   <header>
     <div class="top wrap">
       <a class="brand" href="../index.html">Mouhameth Ba</a>
       <nav aria-label="Portfolio"><a href="../projects.html">Projects</a><a href="../bio.html">Bio</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a></nav>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="project-title">
       <div>
-        <p class="term">University of Detroit Mercy · ELEE 4000 · Fall 2026</p>
-        <h1 id="project-title">Wireless Gesture-Controlled Robotic Hand</h1>
-        <p class="intro">Bend one finger in the glove and its counterpart curls on the 3D-printed hand. We built and tested all five fingers so each could follow its own sensor.</p>
+        <p class="status">Fully operational prototype</p>
+        <h1 id="project-title">Wireless<br> Gesture-Controlled <span>Robotic Hand</span></h1>
+        <p class="intro">We built a 3D-printed hand that mirrors each finger of a sensor glove independently. Two ESP32 boards communicate over ESP-NOW to control five tendon-driven fingers.</p>
         <p class="byline">Mouhameth Ba and Amna Ben Abdelkader</p>
+        <p class="term">University of Detroit Mercy · ELEE 4000 · Fall 2026</p>
         <div class="actions">
-          <a class="report" href="robotic-hand/ELEE4000_Robotic_Hand_Final_Report.pptx" download>Download final presentation (.pptx)</a>
-          <a href="#bench">Bench results ↓</a>
+          <a class="primary" href="#bench">Bench results <span aria-hidden="true">↓</span></a>
+          <a class="report" href="robotic-hand/ELEE4000_Robotic_Hand_Final_Report.pptx" download>Download presentation (.pptx)</a>
         </div>
       </div>
       <figure>
-        <img src="robotic-hand/hand-and-glove.webp" width="1365" height="768" alt="A black glove fitted with flex sensors and an ESP32 beside the white 3D-printed hand on our lab bench">
-        <figcaption>The hand mirrors the glove as the thumb and index finger meet.</figcaption>
+        <img fetchpriority="high" src="robotic-hand/glove-demo.webp" width="1365" height="768" alt="A person bends the fingers of a black sensor glove beside the 3D-printed robotic hand on the lab bench">
+        <figcaption><span>Fig. 01</span> <div>Glove and robotic hand during testing. <a href="robotic-hand/hand-and-glove.webp">View bench setup</a></div></figcaption>
       </figure>
     </section>
-    <section class="section" aria-labelledby="how">
-      <h2 id="how">How a bend becomes motion</h2>
-      <div class="columns">
-        <div><h3>Read the glove</h3><p>Each flex sensor forms a voltage divider. The glove’s ESP32 averages 16 readings per finger and sends all five values together every 20 milliseconds.</p></div>
-        <div><h3>Check delivery</h3><p>The glove sends each ESP-NOW message twice. The receiver uses sequence numbers to discard duplicates and reports how many updates arrived.</p></div>
-        <div><h3>Pull the tendons</h3><p>Five MG996R servos share a separate 6 V supply. The receiver maps each bend to a pulse width, and the corresponding servo pulls the finger’s tendon.</p></div>
+    <nav class="case-nav" aria-label="On this page">
+      <a href="#simulator" hidden>Simulator</a>
+      <a href="#architecture">Signal path</a>
+      <a href="#bench">Bench results</a>
+      <a href="#challenges">Troubleshooting</a>
+      <a href="#specifications">Specifications</a>
+      <a href="#model">MATLAB &amp; Simulink</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#documentation">Documents</a>
+      <a href="#future">Future work</a>
+    </nav>
+    <section class="section" id="simulator" aria-labelledby="sim-title" hidden>
+      <span class="sim-tag">Interactive simulation</span>
+      <h2 id="sim-title">Control the five fingers</h2>
+      <p>Move a slider or try a preset grip. The drawing illustrates finger motion. It doesn’t control the prototype or display measured angles, forces or timing.</p>
+      <div class="sim-layout">
+        <div class="sim-view">
+          <svg viewBox="0 -28 460 488" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="plate" x2=".8" y2="1">
+                <stop stop-color="#c6dae6"/><stop offset=".48" stop-color="#688ca3"/><stop offset="1" stop-color="#314a60"/>
+              </linearGradient>
+              <linearGradient id="shell">
+                <stop stop-color="#7a9db3"/><stop offset=".3" stop-color="#e4f2f8"/><stop offset=".8" stop-color="#a6c2d1"/><stop offset="1" stop-color="#66899e"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="#345567" stroke-dasharray="3 7">
+              <circle cx="230" cy="230" r="199"/><circle cx="230" cy="230" r="158"/>
+            </g>
+            <g stroke="#071421" stroke-width="4" stroke-linejoin="round">
+              <path fill="url(#plate)" d="M193 354H309L320 428H182Z"/>
+              <rect fill="#152c3c" x="174" y="386" width="154" height="24" rx="7"/>
+              <path fill="url(#plate)" d="M141 218L159 196L220 181L286 192L350 218L360 277L311 377H189L138 310Z"/>
+              <path fill="#142e40" d="M158 240L226 211L335 243L340 272L295 357H205L163 302Z"/>
+            </g>
+            <g id="sim-tendons" fill="none" stroke-width="3"/>
+            <g id="sim-digits"/>
+          </svg>
+        </div>
+        <div class="sim-controls">
+          <fieldset>
+            <legend>Simulated finger closure</legend>
+            <p class="hint" id="sim-scale">0% is open. 100% is fully curled.</p>
+            <label for="bend-0">Thumb<input id="bend-0" type="range" min="0" max="100" value="0" aria-describedby="sim-scale"><span class="closure" aria-hidden="true">0%</span></label>
+            <label for="bend-1">Index<input id="bend-1" type="range" min="0" max="100" value="0" aria-describedby="sim-scale"><span class="closure" aria-hidden="true">0%</span></label>
+            <label for="bend-2">Middle<input id="bend-2" type="range" min="0" max="100" value="0" aria-describedby="sim-scale"><span class="closure" aria-hidden="true">0%</span></label>
+            <label for="bend-3">Ring<input id="bend-3" type="range" min="0" max="100" value="0" aria-describedby="sim-scale"><span class="closure" aria-hidden="true">0%</span></label>
+            <label for="bend-4">Pinky<input id="bend-4" type="range" min="0" max="100" value="0" aria-describedby="sim-scale"><span class="closure" aria-hidden="true">0%</span></label>
+          </fieldset>
+          <div class="poses" role="group" aria-label="Simulated gestures">
+            <button type="button" data-pose="open">Open</button>
+            <button type="button" data-pose="fist">Fist</button>
+            <button type="button" data-pose="pinch">Pinch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="architecture" aria-labelledby="how">
+      <div class="flow-heading">
+        <div>
+          <span class="eyebrow">System architecture</span>
+          <h2 id="how">How a bend becomes motion</h2>
+        </div>
+        <div class="trace-controls">
+          <span id="trace-stage" role="status"></span>
+          <button type="button" id="trace" hidden>Play signal path</button>
+        </div>
+      </div>
+      <p class="flow-note">Follow one update from glove to hand and the status message back. Animation speed is illustrative.</p>
+      <ol class="signal-path">
+        <li>
+          <div class="signal-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34V11a4 4 0 0 1 8 0v16q0 7 7 7t7-7V12q0-7 7-7h3M4 28h8M4 21h8M4 14h8"/></svg>
+            <span aria-hidden="true">01</span>
+          </div>
+          <h3>Flex sensors</h3>
+          <p>Each finger bends a flex sensor. A voltage divider turns the change in resistance into a voltage.</p>
+        </li>
+        <li>
+          <div class="signal-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8h24v24H8zM15 15h10v10H15zM13 3v5m7-5v5m7-5v5M13 32v5m7-5v5m7-5v5M3 13h5m-5 7h5m-5 7h5M32 13h5m-5 7h5m-5 7h5"/></svg>
+            <span aria-hidden="true">02</span>
+          </div>
+          <h3>Glove ESP32</h3>
+          <p>The controller averages 16 readings per finger and packs all five values into one update every 20 ms.</p>
+        </li>
+        <li>
+          <div class="signal-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 13Q20-3 37 13M9 20Q20 9 31 20M14 26Q20 20 26 26M18 33a2 2 0 1 1 4 0a2 2 0 1 1-4 0"/></svg>
+            <span aria-hidden="true">03</span>
+          </div>
+          <h3>ESP-NOW</h3>
+          <p>The glove transmits each update twice. Both copies carry the same sequence number.</p>
+        </li>
+        <li>
+          <div class="signal-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 30h8V10h8v20h8V10h5v20h7"/></svg>
+            <span aria-hidden="true">04</span>
+          </div>
+          <h3>Hand ESP32</h3>
+          <p>The receiver discards duplicates, filters the readings and sets a pulse width for each servo.</p>
+        </li>
+        <li>
+          <div class="signal-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15h24v21H4zM10 15V9h12v6M16 9V4M4 4h24l8 25M10 24h12M10 29h6"/></svg>
+            <span aria-hidden="true">05</span>
+          </div>
+          <h3>Tendon drive</h3>
+          <p>Five MG996R servos pull separate tendons. Each finger follows its own sensor.</p>
+        </li>
+      </ol>
+      <div class="aux-paths">
+        <div id="feedback"><strong>← Status return</strong> The hand sends the glove a count of unique updates received over ESP-NOW.</div>
+        <div><strong>↗ Servo power</strong> A separate 6 V supply powers all five servos.</div>
       </div>
     </section>
     <section class="section" id="bench" aria-labelledby="bench-title">
-      <h2 id="bench-title">What we measured on the bench</h2>
-      <dl class="results">
-        <div><dt>Sensors with the glove flat</dt><dd>194–200 counts</dd></div>
-        <div><dt>Sensors at full bend</dt><dd>16–49 counts</dd></div>
-        <div><dt>Updates received at close range</dt><dd>≈ 50 of 50 per second</dd></div>
-      </dl>
-      <p>Across all five fingers, the sensor readings dropped as we bent the glove. We used that change to control how far each finger curled. During the close-range radio test, the glove also received 9 to 10 of the 10 status messages the hand sent each second.</p>
-    </section>
-    <section class="section calibration" aria-labelledby="home">
-      <div>
-        <h2 id="home">Getting the fingers back home</h2>
-        <p>On the bench, the ring finger sometimes buzzed and stayed bent after we straightened the glove. We swapped servos and compared sensor readings and pulse widths with the motion we could see.</p>
-        <p>The sensor reading for a straight finger could drift, and each tendon reached its limit at a different servo position. We programmed the receiver to learn the straight reading each time we enabled a finger and gave each servo its own open and closed limits.</p>
+      <span class="eyebrow">Performance dashboard</span>
+      <h2 id="bench-title">Bench measurements and model results</h2>
+      <div class="evidence physical">
+        <h3>Physical measurements</h3>
+        <p>Earlier bench tests across all five fingers showed lower sensor readings as the glove bent. We tested radio delivery at close range with the transmitter set to 2 dBm.</p>
+        <dl>
+          <div><dt>Glove flat</dt><dd>194–200 <small>ADC counts</small></dd></div>
+          <div><dt>Full bend</dt><dd>16–49 <small>ADC counts</small></dd></div>
+          <div><dt>Hand received</dt><dd>≈ 50 of 50 <small>updates per second</small></dd></div>
+          <div><dt>Glove received</dt><dd>9–10 of 10 <small>status messages per second</small></dd></div>
+        </dl>
+        <p class="source">Source: <a href="robotic-hand/ELEE4000_Robotic_Hand_Final_Report.pptx" download>Final presentation (.pptx)</a>, slide 30, tests T1 and T4.</p>
       </div>
-      <figure class="diagram">
-        <img loading="lazy" src="robotic-hand/tendon-diagram.png" width="800" height="800" alt="Schematic of five separate tendon paths, with the thumb in orange and the other fingers in teal">
-        <figcaption>Each servo pulls one tendon to curl one finger.</figcaption>
-      </figure>
+      <div class="evidence simulated">
+        <h3>MATLAB simulation</h3>
+        <p>The model predicts how the servo commands change. The bench tests did not establish physical finger response time.</p>
+        <dl>
+          <div><dt>Simulated quick fist</dt><dd>0.24 s <small>from glove closure to 90% of commanded travel</small></dd></div>
+          <div><dt>Simulated half-bend hold</dt><dd>44 → 1 <small>command changes, smoothing alone versus the full controller</small></dd></div>
+        </dl>
+        <p class="source"><a href="#model">Explore the MATLAB response plot and controller comparison ↓</a></p>
+      </div>
     </section>
-    <section class="section" aria-labelledby="model">
-      <h2 id="model">What the timing model showed</h2>
-      <p>We modeled the receiver’s filtering and speed limit in MATLAB. In a simulated quick fist, the servo command reached 90% of its closing travel 0.24 seconds after the glove finished closing.</p>
-      <figure class="response">
-        <a href="robotic-hand/modeled-response.webp" aria-label="Open the full-size MATLAB response plot">
-          <img loading="lazy" src="robotic-hand/modeled-response.webp" width="1220" height="576" alt="For a simulated fist, the final control code follows the glove more closely than the original Butterworth filter during both closing and opening.">
-        </a>
-        <figcaption>The gray line shows the simulated glove motion. The red line shows the final servo command.</figcaption>
-      </figure>
-      <p>We also simulated holding a finger halfway closed. Ignoring changes smaller than 20 microseconds in the target pulse width reduced the number of servo command changes from 44 to 1.</p>
-      <figure class="comparison">
-        <div class="row"><span>Without deadband</span><span class="track" aria-hidden="true"><span class="bar original"></span></span><strong>44</strong></div>
-        <div class="row"><span>With deadband</span><span class="track" aria-hidden="true"><span class="bar filtered"></span></span><strong>1</strong></div>
-        <figcaption>Servo command changes during the simulated half-bend hold.</figcaption>
-      </figure>
+    <section class="section" id="challenges" aria-labelledby="challenge-title">
+      <span class="eyebrow">Engineering challenges</span>
+      <h2 id="challenge-title">Troubleshooting the robotic hand</h2>
+      <div class="calibration">
+        <div>
+          <h3 id="home">Why did the ring finger stay bent?</h3>
+          <p>On the bench, the ring finger sometimes buzzed and stayed bent after we straightened the glove. We swapped servos and compared the sensor readings and commanded pulse widths with the motion we could see.</p>
+          <p>We found two problems that needed different fixes.</p>
+          <dl class="findings">
+            <div>
+              <dt>Sensor drift</dt>
+              <dd>The reading for a straight finger shifted over time. The receiver now learns a fresh reference from the flat glove each time we enable a finger.</dd>
+            </div>
+            <div>
+              <dt>Tendon travel</dt>
+              <dd>Each tendon reached its mechanical limit at a different servo position. We set separate open and closed pulse widths for each finger to address buzzing at the ends of travel.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="diagram">
+          <img loading="lazy" src="robotic-hand/tendon-diagram.png" width="800" height="800" alt="Schematic of five separate tendon paths, with the thumb in orange and the other fingers in teal">
+          <figcaption>Each servo pulls one tendon to curl one finger.</figcaption>
+        </figure>
+      </div>
+      <h3 class="fault-heading">Six more problems we traced on the bench</h3>
+      <div class="fault-list">
+        <details>
+          <summary><span>Servo selection</span>The servo kept spinning</summary>
+          <dl>
+            <div><dt>Diagnosis</dt><dd>The RobotGeek RGS-4C was a continuous-rotation servo. The hand needed to hold a tendon at a chosen position.</dd></div>
+            <div><dt>Design change</dt><dd>We tested positional control with an SG90, then used MG996R servos for the final hand.</dd></div>
+          </dl>
+        </details>
+        <details>
+          <summary><span>Pulse generation</span>Longer pulses had no effect</summary>
+          <dl>
+            <div><dt>Diagnosis</dt><dd>The ESP32Servo library capped the pulse width. Requests above 2,500 µs produced no further change.</dd></div>
+            <div><dt>Design change</dt><dd>We generated PWM directly with the ESP32’s LEDC peripheral and set travel limits for each finger.</dd></div>
+          </dl>
+        </details>
+        <details open>
+          <summary><span>Power fault</span>The glove’s 3.3 V rail fell to 0.13 V</summary>
+          <dl>
+            <div><dt>Diagnosis</dt><dd>Swapping the nRF24L01+ module confirmed that the radio had failed.</dd></div>
+            <div><dt>Design change</dt><dd>We switched to ESP-NOW on the ESP32, removing the need for an external radio module.</dd></div>
+          </dl>
+        </details>
+        <details>
+          <summary><span>Wireless link</span>No packets arrived at full power</summary>
+          <dl>
+            <div><dt>Diagnosis</dt><dd>With the boards only a few centimeters apart, the strong signal saturated the receivers.</dd></div>
+            <div><dt>Design change</dt><dd>We lowered transmit power to 2 dBm for the close-range setup.</dd></div>
+          </dl>
+        </details>
+        <details>
+          <summary><span>Sensor fault</span>An unplugged finger closed unexpectedly</summary>
+          <dl>
+            <div><dt>Diagnosis</dt><dd>A disconnected input read zero. Because readings fall as the glove bends, the controller interpreted zero as a full bend.</dd></div>
+            <div><dt>Design change</dt><dd>Below 10 ADC counts, the receiver blocks activation or commands an already active finger to open.</dd></div>
+          </dl>
+        </details>
+        <details>
+          <summary><span>Link recovery</span>A brief dropout shut down the hand</summary>
+          <dl>
+            <div><dt>Diagnosis</dt><dd>The original controller switched off the whole hand when communication stopped.</dd></div>
+            <div><dt>Design change</dt><dd>The revised firmware pauses tracking after a one-second timeout and resumes when fresh packets arrive.</dd></div>
+          </dl>
+        </details>
+      </div>
+      <p class="test-note"><strong>Verification status</strong> · The <a href="robotic-hand/ELEE4000_Robotic_Hand_Final_Report.pptx" download>final presentation (.pptx)</a> documents the fixes on slides 25–26. Slides 30–32 list formal checks for calibration, quiet operation, sensor loss and link recovery as pending.</p>
+    </section>
+    <section class="section" id="specifications" aria-labelledby="spec-title">
+      <span class="eyebrow">Hardware &amp; software</span>
+      <h2 id="spec-title">Two controllers, five independent channels</h2>
+      <div class="spec-grid">
+        <div>
+          <h3>Glove · Sensing and transmission</h3>
+          <dl>
+            <dt>Sensor circuit</dt>
+            <dd>Five flex sensors, each in a 3.3 V divider with a 10 kΩ resistor to ground.</dd>
+            <dt>Acquisition</dt>
+            <dd>The glove ESP32 averages 16 samples from each 10-bit ADC input.</dd>
+            <dt>Wireless updates</dt>
+            <dd>Every 20 ms, the glove sends two copies of one ESP-NOW packet containing all five readings and a sequence number.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Hand · Control and actuation</h3>
+          <dl>
+            <dt>Servo drive</dt>
+            <dd>The hand ESP32 generates five 50 Hz PWM signals using its LEDC peripheral at 16-bit resolution.</dd>
+            <dt>Power</dt>
+            <dd>A separate 6 V bench supply powers the five MG996R servos. The supply and hand controller share a ground reference.</dd>
+            <dt>Calibration</dt>
+            <dd>The Arduino C++ firmware learns the straight reading on enable and saves each servo’s travel limits using ESP32 Preferences.</dd>
+          </dl>
+        </div>
+      </div>
+      <details class="pin-map">
+        <summary>View the wiring for each finger</summary>
+        <table>
+          <caption>GPIO assignments from the wiring table and both controller programs</caption>
+          <thead><tr><th scope="col">Finger</th><th scope="col">Glove input</th><th scope="col">Hand output</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Thumb</th><td>GPIO 32</td><td>GPIO 25</td></tr>
+            <tr><th scope="row">Index</th><td>GPIO 33</td><td>GPIO 26</td></tr>
+            <tr><th scope="row">Middle</th><td>GPIO 34</td><td>GPIO 27</td></tr>
+            <tr><th scope="row">Ring</th><td>GPIO 35</td><td>GPIO 32</td></tr>
+            <tr><th scope="row">Pinky</th><td>GPIO 36</td><td>GPIO 33</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+    <section class="section analysis" aria-labelledby="model">
+      <span class="eyebrow">MATLAB &amp; Simulink · Simulation</span>
+      <h2 id="model">How filtering affects finger commands</h2>
+      <p>We wanted the hand to follow a quick bend without repeatedly adjusting the servos when the glove held still. We compared two control models using the same simulated gesture.</p>
+      <div class="study">
+        <div>
+          <h3>01 · Establish a baseline in Simulink</h3>
+          <p>The first model used a sine wave to represent finger motion. It added noise, filtered the signal and limited the output command.</p>
+          <p>For the comparison, we reproduced the second-order Butterworth filter in MATLAB with a cutoff of 1 rad/s. The filter smoothed the signal but lagged behind a quick fist.</p>
+        </div>
+        <figure>
+          <a href="robotic-hand/simulink.webp"><img loading="lazy" src="robotic-hand/simulink.webp" width="1426" height="761" alt="Open the Simulink diagram showing the input, noise source, low-pass filter, gain, saturation and scope"></a>
+          <figcaption>Original Simulink model. Select any figure to enlarge it.</figcaption>
+        </figure>
+      </div>
+      <div class="study">
+        <div>
+          <h3>02 · Model the receiver in MATLAB</h3>
+          <p>Every 20 ms, the receiver moves its filtered reading 20% of the way toward the new sample. It maps the result to a target pulse width and limits each step to 40 µs.</p>
+          <p>The lower plot shows the trade-off. The target rises quickly, while the commanded pulse takes several updates to reach it.</p>
+        </div>
+        <figure>
+          <a href="robotic-hand/v12-signal-chain.png"><img loading="lazy" src="robotic-hand/v12-signal-chain.png" width="3056" height="2000" alt="Open the simulated signal chain. Sensor counts fall during a bend as the commanded servo pulse increases."></a>
+          <figcaption>Simulated input and smoothed readings above, target and rate-limited pulses below.</figcaption>
+        </figure>
+      </div>
+      <aside class="assumptions" aria-label="Simulation assumptions">
+        <strong>Model assumptions</strong>
+        <p>The script assumes one update of radio delay (20 ms) and a noise standard deviation of two ADC counts. It uses the default pulse limits of 700 and 1,700 µs. Actual limits vary by finger.</p>
+      </aside>
+      <div class="study">
+        <div>
+          <h3>03 · Compare the quick-fist response</h3>
+          <p>When the simulated glove finished closing, the Butterworth model had reached only about 2% of its command range. The receiver model reached 90% of its range <strong>0.24 s after glove closure</strong>.</p>
+          <p>This interval describes the simulated command. Measuring how long the physical fingers take to close requires a separate motion test.</p>
+        </div>
+        <figure>
+          <a href="robotic-hand/v12-response.png"><img loading="lazy" src="robotic-hand/modeled-response.webp" width="1220" height="576" alt="Open the quick-fist plot. The receiver command tracks the simulated gesture more closely than the Butterworth baseline."></a>
+          <figcaption>Gray shows the simulated gesture, blue the baseline, dashed gold smoothing alone and red the full receiver model.</figcaption>
+        </figure>
+      </div>
+      <div class="study">
+        <div>
+          <h3>04 · Hold a half bend steady</h3>
+          <p>From 6.6 to 7.5 s in the simulation, the command changed 44 times with smoothing alone and once with the full controller. The full controller adds a 20 µs deadband and a rate limit, so this comparison does not isolate the effect of either feature.</p>
+        </div>
+        <figure class="comparison">
+          <div class="row"><span>Smoothing only</span><span class="track" aria-hidden="true"><span class="bar original"></span></span><strong>44</strong></div>
+          <div class="row"><span>Full controller</span><span class="track" aria-hidden="true"><span class="bar filtered"></span></span><strong>1</strong></div>
+          <figcaption>Servo command changes during the simulated half-bend hold.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="section project-record">
+      <section id="timeline" aria-labelledby="timeline-title">
+        <span class="eyebrow">Fall 2026 · ELEE 4000</span>
+        <h2 id="timeline-title">Project development timeline</h2>
+        <ol class="milestones">
+          <li>
+            <h3>Define the five-finger design</h3>
+            <p>Our proposal paired five glove sensors with five servo-driven fingers. Two ESP32 boards would carry the readings from the glove to the hand.</p>
+          </li>
+          <li>
+            <h3>Switch to positional control</h3>
+            <p>The continuous-rotation servo couldn’t hold a finger in position. We tested an SG90 and chose MG996R servos for the hand.</p>
+            <a href="#challenges">See the hardware fixes ↑</a>
+          </li>
+          <li>
+            <h3>Rebuild the wireless link</h3>
+            <p>After the external radio failed, we moved communication to ESP-NOW. An early close-range test recorded about 50 of 50 updates per second.</p>
+            <a href="#bench">See the bench measurements ↑</a>
+          </li>
+          <li>
+            <h3>Tune each finger independently</h3>
+            <p>We added a learned straight position and separate travel limits for each tendon. The operational prototype follows all five fingers independently.</p>
+            <a href="#home">Read the ring-finger diagnosis ↑</a>
+          </li>
+          <li>
+            <h3>Document the design and test results</h3>
+            <p>In <time datetime="2026-12">December 2026</time>, the project report brought together the hardware design, firmware, bench observations and MATLAB comparison.</p>
+            <a href="#model">Explore the control models ↑</a>
+          </li>
+        </ol>
+      </section>
+      <section id="documentation" aria-labelledby="docs-title">
+        <span class="eyebrow">Project records</span>
+        <h2 id="docs-title">Documentation center</h2>
+        <p>Project documents by Mouhameth Ba and Amna Ben Abdelkader</p>
+        <article class="record-file team-file">
+          <span class="file-info">PPTX · 61 slides · 3.64 MB</span>
+          <h3>Final team presentation</h3>
+          <p>Start with slides 25–26 for troubleshooting and slides 30–32 for the test cases and their recorded status.</p>
+          <a download href="robotic-hand/ELEE4000_Robotic_Hand_Final_Report.pptx">Download presentation <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="record-file">
+          <span class="file-info">PDF · 61 pages · 3.60 MB</span>
+          <h3>Technical report</h3>
+          <p>See the bench setup on page 29 and the recorded observations and outstanding tests on page 33. The appendices include the source code.</p>
+          <a download href="robotic-hand/final-report.pdf">Download report <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="record-file">
+          <span class="file-info">PDF · 1 page · 1.47 MB</span>
+          <h3>Research poster</h3>
+          <p>Compare the glove and hand photographs with the system diagram, simulated response plots and proposed tests.</p>
+          <a download href="robotic-hand/research-poster.pdf">Download poster <span aria-hidden="true">↓</span></a>
+        </article>
+      </section>
+    </div>
+    <section class="section" id="future" aria-labelledby="future-title">
+      <span class="eyebrow">Future work · Proposed experiments</span>
+      <h2 id="future-title">Wrist actuation and programmable grasping</h2>
+      <p>The working hand mirrors five fingers independently. The next two experiments would extend the physical prototype beyond glove control.</p>
+      <div class="experiments">
+        <article>
+          <h3>Can the wrist move without changing the grip?</h3>
+          <p>Start with one powered wrist axis. Route the tendons and wiring across the joint, then check whether wrist motion pulls a finger out of position.</p>
+          <p><strong>Proposed test</strong> Hold the finger commands constant and record fingertip positions relative to the palm as the wrist moves. Compare the drift across repeated cycles.</p>
+        </article>
+        <article>
+          <h3>Can the hand repeat a grasp on command?</h3>
+          <p>Store a sequence of five finger targets for approach, pinch and release. Apply each finger’s calibrated limits and allow the operator to return to glove control.</p>
+          <p><strong>Proposed test</strong> Repeat the sequence with the same object and starting position. Count successful pickups and releases, and record where the object slips.</p>
+        </article>
+      </div>
+      <p class="future-note">The simulator’s gesture buttons only change the drawing. Neither experiment has been implemented on the physical hand.</p>
+      <a class="return-link" href="#main">Back to project overview ↑</a>
     </section>
   </main>
   <footer><div class="wrap"><a href="../projects.html">← All engineering projects</a></div></footer>
+  <script>
+    (() => {
+      const panel = document.querySelector('#simulator');
+      const sliders = [...panel.querySelectorAll('input')];
+      const buttons = [...panel.querySelectorAll('button')];
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const poses = { open: [0,0,0,0,0], fist: [100,100,100,100,100], pinch: [78,78,8,12,16] };
+      // Illustration coordinates only. These are not hardware dimensions or servo limits.
+      const fingers = [
+        [160,322, [70,54,39], 0],
+        [168,210, [78,54,41], -7],
+        [227,197, [85,60,42], -1],
+        [286,207, [78,54,40], 5],
+        [341,230, [61,42,33], 11]
+      ];
+      const rad = Math.PI / 180;
+      function add(parent, tag, attrs) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+        parent.append(node);
+        return node;
+      }
+      const digits = panel.querySelector('#sim-digits');
+      const cables = panel.querySelector('#sim-tendons');
+      const parts = fingers.map(([x,y,lengths], i) => {
+        const group = add(digits, 'g', {});
+        const cable = add(cables, 'path', {d: `M${211+i*18} 398 Q${211+i*18} 320 ${x} ${y}`});
+        const links = lengths.map((_, j) => {
+          const width = (i === 4 ? 35 : 42) - j*3;
+          const segment = add(group, 'g', {});
+          const shell = add(segment, 'rect', {x:-width/2, width, rx:12, fill:'url(#shell)', stroke:'#071421', 'stroke-width':3});
+          const line = add(segment, 'line', {stroke:'currentColor', 'stroke-width':4});
+          add(segment, 'circle', {r:13, fill:'#20394b', stroke:'#081621', 'stroke-width':3});
+          add(segment, 'circle', {r:6, fill:'#071421', stroke:'currentColor', 'stroke-width':2});
+          return {segment, shell, line};
+        });
+        return {group, cable, links};
+      });
+      // Draw the thumb in front of the palm and curled fingers.
+      digits.append(parts[0].group);
+      function draw(values) {
+        fingers.forEach(([x,y,lengths,splay], i) => {
+          const t = values[i]/100;
+          const {group, cable, links} = parts[i];
+          const color = sliders[i].matches(':focus, :hover') ? '#ffb25b' : '#29ddec';
+          group.style.color = color;
+          cable.setAttribute('stroke', color);
+          cable.setAttribute('stroke-dasharray', '7 4');
+          cable.setAttribute('stroke-dashoffset', -t*40);
+          links.forEach(({segment,shell,line}, j) => {
+            // Project each curled link onto the palm plane.
+            const tilt = [74,150,214][j]*t*rad;
+            const angle = (i ? splay*(1-t) : [-58,-40,-25][j]+[-2,68,173][j]*t+[32,19,-12][j]*Math.max(0,(t-.78)/.22))*rad;
+            const length = lengths[j]*(i ? Math.cos(tilt) : 1);
+            const rotation = angle/rad + (length < 0 ? 180 : 0);
+            segment.setAttribute('transform', `translate(${x} ${y}) rotate(${rotation})`);
+            shell.setAttribute('y', -Math.abs(length)-12);
+            shell.setAttribute('height', Math.abs(length)+24);
+            line.setAttribute('y2', -Math.abs(length));
+            x += length*Math.sin(angle);
+            y -= length*Math.cos(angle);
+          });
+        });
+      }
+      let current = poses.open;
+      let frame;
+      function update(target, animate) {
+        cancelAnimationFrame(frame);
+        sliders.forEach((slider,i) => {
+          slider.value = target[i];
+          slider.setAttribute('aria-valuetext', target[i]+'% closed');
+          slider.nextElementSibling.textContent = target[i]+'%';
+        });
+        buttons.forEach(button => button.setAttribute('aria-pressed',
+          poses[button.dataset.pose].every((v,i) => v === target[i])));
+        const start = performance.now();
+        const from = current;
+        function render(now) {
+          const progress = animate && !reduceMotion.matches ? Math.min(1, Math.max(0,(now-start)/350)) : 1;
+          current = target.map((v,i) => v+(from[i]-v)*(1-progress)**3);
+          draw(current);
+          if (progress < 1) frame = requestAnimationFrame(render);
+        }
+        render(start);
+      }
+      sliders.forEach(slider => {
+        slider.addEventListener('input', () => update(sliders.map(s => s.valueAsNumber), false));
+        for (const event of ['focus','blur','pointerenter','pointerleave'])
+          slider.addEventListener(event, () => draw(current));
+      });
+      buttons.forEach(button => button.addEventListener('click', () => update(poses[button.dataset.pose], true)));
+      update(poses.open, false);
+      panel.hidden = false;
+      document.querySelector('.case-nav a[href="#simulator"]').hidden = false;
+    })();
+  </script>
+  <script>
+    (() => {
+      const trace = document.querySelector('#trace');
+      const status = document.querySelector('#trace-stage');
+      const stages = [...document.querySelectorAll('.signal-path li'), document.querySelector('#feedback')];
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let timer;
+      let index = -1;
+
+      function reset() {
+        clearTimeout(timer);
+        stages.forEach(stage => stage.classList.remove('active-stage'));
+        index = -1;
+        status.textContent = '';
+        trace.textContent = reduced.matches ? 'Step through signal path' : 'Play signal path';
+      }
+
+      function advance() {
+        if (index >= 0) stages[index].classList.remove('active-stage');
+        index++;
+        if (index === stages.length) return reset();
+        stages[index].classList.add('active-stage');
+        const heading = stages[index].querySelector('h3, strong');
+        status.textContent = (index + 1) + '/6 · ' + heading.textContent.replace('← ', '');
+        if (reduced.matches) {
+          trace.textContent = index === stages.length - 1 ? 'Reset signal path' : 'Next stage';
+        } else {
+          trace.textContent = 'Stop playback';
+          timer = setTimeout(advance, 1250);
+        }
+      }
+
+      trace.addEventListener('click', () => {
+        if (!reduced.matches && index >= 0) reset();
+        else advance();
+      });
+      reduced.addEventListener('change', reset);
+      reset();
+      trace.hidden = false;
+    })();
+  </script>
 </body>
 </html>
