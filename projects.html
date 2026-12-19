@@ -495,6 +495,84 @@
     .filter-buttons { gap: 0.5rem; }
     .filter-btn { padding: 0.7rem 1.5rem; font-size: 0.85rem; }
   }
+  /* Featured robotic hand — keep the outer card available to the category filter. */
+  .project-card.hand-feature {
+    grid-column: 1 / -1;
+    min-width: 0;
+    scroll-margin-top: 5rem;
+    padding: clamp(1rem, 3.2vw, 3rem);
+    color: #d3e0ec;
+    background:
+      linear-gradient(#50deef08 1px, transparent 1px) center / 36px 36px,
+      linear-gradient(90deg, #50deef08 1px, transparent 1px) center / 36px 36px,
+      radial-gradient(ellipse at 15% 35%, #103346, #070d14 72%);
+    border: 1px solid #356275;
+    font: 400 1rem/1.55 system-ui, sans-serif;
+    transition: border-color .25s, box-shadow .25s, opacity .25s;
+  }
+  .hand-feature::before { content: none; }
+  .hand-feature:hover, .hand-feature:focus-within {
+    transform: none;
+    border-color: #50deef;
+    box-shadow: 0 0 30px #50deef1a;
+  }
+  .hand-heading, .hand-tools, .hand-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+  .hand-heading {
+    justify-content: space-between;
+    font: 700 .8rem/1.5 ui-monospace, Consolas, monospace;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #ffbf72;
+  }
+  .hand-status { display: flex; align-items: center; gap: .65rem; color: #62ebbc; }
+  .hand-status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px #62ebbc22; }
+  .hand-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    margin-block: 1.6rem;
+  }
+  .hand-photo { overflow: hidden; border-radius: .85rem; border: 1px solid #356275; }
+  .hand-photo img { display: block; width: 100%; height: auto; transition: transform .4s; }
+  .hand-feature #hand-title {
+    margin: 0 0 .85rem;
+    color: #f3f5f7;
+    font: 750 clamp(1.65rem, 2.65vw, 2.4rem)/1.1 system-ui, sans-serif;
+    text-transform: none;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .hand-copy h2 span { display: block; color: #50deef; font: inherit; }
+  .hand-copy p { margin: .85rem 0 0; }
+  .hand-copy .hand-course, .hand-copy .hand-team { margin: .15rem 0; font-size: .92rem; }
+  .hand-copy .hand-team { font-weight: 650; color: white; }
+  .hand-tools { list-style: none; margin: 0; padding: 0; gap: .5rem; }
+  .hand-tools li { padding: .3rem .75rem; border: 1px solid #356275; border-radius: .45rem; background: #102531; color: #91edfa; font-size: .85rem; font-weight: 600; }
+  .hand-metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.5rem 0; padding: 1.1rem 0; border-block: 1px solid #31404d; }
+  .hand-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; text-align: center; padding: 0 .5rem; }
+  .hand-metrics div + div { border-left: 1px solid #31404d; }
+  .hand-metrics dt { font: inherit; font-size: .92rem; color: #c0cbd5; letter-spacing: normal; text-transform: none; margin: 0; }
+  .hand-metrics dd { margin: 0; padding: 0; font-size: 1.85rem; line-height: 1.3; color: #50deef; font-weight: 700; }
+  .hand-links a { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 46px; padding: .65rem 1.2rem; border: 1px solid #496071; border-radius: .45rem; color: #f3f5f7; font-weight: 650; }
+  .hand-links a:first-child { background: #50deef; color: #070d14; border-color: transparent; }
+  .hand-links a:hover { background: #b4eef5; color: #070d14 !important; }
+  .hand-links a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hand-feature:hover .hand-photo img { transform: scale(1.015); }
+  }
+  @media (max-width: 62rem) {
+    .hand-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 36rem) {
+    .hand-links, .hand-metrics { grid-template-columns: minmax(0, 1fr); display: grid; }
+    .hand-metrics div { flex-direction: row; justify-content: space-between; gap: .5rem; text-align: left; padding: .35rem 0; }
+    .hand-metrics div + div { border: 0; }
+    .hand-metrics dd { white-space: nowrap; font-size: 1.35rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-card.hand-feature, .hand-photo img, .hand-links a { transition: none; }
+  }
 </style>
 </head>
 
@@ -598,28 +676,36 @@
     <!-- Projects Grid -->
     <div class="projects-grid">
 
-      <article class="project-card" data-category="robotics mechatronics software">
-        <div class="project-image">
-          <img src="projects/robotic-hand/glove-demo.webp" width="1365" height="768" alt="A flex-sensor glove controlling the 3D-printed robotic hand on the lab bench" />
+      <article class="project-card hand-feature" data-category="robotics mechatronics software" aria-labelledby="hand-title">
+        <div class="hand-heading">
+          <span>Featured engineering project</span>
+          <span class="hand-status">Fully operational</span>
         </div>
-        <div class="project-content">
-          <h3 class="project-title">Wireless Gesture-Controlled Robotic Hand</h3>
-          <div class="project-tech-tags">
-            <span class="tech-tag">ESP32</span>
-            <span class="tech-tag">ESP-NOW</span>
-            <span class="tech-tag">Arduino C++</span>
-            <span class="tech-tag">MATLAB</span>
+        <div class="hand-layout">
+          <div class="hand-photo">
+            <img src="projects/robotic-hand/glove-demo.webp" width="1365" height="768" loading="lazy"
+                 alt="A flex-sensor glove and the 3D-printed hand demonstrating a pinch on the lab bench" />
           </div>
-          <p class="project-description">Amna Ben Abdelkader and I built a glove that lets the wearer move each finger of a 3D-printed hand independently. An ESP32 reads five flex sensors and sends the readings wirelessly to the hand.</p>
-          <ul class="project-highlights">
-            <li>Each finger learns its straight reading when enabled.</li>
-            <li>Individual servo limits match the travel of each tendon.</li>
-          </ul>
-          <div class="project-stats">
-            <div class="stat-item"><span class="stat-number">5</span><span class="stat-label">Independent fingers</span></div>
-            <div class="stat-item"><span class="stat-number">50 Hz</span><span class="stat-label">Glove updates</span></div>
+          <div class="hand-copy">
+            <h2 id="hand-title">Wireless Gesture-Controlled <span>Robotic Hand</span></h2>
+            <p class="hand-course">University of Detroit Mercy · ELEE 4000 · Fall 2026</p>
+            <p class="hand-team">Mouhameth Ba and Amna Ben Abdelkader</p>
+            <p>We built a glove that controls each finger of a 3D-printed hand independently. The glove sends five sensor readings over ESP-NOW. The hand rejects duplicate packets and drives one servo per tendon.</p>
+            <p>We calibrated each finger’s travel limits on the bench and modeled the controller’s response in MATLAB.</p>
           </div>
-          <a href="projects/robotic-hand.html" class="project-cta">Explore the robotic hand →</a>
+        </div>
+        <ul class="hand-tools" aria-label="Technologies">
+          <li>ESP32</li><li>ESP-NOW</li><li>Arduino C++</li><li>MATLAB</li><li>Simulink</li><li>PWM</li>
+        </ul>
+        <dl class="hand-metrics">
+          <div><dt>Operational fingers</dt><dd>5 / 5</dd></div>
+          <div><dt>Nominal command rate</dt><dd>50 Hz</dd></div>
+          <div><dt>MG996R servos</dt><dd>5</dd></div>
+        </dl>
+        <div class="hand-links">
+          <a href="projects/robotic-hand.html">Explore case study <span aria-hidden="true">→</span></a>
+          <a href="projects/robotic-hand.html#simulator">Try simulator</a>
+          <a href="projects/robotic-hand.html#documentation">Documentation</a>
         </div>
       </article>
 
