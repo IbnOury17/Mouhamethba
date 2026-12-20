@@ -1,790 +1,702 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
-  <title>About Me | Mouhameth Ba</title>
-<meta name="description" content="From Senegal to industrial robotics in the US. My journey in mechatronics engineering, automation systems, and hands-on problem solving.">
-  
-		
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Mouhameth Ba | Mechatronics &amp; Robotics</title>
+  <meta name="description" content="Follow Mouhameth Ba’s journey from Dakar to Detroit, from industrial robotics and automotive controls to engineering studies at the University of Detroit Mercy.">
   <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://mouhamethba/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://mouhamethba">
-  <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://mouhamethba/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+  <meta name="theme-color" content="#07241e">
+  <link rel="canonical" href="https://mouhamethba.com/bio.html">
 
-<style>
-    /* Hero Stats Section */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin: 3rem 0;
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://mouhamethba.com/bio.html">
+  <meta property="og:title" content="About Mouhameth Ba | From Dakar to Detroit">
+  <meta property="og:description" content="My journey from Senegal to Michigan, working in industrial automation and studying mechatronics and robotics.">
+  <meta property="og:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
+  <meta property="og:image:alt" content="Mouhameth Ba in a green graduation cap and gown">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
+  <meta name="twitter:image:alt" content="Mouhameth Ba in a green graduation cap and gown">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://mouhamethba.com/bio.html",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Mouhameth Ba",
+        "image": "https://mouhamethba.com/images/gradmouhametba.jpg",
+        "sameAs": ["https://www.linkedin.com/in/mouhameth-ba-588b82207/"]
+      }
     }
-    
-    .stat-card {
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.1) 0%, rgba(91, 192, 222, 0.05) 100%);
-      padding: 2rem;
-      border-radius: 15px;
-      text-align: center;
-      border: 2px solid rgba(91, 192, 222, 0.3);
-      transition: all 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(91, 192, 222, 0.2), transparent);
-      transition: left 0.6s ease;
-    }
-    
-    .stat-card:hover::before {
-      left: 100%;
-    }
-    
-    .stat-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      border-color: #5bc0de;
-      box-shadow: 0 15px 40px rgba(91, 192, 222, 0.3);
-    }
-    
-    .stat-number {
-      font-size: 3rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-    
-    .stat-label {
-      color: #999;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 600;
-    }
-    
-    .stat-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      display: block;
-      opacity: 0.8;
-    }
-
-    /* Modern Section Cards */
-    .content-card {
-      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-      padding: 3rem;
-      border-radius: 20px;
-      margin: 2.5rem 0;
-      border: 1px solid rgba(91, 192, 222, 0.2);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-    
-    .content-card::after {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      background: linear-gradient(135deg, #5bc0de, #2ecc71, #5bc0de);
-      border-radius: 20px;
-      z-index: -1;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    .content-card:hover {
-      transform: translateY(-5px);
-      border-color: transparent;
-    }
-    
-    .content-card:hover::after {
-      opacity: 0.3;
-    }
-
-    /* Icon Headers */
-    .section-header {
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--bio-accent); outline-offset: 3px; }
+    summary { cursor: pointer; }
+    .skip { position: fixed; top: .5rem; left: .5rem; z-index: 10; background: var(--bio-cream); color: var(--bio-bg); padding: .7rem; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    #main:focus-visible { outline-offset: -3px; }
+    @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+    #header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 2px solid rgba(91, 192, 222, 0.3);
+      padding: .5rem 6vw;
+      background: #07241ef5;
+      border-bottom: 1px solid #ffffff21;
+      color: var(--bio-cream);
+      font-weight: 650;
     }
-    
-    .section-icon {
-      font-size: 2.5rem;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .section-header h3 {
-      margin: 0;
-      color: #5bc0de;
-    }
-
-    /* Skills Tags */
-    .skills-showcase {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 2rem 0;
-    }
-    
-    .skill-badge {
-      background: rgba(91, 192, 222, 0.1);
-      border: 2px solid rgba(91, 192, 222, 0.4);
-      padding: 0.7rem 1.5rem;
-      border-radius: 30px;
-      font-weight: 600;
-      color: #5bc0de;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      position: relative;
-    }
-    
-    .skill-badge::before {
-      content: '⚡';
-      margin-right: 0.5rem;
-      font-size: 1.2rem;
-    }
-    
-    .skill-badge:hover {
-      background: rgba(91, 192, 222, 0.2);
-      border-color: #5bc0de;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(91, 192, 222, 0.3);
-    }
-
-    /* Heritage Section - Enhanced */
-    .heritage-section {
-      background: linear-gradient(135deg, 
-        rgba(0, 159, 73, 0.15) 0%,
-        rgba(252, 209, 22, 0.1) 50%,
-        rgba(250, 2, 11, 0.1) 100%
-      );
-      padding: 4rem 2rem;
-      border-radius: 25px;
-      margin: 4rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .heritage-section::before {
-      content: '';
+    #header a, #header summary { display: flex; align-items: center; min-height: 44px; }
+    #header summary { border: 1px solid var(--bio-edge); border-radius: .45rem; padding: 0 1rem; gap: .7rem; list-style: none; }
+    #header summary::-webkit-details-marker { display: none; }
+    #header summary::after { content: ""; width: 1rem; height: .7rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+    #menu { position: relative; }
+    #menu nav {
       position: absolute;
-      top: 0;
-      left: 0;
       right: 0;
-      height: 8px;
-      background: linear-gradient(90deg, #009F49 0%, #FCD116 50%, #E51D25 100%);
+      top: calc(100% + .6rem);
+      width: min(17rem, 88vw);
+      max-height: calc(100vh - 5rem);
+      max-height: calc(100dvh - 5rem);
+      overflow: auto;
+      background: var(--bio-panel);
+      border: 1px solid var(--bio-edge);
+      border-radius: .8rem;
+      padding: .7rem;
+      box-shadow: 0 1rem 2rem #0005;
     }
+    #menu a { padding: 0 .8rem; }
+    #menu a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+    #menu a[aria-current], #menu a:hover { color: var(--bio-accent); }
 
-    /* Timeline - Enhanced */
-    .journey-timeline {
-      position: relative;
-      padding: 3rem 0;
-      margin: 3rem 0;
+
+    /* Bio introduction */
+    body {
+      --bio-cream: #fff4d8;
+      --bio-bg: #07241e;
+      --bio-panel: #10352b;
+      --bio-accent: #eac16e;
+      --bio-muted: #dce7d5;
+      --bio-edge: #526d51;
     }
-    
-    .timeline-item {
-      display: flex;
-      gap: 2.5rem;
-      margin-bottom: 3rem;
-      position: relative;
-      opacity: 0;
-      animation: slideIn 0.6s ease forwards;
+    #banner.bio-hero {
+      margin: 0;
+      padding: clamp(5rem, 9vw, 8rem) 6vw clamp(4rem, 7vw, 7rem);
+      background:
+        linear-gradient(#eac16e0b 1px, transparent 1px) center / 44px 44px,
+        linear-gradient(90deg, #eac16e0b 1px, transparent 1px) center / 44px 44px,
+        radial-gradient(ellipse at 75% 42%, #1c4c3c, var(--bio-bg) 68%);
+      color: var(--bio-cream);
+      font: 400 1rem/1.55 system-ui, sans-serif;
     }
-    
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+    .bio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 6vw;
+      align-items: center;
+      max-width: 1180px;
+      margin: auto;
     }
-    
-    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
-    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
-    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
-    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
-    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
-    
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: 30px;
-      top: 70px;
-      bottom: -50px;
-      width: 3px;
-      background: linear-gradient(to bottom, #009F49 0%, #FCD116 50%, #E51D25 100%);
+    #banner.bio-hero p {
+      margin: 0;
+      font: inherit;
+      color: var(--bio-muted);
+      text-transform: none;
+      letter-spacing: normal;
     }
-    
-    .timeline-item:last-child::before {
-      display: none;
+    #banner.bio-hero .bio-fields {
+      color: #94e0bc;
+      font: 650 .85rem/1.6 ui-monospace, Consolas, monospace;
+      letter-spacing: .085em;
+      text-transform: uppercase;
     }
-    
-    .timeline-dot {
-      width: 70px;
-      height: 70px;
-      background: linear-gradient(135deg, #009F49 0%, #FCD116 100%);
-      border-radius: 50%;
-      display: flex;
+    #banner #bio-name {
+      font: 750 clamp(3rem, 6.25vw, 5.6rem)/1.06 system-ui, sans-serif;
+      letter-spacing: -.06em;
+      text-transform: none;
+      margin: .8rem 0 1.3rem;
+      padding: 0;
+      border: 0;
+    }
+    #bio-name span { color: var(--bio-accent); font: inherit; }
+    #banner.bio-hero .bio-intro { max-width: 51ch; font-size: clamp(1.06rem, 1.38vw, 1.22rem); }
+    .bio-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .bio-links a {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
-      flex-shrink: 0;
-      border: 5px solid rgba(0,0,0,0.4);
-      box-shadow: 0 5px 20px rgba(0, 159, 73, 0.4);
-      z-index: 1;
-      position: relative;
-      transition: all 0.3s ease;
+      padding: .7rem 1rem;
+      border: 1px solid var(--bio-edge);
+      border-radius: .5rem;
+      min-height: 46px;
+      font-weight: 650;
+      background: var(--bio-panel);
     }
-    
-    .timeline-item:hover .timeline-dot {
-      transform: scale(1.15) rotate(5deg);
-      box-shadow: 0 8px 30px rgba(0, 159, 73, 0.6);
-    }
-    
-    .timeline-content {
-      flex: 1;
-      padding: 2rem;
-      background: rgba(255,255,255,0.05);
-      border-radius: 15px;
-      border-left: 4px solid #009F49;
-      transition: all 0.3s ease;
-    }
-    
-    .timeline-content:hover {
-      background: rgba(255,255,255,0.08);
-      transform: translateX(10px);
-      box-shadow: 0 10px 30px rgba(0, 159, 73, 0.2);
-    }
-    
-    .timeline-year {
-      color: #FCD116;
-      font-weight: 800;
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    
-    .timeline-content h4 {
-      color: #009F49;
-      margin-bottom: 1rem;
-      font-size: 1.4rem;
+    .bio-links a:first-child { background: var(--bio-accent); color: var(--bio-bg); }
+    .bio-links a:hover { background: #ffe3a6; color: #07241e !important; }
+    .bio-media { position: relative; margin: 0; width: min(100%, 400px); justify-self: center; }
+    .bio-portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      display: block;
+      object-fit: cover;
+      object-position: center 42%;
+      border-radius: 1.3rem;
+      border: 1px solid #526d51;
     }
 
-    /* Wolof Section - Enhanced */
-    .wolof-section {
-      background: linear-gradient(135deg, rgba(0, 159, 73, 0.2) 0%, rgba(0, 159, 73, 0.05) 100%);
-      border: 3px solid #009F49;
-      border-radius: 20px;
-      padding: 3rem;
-      margin: 3rem 0;
+    body { background: var(--bio-bg); color: var(--bio-muted); }
+    h1, h2, h3, h4, strong { color: var(--bio-cream); }
+    .bio-study { margin: 1.6rem 0; border-left: 2px solid var(--bio-accent); padding-left: 1rem; }
+    .bio-study strong { display: block; }
+    .bio-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1180px;
+      margin: clamp(2rem, 4vw, 4rem) auto 0;
+      padding: 1.4rem 0;
+      border-block: 1px solid var(--bio-edge);
       text-align: center;
-      position: relative;
-      overflow: hidden;
+      list-style: none;
     }
-    
-    .wolof-section::before {
-      content: '🇸🇳';
+    .bio-facts li { padding: 0 .4rem; }
+    .bio-facts li + li { border-left: 1px solid var(--bio-edge); }
+    .bio-facts strong { display: block; color: var(--bio-accent); font-size: 2rem; line-height: 1.2; }
+    .inner { width: min(88vw, 62rem); margin: auto; }
+    #footer { padding: 2rem 0; background: var(--bio-panel); }
+    #footer ul { list-style: none; padding: 0; }
+    #footer a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--bio-accent); text-decoration: underline; }
+    @media (max-width: 850px) {
+      .bio-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .bio-media { width: min(100%, 320px); }
+      .bio-facts { font-size: .875rem; }
+    }
+    @media (max-width: 520px) {
+      .bio-links a { width: 100%; }
+      .bio-facts { grid-template-columns: 1fr; gap: .6rem; text-align: left; }
+      .bio-facts li + li { border: 0; }
+      .bio-facts strong { display: inline-block; width: 2rem; font-size: 1.35rem; }
+    }
+
+    @media (max-width: 23rem), (max-height: 26rem) {
+      #header { position: relative; }
+      #banner.bio-hero { padding-top: 2rem; }
+      html { scroll-padding-top: .75rem; }
+      #menu { position: static; }
+      #menu nav { right: 6vw; max-height: 55vh; }
+    }
+
+    /* Engineering philosophy and goals */
+    .engineering-view {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 2rem;
+      border-top: 1px solid var(--bio-edge);
+      padding: clamp(2rem, 4vw, 3rem) 0;
+    }
+    .engineering-view h2, .roots h2 {
+      margin: .65rem 0 0;
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    .engineering-view p, .roots p { margin: 0; }
+    .engineering-copy { line-height: 1.7; }
+    .engineering-copy p + p { margin-top: 1rem; }
+    .engineering-copy .bio-links { margin-top: 1.5rem; }
+    .engineering-copy a { line-height: 1.4; }
+    @media (max-width: 760px) {
+      .engineering-view { grid-template-columns: 1fr; gap: 1.2rem; }
+    }
+
+    /* Personal journey */
+    .heritage-section { margin: 5rem auto 3rem; }
+    .journey-heading {
+      margin: .5rem 0 2.5rem;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+    .journey-heading span { color: var(--bio-accent); }
+    .journey-list { margin: 0 auto 3rem; padding: 0; list-style: none; }
+    .journey-list li {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      position: relative;
+      padding-bottom: 2rem;
+    }
+    .journey-list li:last-child { padding-bottom: 0; }
+    .journey-list li:not(:last-child)::before {
+      content: "";
       position: absolute;
-      font-size: 15rem;
-      opacity: 0.05;
-      top: 50%;
-      left: 50%;
+      left: 12rem;
+      top: .85rem;
+      height: 100%;
+      border-left: 1px solid var(--bio-edge);
+    }
+    .journey-list li:nth-last-child(2)::before { border-left-style: dashed; }
+    .journey-date {
+      display: block;
+      color: var(--bio-accent);
+      font: 650 .86rem/1.7rem ui-monospace, Consolas, monospace;
+    }
+    .journey-entry { position: relative; padding-left: 2rem; }
+    .journey-entry::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .85rem;
       transform: translate(-50%, -50%);
+      width: .82rem;
+      height: .82rem;
+      background: var(--bio-accent);
+      border: 2px solid var(--bio-accent);
+      border-radius: 50%;
     }
-    
-    .wolof-phrase {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #009F49 0%, #FCD116 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-      font-style: italic;
-      position: relative;
-      z-index: 1;
+    .journey-current .journey-entry::before {
+      background: #94e0bc;
+      border-color: #94e0bc;
+      box-shadow: 0 0 0 .32rem #94e0bc25;
     }
-    
-    .wolof-translation {
-      font-size: 1.3rem;
-      color: #ccc;
-      margin-bottom: 2rem;
-      font-weight: 600;
-      position: relative;
-      z-index: 1;
+    .journey-next .journey-entry::before { background: var(--bio-bg); }
+    .journey-current .journey-date { color: #94e0bc; }
+    .journey-entry h3 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+    .journey-entry p { margin: .4rem 0 0; max-width: 64ch; }
+    @media (max-width: 740px) {
+      .journey-list li { display: block; padding-left: 1.8rem; }
+      .journey-list li:not(:last-child)::before { left: .45rem; }
+      .journey-entry { padding: 0; }
+      .journey-entry::before { left: -1.35rem; top: -.85rem; }
     }
-    
-    .wolof-context {
-      font-size: 1rem;
-      color: #999;
-      line-height: 1.8;
-      max-width: 700px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Flag Accent - Enhanced */
+    /* Senegalese heritage */
     .flag-accent {
-      display: flex;
-      height: 8px;
-      margin: 3rem 0;
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      height: .3rem;
+      width: 6rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, #009f49 33.33%, #fcd116 33.33% 66.66%, #e51d25 66.66%);
     }
-    
-    .flag-accent div {
-      flex: 1;
+    .roots {
+      padding: clamp(1.4rem, 5vw, 4rem);
+      margin: 4rem 0;
+      background: var(--bio-panel);
+      border: 1px solid var(--bio-edge);
+      border-radius: 1rem;
     }
-    
-    .flag-green { background: #009F49; }
-    .flag-yellow { background: #FCD116; }
-    .flag-red { background: #E51D25; }
-
-    /* CTA Buttons Enhancement */
-    .cta-container {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin: 2.5rem 0;
-    }
-    
-    .cta-button {
-      flex: 1;
-      min-width: 200px;
-      padding: 1.5rem 2.5rem;
-      border-radius: 15px;
-      font-weight: 700;
-      text-align: center;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    
-    .cta-primary {
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      color: #000;
-      border: none;
-    }
-    
-    .cta-secondary {
-      background: transparent;
-      border: 2px solid #5bc0de;
-      color: #5bc0de;
-    }
-    
-    .cta-button:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(91, 192, 222, 0.4);
-    }
-
-    /* Featured Article Card */
-    .featured-card {
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%);
-      padding: 2.5rem;
-      border-radius: 20px;
-      border: 2px solid rgba(91, 192, 222, 0.4);
+    .roots blockquote {
       margin: 2rem 0;
-      transition: all 0.3s ease;
+      padding-left: clamp(1rem, 3vw, 2rem);
+      border-left: 3px solid var(--bio-accent);
     }
-    
-    .featured-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(91, 192, 222, 0.3);
-      border-color: #5bc0de;
+    .roots [lang="wo"] {
+      font: italic clamp(1.7rem, 3.6vw, 3rem)/1.2 Georgia, serif;
+      color: var(--bio-cream);
+      text-wrap: balance;
     }
-    
-    .featured-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      color: #000;
-      padding: 0.5rem 1.5rem;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.85rem;
+    .roots .translation { margin-top: .75rem; color: var(--bio-accent); }
+    .roots > p:last-child { max-width: 66ch; line-height: 1.75; }
+
+    /* Personal story and OCC profile */
+    .bio-story {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      align-items: start;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding-block: 1rem clamp(3rem, 6vw, 6rem);
+    }
+    .story-label, .occ-date {
+      margin: 0;
+      font: 650 .82rem/1.55 ui-monospace, Consolas, monospace;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 1rem;
+    }
+    .story-label { color: var(--bio-accent); }
+    .bio-story h2 {
+      margin: .7rem 0 1.5rem;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .story-copy p + p, .story-copy h2 + p {
+      margin: 1.1rem 0 0;
+      line-height: 1.75;
+      font-size: 1.05rem;
+    }
+    .occ-profile {
+      background: var(--bio-cream);
+      color: var(--bio-bg);
+      border-radius: 1rem;
+      border-top: .4rem solid var(--bio-accent);
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+    }
+    .occ-date { color: #305744; }
+    .occ-profile h2 {
+      color: inherit;
+      font-size: clamp(1.55rem, 2.3vw, 2rem);
+      font-family: Georgia, serif;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+      text-wrap: pretty;
+    }
+    .occ-profile a {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 46px;
+      padding: .6rem 1rem;
+      border-radius: .5rem;
+      background: var(--bio-bg);
+      color: var(--bio-cream);
+      font-weight: 650;
+    }
+    .occ-profile a:focus-visible { outline-color: var(--bio-bg); }
+    @media (max-width: 850px) {
+      .bio-story { grid-template-columns: 1fr; }
+    }
+    /* Education and credentials */
+    .credentials {
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+      border-top: 1px solid var(--bio-edge);
+      margin-bottom: 3rem;
+    }
+    .credentials h2 {
+      margin: .65rem 0 2rem;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .credentials h3 { margin: .4rem 0; line-height: 1.3; font-size: 1.24rem; }
+    .credentials p { margin: 0; }
+    .credential-row, .qualification-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .credential-row {
+      grid-template-columns: 30% 1fr;
+      padding: 1.45rem 0;
+      border-top: 1px solid var(--bio-edge);
+    }
+    .credential-row h3 { margin-top: 0; }
+    .credential-row .story-label { color: #94e0bc; }
+    .qualification-grid { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+    .qualification-grid article {
+      background: var(--bio-panel);
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border-radius: 1rem;
+      border: 1px solid var(--bio-edge);
+    }
+    .qualification-grid a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: .65rem;
+      color: var(--bio-accent);
+      text-decoration: underline;
+      text-underline-offset: .24em;
+    }
+    .qualification-grid a:hover { color: var(--bio-cream); }
+    @media (max-width: 700px) {
+      .credential-row, .qualification-grid { grid-template-columns: 1fr; }
+      .credential-row { gap: .5rem; }
     }
 
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .stat-number { font-size: 2rem; }
-      .timeline-item { flex-direction: column; gap: 1rem; }
-      .timeline-dot { width: 60px; height: 60px; font-size: 1.5rem; }
-      .wolof-phrase { font-size: 1.5rem; }
-      .content-card { padding: 2rem; }
-    }
   </style>
 </head>
 
-<body class="is-preload">
-
-<div id="page-wrapper">
-
-  <!-- Header -->
-  <header id="header">
-    <h1><a href="index.html">Mouhameth Ba</a></h1>
-    <nav>
-      <a href="#menu">Menu</a>
-    </nav>
-  </header>
-
-  <!-- Menu -->
-  <nav id="menu">
-    <div class="inner">
-      <h2>Menu</h2>
-      <ul class="links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="bio.html">Bio</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <a href="#" class="close">Close</a>
-    </div>
-  </nav>
-
-  <!-- Wrapper -->
-  <section id="wrapper">
-    <header>
-      <div class="inner">
-        <h2>About Me</h2>
-        <p>Bridging Hands-On Industrial Experience with Engineering Innovation</p>
-      </div>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div id="page-wrapper">
+    <header id="header">
+      <a href="index.html">Mouhameth Ba</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Portfolio">
+          <a href="index.html">Home</a>
+          <a href="bio.html" aria-current="page">Bio</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </details>
     </header>
+    <main id="main" tabindex="-1">
+    <section id="banner" class="bio-hero" aria-label="Introduction to Mouhameth Ba">
+      <div class="bio-layout">
+        <div>
+          <p class="bio-fields">About me · Mouhameth Ba</p>
+          <h1 id="bio-name">From Dakar<br><span>to Detroit</span></h1>
+          <p class="bio-intro">My grandmother raised me in Dakar, Senegal, where I learned to be resourceful and persistent. In Michigan, I’ve gone from maintaining industrial robots to designing and programming robots of my own.</p>
+          <div class="bio-study">
+            <strong>Mechatronics &amp; Robotics Systems Engineering</strong>
+            University of Detroit Mercy
+          </div>
+          <div class="bio-links">
+            <a href="#journey">Explore My Journey <span aria-hidden="true">&nbsp;↓</span></a>
+            <a href="projects.html">View Engineering Projects <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </div>
+        <figure class="bio-media">
+          <img class="bio-portrait" src="images/gradmouhametba.jpg" width="400" height="600"
+               fetchpriority="high" alt="Mouhameth Ba in a green graduation cap and gown">
+        </figure>
+      </div>
+      <ul class="bio-facts" aria-label="Highlights">
+        <li><strong>4</strong> Degrees earned</li>
+        <li><strong>8</strong> SACA Gold certifications</li>
+        <li><strong>2</strong> Continents</li>
+      </ul>
+    </section>
 
     <div class="wrapper">
       <div class="inner">
+        <!-- Personal story and OCC recognition -->
+        <div class="bio-story">
+          <section class="story-copy" aria-labelledby="story-title">
+            <p class="story-label">Personal story</p>
+            <h2 id="story-title">What the factory floor taught me</h2>
+            <p>
+              Growing up in Senegal, West Africa, I learned to work with what I had.
+              When I moved to the United States in 2020 to study engineering, I brought
+              that habit with me. I still draw on it when I’m troubleshooting a machine.
+            </p>
+            <p>
+              I worked on Amazon Robotics systems through CBRE and completed a controls
+              engineering co-op at General Motors in Arlington, Texas. Today, I support
+              automotive manufacturing as a <strong>Maintenance Technician II (Controls)
+              at Kautex Textron</strong>. When a machine stops, I want to know what
+              went wrong and how I’d design the system to make that problem easier to solve.
+            </p>
+            <p>
+              After earning three associate degrees at Oakland Community College, I
+              transferred to the <strong>University of Detroit Mercy</strong> in fall 2025.
+              I study Mechatronics &amp; Robotics Systems Engineering with a concentration
+              in Electrical Engineering and am pursuing a minor in Mathematics.
+            </p>
+            <p>
+              In summer 2027, I’ll join GM’s Global Manufacturing Robotics &amp; Automation
+              team as an intern at the Warren Technical Center. I expect to graduate in
+              winter 2028 and plan to pursue an M.S. in Vehicle Cyber Engineering.
+            </p>
+          </section>
 
-        <!-- Stats Overview -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-icon">🎓</span>
-            <span class="stat-number">4</span>
-            <span class="stat-label">Degrees Earned</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-icon">🏆</span>
-            <span class="stat-number">8</span>
-            <span class="stat-label">SACA Gold Certs</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-icon">🤖</span>
-            <span class="stat-number">3+</span>
-            <span class="stat-label">Years in Robotics</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-icon">🌍</span>
-            <span class="stat-number">2</span>
-            <span class="stat-label">Continents</span>
-          </div>
+          <article class="occ-profile" aria-labelledby="occ-title">
+            <p class="occ-date">Oakland Community College<br><time datetime="2025-05-16">May 16, 2025</time></p>
+            <h2 id="occ-title">Engineering a New Future: OCC Graduate Overcomes Language Barrier and Earns Degree</h2>
+            <p>
+              When I arrived in the U.S., I used Google Translate to ask for directions
+              at the airport. In this graduation profile, I shared how English classes
+              at OCC helped me go from translating on my phone to having conversations
+              on my own.
+            </p>
+            <a href="https://www.oaklandcc.edu/news/press-releases/mouhameth_ba_2025grad"
+               target="_blank" rel="noopener noreferrer" aria-label="Read the OCC profile (opens in a new tab)">
+              Read the OCC profile <span aria-hidden="true">↗</span>
+            </a>
+          </article>
         </div>
-
-        <!-- Who I Am Section -->
-        <section class="content-card">
-          <div class="section-header">
-            <span class="section-icon">👨‍💼</span>
-            <h3 class="major">Who I Am</h3>
+        <section class="credentials" aria-labelledby="credentials-title">
+          <p class="story-label">Qualifications</p>
+          <h2 id="credentials-title">Education &amp; certifications</h2>
+          <div class="credential-row">
+            <p class="story-label">In progress<br>Expected winter 2028</p>
+            <div>
+              <h3>University of Detroit Mercy</h3>
+              <p>B.S. in Mechatronics &amp; Robotics Systems Engineering</p>
+              <p>Electrical Engineering concentration · Mathematics minor</p>
+            </div>
           </div>
-          <p>
-            My name is <strong>Mouhameth Ba</strong>, and I am originally from <strong>Senegal, West Africa</strong>.
-            I grew up learning the importance of resourcefulness and practical problem-solving 
-            skills that continue to shape how I approach engineering today. In 2020, 
-            I moved to the United States to pursue an engineering education while 
-            staying closely connected to my roots.
-          </p>
-          <p>
-            I am currently a <strong>Mechatronics & Robotics Systems Engineering student</strong> 
-            with a concentration in Electrical Engineering at the University of Detroit Mercy,
-            where I transferred in Fall 2025. I am pursuing a minor in Mathematics and expect to graduate in Winter 2028. I plan to pursue an M.S. in Vehicle Cyber Engineering. Before transferring, I earned three associate 
-            degrees from Oakland Community College, building a strong technical and academic foundation.
-          </p>
-          <p>
-            Alongside my studies, I work as a <strong>Maintenance Technician II (Controls)</strong> at Kautex Textron, supporting automotive manufacturing automation. Previously, I worked on Amazon Robotics systems through CBRE and completed a controls engineering co-op at General Motors in Arlington, Texas. In Summer 2027, I will join GM's Global Manufacturing Robotics &amp; Automation team at the Warren Technical Center.
-          </p>
-          <p>
-            What drives me most is working at the <strong>intersection of hands-on 
-            troubleshooting and engineering-level thinking</strong>. My journey—from Senegal 
-            to the United States, and from technician to engineer—has strengthened 
-            my adaptability, resilience, and ability to bridge practical experience with engineering theory.
-          </p>
-        </section>
-
-        <!-- Featured Article -->
-        <div class="featured-card">
-          <span class="featured-badge">📰 Featured</span>
-          <h3 class="major">Highlighted in Oakland Community College</h3>
-          <p>
-            An external article from OCC highlighting my background, journey, and professional path in robotics and mechatronics engineering.
-          </p>
-          <ul class="actions">
-            <li>
-              <a href="https://www.oaklandcc.edu/news/press-releases/mouhameth_ba_2025grad" target="_blank" class="button primary">
-                Read the Full Article →
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Technical Focus -->
-        <section class="content-card">
-          <div class="section-header">
-            <span class="section-icon">🛠️</span>
-            <h3 class="major">Technical Focus & Expertise</h3>
+          <div class="credential-row">
+            <p class="story-label">Completed · 2025</p>
+            <div>
+              <h3>Oakland Community College</h3>
+              <p>Three associate degrees</p>
+            </div>
           </div>
-          <p>
-            Working in highly automated facilities exposed me to the complexity behind
-            large-scale robotics systems operating at scale. Rather than focusing only on maintenance, 
-            I became increasingly curious about <strong>how these systems are designed, optimized, and made reliable</strong>.
-          </p>
-          <p>
-            This curiosity motivated my transition from purely technician work toward
-            <strong>engineering-level understanding</strong>. I am particularly interested in electrical systems, 
-            embedded control, and robotics architectures that must perform consistently in real-world environments.
-          </p>
-
-          <div class="skills-showcase">
-            <span class="skill-badge">Robotics Systems</span>
-            <span class="skill-badge">PLC Programming</span>
-            <span class="skill-badge">Electrical Diagnostics</span>
-            <span class="skill-badge">C/C++ Development</span>
-            <span class="skill-badge">Automation Controls</span>
-            <span class="skill-badge">Sensor Integration</span>
-            <span class="skill-badge">System Troubleshooting</span>
-            <span class="skill-badge">Embedded Systems</span>
+          <div class="credential-row">
+            <p class="story-label">Completed · 2024</p>
+            <div>
+              <h3>Vincennes University</h3>
+              <p>Technical degree in Mechatronics &amp; Robotics</p>
+            </div>
+          </div>
+          <div class="qualification-grid">
+            <article>
+              <p class="story-label">Apprenticeship</p>
+              <h3>Electromechanical Technician CB</h3>
+              <p>U.S. Department of Labor · Office of Apprenticeship</p>
+              <p>Sponsored by CBRE, Inc.</p>
+              <p>Completed <time datetime="2025-08-02">August 2, 2025</time></p>
+              <a href="Document/Apprentice%20Electronic%20Completion%20Certificate%20-%20Ba%2C%20Mouhameth%2C%20ZA2024099719%20-%2041484215.pdf">View apprenticeship certificate (PDF)</a>
+            </article>
+            <article>
+              <p class="story-label">Industry certifications</p>
+              <h3>8 SACA Gold certifications</h3>
+              <p>I earned these certifications during a 12-week program covering programmable logic controllers (PLCs), electrical systems, mechanical systems and pneumatics.</p>
+            </article>
           </div>
         </section>
-
-        <!-- Future Vision -->
-        <section class="content-card">
-          <div class="section-header">
-            <span class="section-icon">🎯</span>
-            <h3 class="major">Future Vision</h3>
+        <section class="engineering-view" aria-labelledby="philosophy">
+          <div>
+            <p class="story-label">Engineering philosophy</p>
+            <h2 id="philosophy">Designing for the day a machine stops</h2>
           </div>
-          <p>
-            I am driven to contribute to technology that solves real-world infrastructure 
-            challenges, particularly in <strong>automation, robotics, and industrial systems</strong>.
-            My aim is to grow into an engineering role focused on the design, development, and 
-            optimization of robotic and automated systems.
-          </p>
-          <p>
-            This portfolio highlights my academic projects, hands-on experience, and 
-            ongoing technical development as I progress toward that goal. Ultimately, 
-            I seek to build <strong>scalable, reliable systems that adapt to real needs and improve quality of life</strong>.
-          </p>
+          <div class="engineering-copy">
+            <p>Working on industrial robots made me curious about the decisions behind them.
+              When a machine stops, can the technician tell which sensor changed state,
+              how the PLC responded and where to look next?</p>
+            <p>Those are the questions I bring to design. They connect my experience in
+              electrical diagnostics and troubleshooting with my interests in PLC programming,
+              sensor integration and embedded control using C/C++.</p>
+          </div>
+        </section>
 
-          <div class="cta-container">
-            <a href="projects.html" class="cta-button cta-primary">
-              🚀 View My Projects
-            </a>
-            <a href="experience.html" class="cta-button cta-secondary">
-              💼 View Experience
-            </a>
+        <section class="engineering-view" aria-labelledby="vision">
+          <div>
+            <p class="story-label">Future vision</p>
+            <h2 id="vision">Robotics for everyday needs</h2>
+          </div>
+          <div class="engineering-copy">
+            <p>I want to design, build and improve robotic systems that people can depend on
+              in daily operation. My time in maintenance has made reliability a priority for me.</p>
+            <p>Long term, I want to apply robotics and industrial automation to infrastructure
+              challenges around the world. My goal is to build systems that communities can
+              maintain and expand as their needs change.</p>
+            <div class="bio-links">
+              <a href="projects.html">View my projects</a>
+              <a href="experience.html">View experience</a>
+            </div>
           </div>
         </section>
 
         <!-- Journey Timeline -->
-        <section class="heritage-section">
-          <div class="flag-accent">
-            <div class="flag-green"></div>
-            <div class="flag-yellow"></div>
-            <div class="flag-red"></div>
-          </div>
-          
-          <h2 class="major" style="text-align: center; margin-top: 2rem; color: #009F49;">
-            My Journey: From Dakar to Detroit
-          </h2>
-
-          <div class="journey-timeline">   
-            <div class="timeline-item">
-              <div class="timeline-dot">🇸🇳</div>
-              <div class="timeline-content">
-                <div class="timeline-year">Born & Raised</div>
-                <h4>Growing Up in Senegal</h4>
-                <p>
-                  Born and raised by my grandmother in Dakar, Senegal. Early exposure to practical 
-                  problem-solving and seeing how systems work (or break) in 
-                  resource-constrained environments shaped my engineering mindset.
-                </p>
+        <section class="heritage-section" aria-labelledby="journey">
+          <div class="flag-accent" aria-hidden="true"></div>
+          <p class="story-label">Personal journey</p>
+          <h2 id="journey" tabindex="-1" class="journey-heading">From Dakar <span>to Detroit</span></h2>
+          <ol class="journey-list" role="list">
+            <li>
+              <div class="journey-date">Childhood</div>
+              <div class="journey-entry">
+                <h3>Growing up in Dakar, Senegal</h3>
+                <p>My grandmother raised me in Dakar. I learned to make the most of what I had and to pay attention to why things broke.</p>
               </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-dot">✈️</div>
-              <div class="timeline-content">
-                <div class="timeline-year">2020</div>
-                <h4>Moving to the United States</h4>
-                <p>
-                  Relocated to Michigan to pursue engineering education. Started 
-                  working full-time while attending community college, learning to 
-                  balance work, school, and adaptation to a new culture.
-                </p>
+            </li>
+            <li>
+              <time class="journey-date" datetime="2020">2020</time>
+              <div class="journey-entry">
+                <h3>A new language and a new home in Michigan</h3>
+                <p>I moved to the United States to study engineering. At Oakland Community College, I learned English while balancing classes with full-time work.</p>
               </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-dot">🎓</div>
-              <div class="timeline-content">
-                <div class="timeline-year">2020 - 2025</div>
-                <h4>Academic Foundation</h4>
-                <p>
-                  Completed three associate degrees at Oakland Community College 
-                  and a technical degree in Mechatronics & Robotics at Vincennes 
-                  University while working full-time in industrial settings.
-                </p>
+            </li>
+            <li>
+              <time class="journey-date" datetime="2024">2024</time>
+              <div class="journey-entry">
+                <h3>Working on industrial robots</h3>
+                <p>I earned a technical degree in Mechatronics &amp; Robotics at Vincennes University and began a CBRE apprenticeship working on Amazon Robotics systems.</p>
               </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-dot">🤖</div>
-              <div class="timeline-content">
-                <div class="timeline-year">2024 - 2026</div>
-                <h4>Robotics Technician & Engineering Student</h4>
-                <p>
-                  Worked on Amazon Robotics systems through CBRE while pursuing engineering studies. Completed a controls engineering co-op at GM Arlington Assembly in Summer 2026.
-                </p>
+            </li>
+            <li>
+              <time class="journey-date" datetime="2025">2025</time>
+              <div class="journey-entry">
+                <h3>From community college to Detroit Mercy</h3>
+                <p>I earned three associate degrees at OCC and completed my apprenticeship in August. That fall, I transferred to the University of Detroit Mercy to study Mechatronics &amp; Robotics Systems Engineering.</p>
               </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-dot">🚀</div>
-              <div class="timeline-content">
-                <div class="timeline-year">November 2026 — Present</div>
-                <h4>Automotive Controls at Kautex Textron</h4>
-                <p>Supporting industrial automation and electrical controls in automotive manufacturing.</p>
+            </li>
+            <li>
+              <div class="journey-date">Summer 2026</div>
+              <div class="journey-entry">
+                <h3>Controls engineering in Arlington, Texas</h3>
+                <p>I completed a controls engineering co-op at General Motors’ Arlington Assembly plant.</p>
               </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot">🤖</div>
-              <div class="timeline-content">
-                <div class="timeline-year">Summer 2027</div>
-                <h4>Incoming GM Robotics &amp; Automation Intern</h4>
-                <p>Accepted an internship with Global Manufacturing Robotics &amp; Automation at the Warren Technical Center.</p>
+            </li>
+            <li class="journey-current">
+              <div class="journey-date"><time datetime="2026-11">Nov 2026</time> – Present</div>
+              <div class="journey-entry">
+                <h3>Automotive controls at Kautex Textron</h3>
+                <p>As a Maintenance Technician II (Controls), I support the electrical controls and automation systems used in automotive manufacturing.</p>
               </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot">🚀</div>
-              <div class="timeline-content">
-                <div class="timeline-year">Future</div>
-                <h4>Engineering & Global Impact</h4>
-                <p>
-                  Continuing to develop expertise in autonomous systems and industrial 
-                  automation. Long-term goal: contribute to technology solutions that 
-                  address infrastructure and development challenges globally.
-                </p>
+            </li>
+            <li class="journey-next">
+              <div class="journey-date">Summer 2027</div>
+              <div class="journey-entry">
+                <h3>Incoming robotics internship at GM</h3>
+                <p>I’ve accepted an internship with the Global Manufacturing Robotics &amp; Automation team at the Warren Technical Center.</p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ol>
+        </section>
 
-          <!-- Wolof Section -->
-          <div class="flag-accent">
-            <div class="flag-green"></div>
-            <div class="flag-yellow"></div>
-            <div class="flag-red"></div>
-          </div>
-          
-          <div class="wolof-section">
-            <h3 class="major" style="color: #009F49;">About the Footer Phrase</h3>
-            <div class="wolof-phrase">"Dina metti, waaye dinagnu ci Geneu"</div>
-            <div class="wolof-translation">
-              "It will be hard, but we will succeed"
-            </div>
-            <div class="wolof-context">
-              <p>
-                This Wolof proverb reflects a core value I carry from Senegal: 
-                meaningful engineering is never easy, but discipline and perseverance 
-                lead to success.
-              </p>
-              <p style="margin-top: 1rem;">
-                <strong>Wolof</strong> is one of the most widely spoken languages in 
-                Senegal, and this phrase appears in my portfolio footer as a reminder 
-                of why I do this work.
-              </p>
-            </div>
-          </div>
-
-          <div class="flag-accent">
-            <div class="flag-green"></div>
-            <div class="flag-yellow"></div>
-            <div class="flag-red"></div>
-          </div>
+        <section class="roots" aria-labelledby="heritage">
+          <div class="flag-accent" aria-hidden="true"></div>
+          <p class="story-label">Senegalese heritage</p>
+          <h2 id="heritage">Words I carry from Dakar</h2>
+          <blockquote>
+            <p lang="wo">“Dina metti, waaye dinagnu ci Geneu”</p>
+            <p class="translation">“It will be hard, but we will succeed”</p>
+          </blockquote>
+          <p>This Wolof proverb takes me back to Senegal, where my grandmother raised me.
+            I think of it when I remember learning English in Michigan and working full-time
+            while studying engineering. I keep it at the foot of my portfolio as a reminder
+            to bring that same patience and discipline to the next problem I face.</p>
         </section>
 
       </div>
     </div>
-  </section>
+    </main>
 
   <!-- Footer -->
-  <section id="footer">
+  <footer id="footer">
     <div class="inner">
       <h2 class="major">Get in touch</h2>
       <ul class="contact">
-        <li class="icon solid fa-envelope">
+        <li>
           <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
         </li>
-        <li class="icon brands fa-linkedin">
-          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">
+        <li>
+          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
             LinkedIn
           </a>
         </li>
       </ul>
       <ul class="copyright">
         <li>&copy; Mouhameth Ba. All rights reserved.</li>
-        <li>Dina metti, waaye dinagnu ci Gueneu</li>
+        <li lang="wo">Dina metti, waaye dinagnu ci Geneu</li>
       </ul>
     </div>
-  </section>
+  </footer>
 
 </div>
 
-<!-- Scripts -->
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.scrollex.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
-
+  <script>
+    (() => {
+      const menu = document.getElementById('menu');
+      document.addEventListener('click', event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener('focusin', event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
+
