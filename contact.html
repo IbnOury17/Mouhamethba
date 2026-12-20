@@ -1,843 +1,609 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
-  <title>Contact | Mouhameth Ba</title>
-  <meta name="description" content="Get in touch for collaboration, co-op opportunities, or technical discussions about robotics and automation systems."> 
-  
-		
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Mouhameth Ba | Robotics &amp; Industrial Automation</title>
+  <meta name="description" content="Contact Mouhameth Ba about robotics and industrial controls roles, request a résumé or discuss an engineering project by email, LinkedIn or the contact form.">
   <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://ibnoury17.github.io/Mouhamethba/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://ibnoury17.github.io/Mouhamethba">
+  <meta name="theme-color" content="#07241e">
+  <link rel="canonical" href="https://mouhamethba.com/contact.html">
+
   <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://ibnoury17.github.io/Mouhamethba/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		
-
+  <meta property="og:url" content="https://mouhamethba.com/contact.html">
+  <meta property="og:title" content="Contact Mouhameth Ba | Robotics &amp; Industrial Automation">
+  <meta property="og:description" content="Discuss a controls or robotics role, request my résumé or share a project idea.">
+  <meta property="og:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
+  <meta property="og:image:alt" content="Mouhameth Ba in a green graduation cap and gown">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
+  <meta name="twitter:image:alt" content="Mouhameth Ba in a green graduation cap and gown">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact Mouhameth Ba | Robotics & Industrial Automation",
+      "url": "https://mouhamethba.com/contact.html",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Mouhameth Ba",
+        "url": "https://mouhamethba.com/bio.html",
+        "email": "ibnoury17@gmail.com",
+        "sameAs": ["https://www.linkedin.com/in/mouhameth-ba-588b82207/"]
+      }
+    }
+  </script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #000;
-      overflow-x: hidden;
-    }
-
-    /* ========== ANIMATED BACKGROUND ========== */
-    .contact-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 20% 50%, rgba(91, 192, 222, 0.05) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 80%, rgba(46, 204, 113, 0.05) 0%, transparent 50%);
-      animation: bgMove 20s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes bgMove {
-      0%, 100% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.1) translate(20px, -20px); }
-    }
-
-    /* ========== PULSE RINGS ========== */
-    .pulse-rings {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      border: 2px solid rgba(91, 192, 222, 0.2);
-      border-radius: 50%;
-      animation: pulse 4s ease-in-out infinite;
-    }
-
-    .ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
-    .ring:nth-child(2) { width: 500px; height: 500px; animation-delay: 1s; }
-    .ring:nth-child(3) { width: 700px; height: 700px; animation-delay: 2s; }
-
-    @keyframes pulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
-    }
-
-    /* ========== HEADER ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--contact-accent); outline-offset: 3px; }
+    summary { cursor: pointer; }
+    .skip { position: fixed; top: .5rem; left: .5rem; z-index: 10; background: var(--contact-cream); color: var(--contact-bg); padding: .7rem; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    #main:focus-visible { outline-offset: -3px; }
+    @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
     #header {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 80px;
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
-      backdrop-filter: blur(20px);
-      border-bottom: 2px solid rgba(91, 192, 222, 0.3);
-      z-index: 9999;
+      inset: 0 0 auto;
+      z-index: 5;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0 3rem;
-      transition: all 0.3s ease;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+      padding: .5rem 6vw;
+      background: #07241ef5;
+      border-bottom: 1px solid #ffffff21;
+      color: var(--contact-cream);
+      font-weight: 650;
     }
+    #header a, #header summary { display: flex; align-items: center; min-height: 44px; }
+    #header summary { border: 1px solid var(--contact-edge); border-radius: .45rem; padding: 0 1rem; gap: .7rem; list-style: none; }
+    #header summary::-webkit-details-marker { display: none; }
+    #header summary::after { content: ""; width: 1rem; height: .7rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+    #menu { position: relative; margin-left: auto; }
 
-    #header.scrolled {
-      height: 60px;
-      background: rgba(0, 0, 0, 0.95);
-      box-shadow: 0 10px 40px rgba(91, 192, 222, 0.3);
-    }
+    #header > a { max-width: 100%; }
 
-    #header h1 a {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header nav a {
-      color: #5bc0de;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      padding: 0.8rem 2rem;
-      border: 2px solid rgba(91, 192, 222, 0.3);
-      border-radius: 50px;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header nav a:hover {
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      color: #000;
-      border-color: transparent;
-      box-shadow: 0 5px 20px rgba(91, 192, 222, 0.5);
-    }
-
-    /* ========== HERO SECTION ========== */
-    .contact-hero {
-      padding: 12rem 2rem 6rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-icon {
-      font-size: 6rem;
-      margin-bottom: 2rem;
-      animation: float 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 30px rgba(91, 192, 222, 0.6));
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-
-    .hero-title {
-      font-size: 4rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 50%, #5bc0de 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 3s linear infinite;
-      margin-bottom: 1.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .hero-description {
-      font-size: 1.3rem;
-      color: #aaa;
-      max-width: 700px;
-      margin: 0 auto;
-      line-height: 1.8;
-    }
-
-    /* ========== AVAILABILITY STATUS ========== */
-    .availability-banner {
-      max-width: 600px;
-      margin: 3rem auto;
-      padding: 2rem;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
-      border: 2px solid #10b981;
-      border-radius: 25px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .availability-banner::before {
-      content: '';
+    #menu nav {
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
-      animation: rotate 15s linear infinite;
+      right: 0;
+      top: calc(100% + .6rem);
+      width: min(17rem, 88vw);
+      max-height: calc(100vh - 5rem);
+      max-height: calc(100dvh - 5rem);
+      overflow: auto;
+      background: var(--contact-panel);
+      border: 1px solid var(--contact-edge);
+      border-radius: .8rem;
+      padding: .7rem;
+      box-shadow: 0 1rem 2rem #0005;
     }
+    #menu a { padding: 0 .8rem; }
+    #menu a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+    #menu a[aria-current], #menu a:hover { color: var(--contact-accent); }
 
-    @keyframes rotate {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* Professional introduction */
+    body {
+      --contact-cream: #fff4d8;
+      --contact-bg: #07241e;
+      --contact-panel: #10352b;
+      --contact-accent: #eac16e;
+      --contact-muted: #dce7d5;
+      --contact-edge: #526d51;
     }
-
-    .status-indicator {
+    #banner.contact-hero {
+      margin: 0;
+      padding: clamp(5rem, 9vw, 8rem) 6vw clamp(4rem, 7vw, 7rem);
+      background:
+        linear-gradient(#eac16e0b 1px, transparent 1px) center / 44px 44px,
+        linear-gradient(90deg, #eac16e0b 1px, transparent 1px) center / 44px 44px,
+        radial-gradient(ellipse at 75% 42%, #1c4c3c, var(--contact-bg) 68%);
+      color: var(--contact-cream);
+      font: 400 1rem/1.55 system-ui, sans-serif;
+    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .contact-links a {
       display: inline-flex;
       align-items: center;
-      gap: 0.8rem;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #10b981;
-      position: relative;
-      z-index: 1;
+      justify-content: center;
+      padding: .7rem 1rem;
+      border: 1px solid var(--contact-edge);
+      border-radius: .5rem;
+      min-height: 46px;
+      font-weight: 650;
+      background: var(--contact-panel);
+    }
+    .contact-links a:first-child { background: var(--contact-accent); color: var(--contact-bg); }
+    .contact-links a:hover, .contact-links a:first-child:hover { background: #ffe3a6; color: var(--contact-bg); }
+    @media (max-width: 23rem), (max-height: 26rem) {
+      #header { position: relative; }
+      #banner.contact-hero { padding-top: 2rem; }
+      html { scroll-padding-top: .75rem; }
+      #menu { position: static; }
+      #menu nav { right: 6vw; max-height: 55vh; }
     }
 
-    .status-dot {
-      width: 15px;
-      height: 15px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 20px #10b981;
-      animation: pulseDot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.2); opacity: 0.7; }
-    }
-
-    .availability-text {
-      color: #ccc;
-      font-size: 1rem;
-      margin-top: 0.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ========== OPPORTUNITIES GRID ========== */
-    .opportunities-section {
-      padding: 4rem 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 3rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
+    body { background: var(--contact-bg); color: var(--contact-muted); }
+    .hero-content { max-width: 64rem; margin: auto; text-align: center; }
+    .hero-label, .availability {
+      font: 650 .85rem/1.6 ui-monospace, Consolas, monospace;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      color: #94e0bc;
+      margin: 0;
     }
-
-    .section-subtitle {
-      text-align: center;
-      color: #888;
-      font-size: 1.1rem;
-      margin-bottom: 4rem;
+    h1 {
+      font-size: clamp(2.4rem, 7.2vw, 6.4rem);
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      margin: 1rem 0 1.5rem;
     }
-
-    .opportunities-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.5rem;
+    h1 span { display: block; color: var(--contact-accent); }
+    .hero-intro {
+      max-width: 59ch;
+      margin: 0 auto 1.8rem;
+      color: var(--contact-muted);
+      font-size: clamp(1.05rem, 1.4vw, 1.22rem);
     }
-
-    .opportunity-card {
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.08) 0%, rgba(46, 204, 113, 0.04) 100%);
-      padding: 3rem;
-      border-radius: 25px;
-      border: 2px solid rgba(91, 192, 222, 0.3);
-      transition: all 0.5s ease;
-      position: relative;
-      overflow: hidden;
+    .contact-links { justify-content: center; }
+    .availability {
+      margin-top: 1.4rem;
+      text-transform: none;
+      letter-spacing: normal;
     }
-
-    .opportunity-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(91, 192, 222, 0.2), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .opportunity-card:hover::before {
-      left: 100%;
-    }
-
-    .opportunity-card:hover {
-      transform: translateY(-15px);
-      border-color: #5bc0de;
-      box-shadow: 0 20px 60px rgba(91, 192, 222, 0.4);
-    }
-
-    .opportunity-icon {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      filter: drop-shadow(0 0 15px rgba(91, 192, 222, 0.6));
-    }
-
-    .opportunity-card h3 {
-      color: #5bc0de;
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      font-weight: 800;
-    }
-
-    .opportunity-card p {
-      color: #aaa;
-      line-height: 1.8;
-      font-size: 1.05rem;
-    }
-
-    /* ========== CONTACT METHODS ========== */
-    .contact-methods {
-      padding: 4rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .methods-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 3rem;
-      margin-top: 3rem;
-    }
-
-    .contact-method {
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
-      padding: 3.5rem;
-      border-radius: 30px;
-      text-align: center;
-      border: 2px solid rgba(91, 192, 222, 0.3);
-      transition: all 0.5s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-method::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(91, 192, 222, 0.1) 0%, transparent 70%);
-      animation: rotate 20s linear infinite;
-    }
-
-    .contact-method:hover {
-      transform: scale(1.05);
-      border-color: #5bc0de;
-      box-shadow: 0 25px 60px rgba(91, 192, 222, 0.4);
-    }
-
-    .method-icon-circle {
-      width: 100px;
-      height: 100px;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
+    .availability::before {
+      content: "";
+      display: inline-block;
+      width: .55rem;
+      height: .55rem;
       border-radius: 50%;
+      margin-right: .6rem;
+      background: currentColor;
+    }
+    .portfolio-overview, .contact-methods, .contact-form-section, #footer .inner {
+      width: min(88vw, 70rem);
+      margin: auto;
+      padding-block: clamp(2rem, 4vw, 4rem);
+    }
+    h2, h3 { margin: 0; color: var(--contact-cream); line-height: 1.2; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.04em; }
+    /* Professional interests and portfolio navigation */
+    .portfolio-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      border-top: 1px solid var(--contact-edge);
+    }
+    .portfolio-overview h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      margin: 0 0 1.6rem;
+      text-wrap: balance;
+    }
+    .interests { margin: 0; }
+    .interests dt {
+      color: var(--contact-cream);
+      font-size: 1.1rem;
+      font-weight: 650;
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 0 auto 2rem;
-      font-size: 3rem;
-      box-shadow: 0 10px 30px rgba(91, 192, 222, 0.5);
-      position: relative;
-      z-index: 1;
+      gap: .75rem;
     }
-
-    .contact-method h3 {
-      color: #5bc0de;
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      font-weight: 800;
-      position: relative;
-      z-index: 1;
+    .interests dt::before {
+      content: "";
+      flex: none;
+      width: .55rem;
+      height: .55rem;
+      border: 2px solid var(--contact-accent);
+      border-radius: 50%;
     }
-
-    .contact-method p {
-      color: #aaa;
-      margin-bottom: 2rem;
-      line-height: 1.7;
-      position: relative;
-      z-index: 1;
+    .interests dd { margin: .2rem 0 1.3rem 1.3rem; max-width: 48ch; }
+    .portfolio-links { display: grid; gap: .75rem; }
+    .portfolio-links a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      background: var(--contact-panel);
+      border: 1px solid var(--contact-edge);
+      border-radius: .85rem;
+      padding: 1rem 1.25rem;
     }
-
-    .contact-button {
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      color: #000;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border-radius: 50px;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      position: relative;
-      z-index: 1;
-    }
-
-    .contact-button:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(91, 192, 222, 0.6);
-    }
-
-    .response-time {
-      display: inline-block;
-      margin-top: 1.5rem;
-      padding: 0.6rem 1.5rem;
-      background: rgba(16, 185, 129, 0.2);
-      border: 2px solid #10b981;
-      border-radius: 20px;
-      color: #10b981;
-      font-weight: 700;
-      font-size: 0.9rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ========== CONTACT FORM ========== */
-    .contact-form-section {
-      padding: 4rem 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .form-container {
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.08) 0%, rgba(46, 204, 113, 0.04) 100%);
-      padding: 4rem;
-      border-radius: 30px;
-      border: 2px solid rgba(91, 192, 222, 0.3);
-    }
-
-    .form-container h3 {
-      color: #5bc0de;
-      font-size: 2rem;
-      text-align: center;
-      margin-bottom: 1rem;
-      font-weight: 800;
-    }
-
-    .form-description {
-      text-align: center;
-      color: #aaa;
-      margin-bottom: 3rem;
-      font-size: 1.05rem;
-    }
-
-    .field {
-      margin-bottom: 2rem;
-    }
-
-    .field label {
-      color: #5bc0de;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+    .portfolio-links strong {
       display: block;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.9rem;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 1rem 1.5rem;
-      background: rgba(0, 0, 0, 0.3);
-      border: 2px solid rgba(91, 192, 222, 0.3);
-      border-radius: 15px;
-      color: #fff;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: #5bc0de;
-      box-shadow: 0 0 20px rgba(91, 192, 222, 0.3);
-    }
-
-    .submit-button {
-      width: 100%;
-      padding: 1.3rem;
-      background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-      color: #000;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      color: var(--contact-cream);
       font-size: 1.1rem;
+      margin-bottom: .2rem;
+    }
+    .portfolio-links a:first-child { border-left: .25rem solid var(--contact-accent); }
+    .portfolio-links a:hover, .portfolio-links a:focus-visible { border-color: var(--contact-accent); }
+    .portfolio-links a:hover { text-decoration: none; }
+    .portfolio-links a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+    .portfolio-links [aria-hidden] { color: var(--contact-accent); font-size: 1.45rem; }
+    @media (max-width: 840px) {
+      .portfolio-overview { grid-template-columns: 1fr; gap: 1.5rem; }
     }
 
-    .submit-button:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(91, 192, 222, 0.6);
+    .contact-methods { border-bottom: 1px solid var(--contact-edge); }
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
     }
-
-    /* ========== FOOTER ========== */
-    #footer {
-      background: linear-gradient(135deg, rgba(91, 192, 222, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
-      border-top: 2px solid rgba(91, 192, 222, 0.3);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      z-index: 2;
+    .contact-method {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-radius: 1rem;
+      background: var(--contact-panel);
+      border: 1px solid var(--contact-edge);
+      padding: clamp(1.25rem, 2vw, 1.8rem);
     }
-
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 768px) {
-      #header { padding: 0 1.5rem; }
-      .hero-title { font-size: 2.5rem; }
-      .hero-icon { font-size: 4rem; }
-      .section-title { font-size: 2rem; }
-      .opportunities-grid,
-      .methods-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-container { padding: 2rem; }
+    .contact-method h3 { display: flex; align-items: center; gap: .7rem; font-size: 1.35rem; }
+    .contact-method svg { width: 1.45rem; height: 1.45rem; stroke: var(--contact-accent); fill: none; stroke-width: 1.7; }
+    .contact-method p { margin: .9rem 0 1.25rem; }
+    #direct-email { user-select: all; text-decoration: underline; text-underline-offset: .22em; }
+    .method-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: auto;
+      padding: .65rem 1rem;
+      background: var(--contact-accent);
+      color: var(--contact-bg);
+      border: 1px solid transparent;
+      border-radius: .5rem;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
     }
-
-    #preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  transition: opacity 0.5s ease;
-}
-
-#preloader.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.loader-container {
-  text-align: center;
-}
-
-.robot-icon {
-  font-size: 5rem;
-  animation: robotPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes robotPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-.loading-text {
-  color: #5bc0de;
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 1rem 0;
-  letter-spacing: 0.2em;
-}
-
-.progress-bar {
-  width: 300px;
-  height: 4px;
-  background: rgba(91, 192, 222, 0.2);
-  border-radius: 2px;
-  overflow: hidden;
-  margin: 0 auto;
-}
-
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #5bc0de, #2ecc71);
-  animation: progressLoad 2s ease-out forwards;
-}
-
-@keyframes progressLoad {
-  0% { width: 0%; }
-  100% { width: 100%; }
-} 
-
+    .method-action[hidden] { display: none; }
+    .method-action:hover { background: #ffe3a6; }
+    .resume-method { background: var(--contact-cream); color: var(--contact-bg); }
+    .resume-method h3 { color: inherit; }
+    .resume-method svg { stroke: currentColor; }
+    .resume-method .method-action { background: var(--contact-bg); color: var(--contact-cream); }
+    .resume-method a:focus-visible { outline-color: var(--contact-bg); }
+    #copy-status { color: #94e0bc; font-size: .95rem; }
+    #copy-status:not(:empty) { margin-top: .65rem; }
+    @media (max-width: 880px) {
+      .methods-grid { grid-template-columns: 1fr; }
+      .method-action { width: 100%; }
+    }
+    /* Recruiter inquiry form */
+    .form-container {
+      max-width: 54rem;
+      margin: auto;
+      padding: clamp(1.15rem, 4vw, 3rem);
+      background: var(--contact-cream);
+      color: var(--contact-bg);
+      border-top: .4rem solid var(--contact-accent);
+      border-radius: 1.15rem;
+    }
+    #quick-message { color: inherit; scroll-margin-top: 1.25rem; }
+    .form-container :focus-visible { outline-color: var(--contact-bg); }
+    .form-description { max-width: 60ch; margin: .75rem 0 1.6rem; }
+    .contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .field { min-width: 0; }
+    .wide { grid-column: 1 / -1; }
+    .field label { display: block; font-weight: 650; margin-bottom: .4rem; }
+    .field label span { font-weight: 400; }
+    .field input, .field textarea {
+      display: block;
+      width: 100%;
+      padding: .7rem .85rem;
+      font: inherit;
+      color: inherit;
+      background: #fffdf6;
+      border: 1px solid #687b66;
+      border-radius: .45rem;
+    }
+    .field textarea { resize: vertical; min-height: 8rem; }
+    .subjects { margin: .85rem 0 0; min-width: 0; padding: 0; border: 0; }
+    .subjects legend { padding: 0; color: #305744; font-size: .93rem; }
+    .choices { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .55rem; }
+    .choices button, .submit-button {
+      min-height: 44px;
+      padding: .55rem .85rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #687b66;
+      border-radius: .5rem;
+      background: transparent;
+      color: inherit;
+    }
+    .choices button { font-size: .925rem; }
+    .choices button:hover { background: #f6e3b9; }
+    .choices button[aria-pressed="true"], .submit-button {
+      background: var(--contact-bg);
+      color: var(--contact-cream);
+    }
+    .choices button::before {
+      content: "";
+      display: inline-block;
+      width: .45em;
+      height: .85em;
+      margin-right: .6em;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      visibility: hidden;
+    }
+    .choices button[aria-pressed="true"]::before { visibility: visible; }
+    .submit-button { padding: .8rem 1.6rem; justify-self: start; }
+    .submit-button:hover { background: #20523f; }
+    @media (max-width: 620px) {
+      .contact-fields { grid-template-columns: 1fr; }
+      .submit-button { width: 100%; }
+      .choices button { flex: 1 1 10rem; }
+    }
+    #footer { background: var(--contact-panel); border-top: 1px solid var(--contact-edge); }
+    #footer .inner { padding-block: 2.4rem 1.5rem; }
+    #footer strong { font-size: 1.45rem; letter-spacing: -.025em; color: var(--contact-cream); }
+    #footer p { margin: .2rem 0 0; }
+    .footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.6rem; }
+    .footer-row { justify-content: space-between; }
+    .footer-links { gap: .25rem 1.6rem; }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      min-height: 44px;
+      color: var(--contact-accent);
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
+    .footer-links a:hover { color: var(--contact-cream); }
+    .signature {
+      margin-top: 1.6rem;
+      border-top: 1px solid var(--contact-edge);
+      padding-top: 1.3rem;
+      font-size: .93rem;
+    }
+    .signature [lang="wo"] { color: var(--contact-cream); font: italic 1.1rem/1.5 Georgia, serif; }
+    @media (max-width: 640px) {
+      .footer-row, .footer-links { flex-direction: column; align-items: flex-start; }
+    }
+    @media (forced-colors: active) {
+      .form-container :focus-visible, .resume-method a:focus-visible { outline-color: Highlight; }
+      .choices button[aria-pressed="true"] { border: 2px solid Highlight; }
+    }
+    #page-wrapper { container-type: inline-size; }
+    @container (max-width: 36rem) {
+      .contact-fields, .portfolio-overview, .methods-grid { grid-template-columns: 1fr; }
+    }
+    @container (max-width: 18rem) {
+      #header { position: relative; }
+      #menu { position: static; }
+      #menu nav { right: 6vw; max-height: 50vh; }
+      #banner.contact-hero { padding-top: 2rem; }
+      .hero-content h1 { font-size: 1.4rem; }
+      .form-container { padding: 1rem 10px; }
+      .submit-button { padding-inline: 6px; width: 100%; min-width: 0; white-space: normal; }
+      .choices button { padding-inline: .4rem; }
+    }
+    @media (max-width: 540px) {
+      .contact-links a { width: 100%; }
+      h1 { font-size: clamp(2rem, 11vw, 3.6rem); }
+    }
   </style>
 </head>
-
-<body class="is-preload">
-
-  <!-- Animated Background -->
-  <div class="contact-bg"></div>
-  <div class="pulse-rings">
-    <div class="ring"></div>
-    <div class="ring"></div>
-    <div class="ring"></div>
-  </div>
-
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
   <div id="page-wrapper">
-
-    <!-- Header -->
     <header id="header">
-      <h1><a href="index.html">Mouhameth Ba</a></h1>
-      <nav><a href="#menu">Menu</a></nav>
+      <a href="index.html">Mouhameth Ba</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Portfolio">
+          <a href="index.html">Home</a>
+          <a href="bio.html">Bio</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+      </details>
     </header>
-
-    <!-- Menu -->
-    <nav id="menu">
-      <div class="inner">
-        <h2>Menu</h2>
-        <ul class="links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="bio.html">Bio</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <a href="#" class="close">Close</a>
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="contact-hero">
-      <div class="hero-icon">📬</div>
-      <h1 class="hero-title">Let's Connect</h1>
-      <p class="hero-description">
-        I'm always interested in discussing about robotics, automation systems, and engineering opportunities. 
-        Whether you're recruiting, collaborating, or just want to talk technical—reach out, don't be shy.
-      </p>
-
-      <!-- Availability Status -->
-      <div class="availability-banner">
-        <div class="status-indicator">
-          <span class="status-dot"></span>
-          Currently Available
+    <main id="main" tabindex="-1">
+    <section id="banner" class="contact-hero" aria-labelledby="contact-title">
+      <div class="hero-content">
+        <p class="hero-label">Contact · Robotics &amp; automation</p>
+        <h1 id="contact-title">Let’s talk about <span>engineering.</span></h1>
+        <p class="hero-intro">Hiring for a controls or robotics role? I work on industrial robots and PLC-controlled equipment in automotive manufacturing while studying engineering at the University of Detroit Mercy.</p>
+        <div class="contact-links">
+          <a href="#quick-message">Send a message <span aria-hidden="true">&nbsp;↓</span></a>
+          <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
         </div>
-        <p class="availability-text">
-          Co-op positions • Project collaborations • Technical discussions
-        </p>
+        <p class="availability">Open to professional conversations</p>
       </div>
     </section>
-
-    <!-- What I'm Looking For -->
-    <section class="opportunities-section">
-      <h2 class="section-title">What I'm Looking For</h2>
-      <p class="section-subtitle">Areas where I can contribute and grow</p>
-
-      <div class="opportunities-grid">
-        <div class="opportunity-card">
-          <span class="opportunity-icon">🏢</span>
-          <h3>Co-op Positions</h3>
-          <p>
-            Internships or co-op roles in robotics, mechatronics, automation, or embadded system
-            where I can apply hands-on industrial experience to engineering challenges.
-          </p>
-        </div>
-
-        <div class="opportunity-card">
-          <span class="opportunity-icon">🤝</span>
-          <h3>Project Collaborations</h3>
-          <p>
-            Working with other engineers on robotics projects, especially in 
-            autonomous systems, embedded control, or industrial automation etc.
-          </p>
-        </div>
-
-        <div class="opportunity-card">
-          <span class="opportunity-icon">💬</span>
-          <h3>Technical Discussions</h3>
-          <p>
-            Always happy to discuss subsumption architectures, sensor integration, 
-            PLC systems, or real-world robotics troubleshooting.
-          </p>
-        </div>
-
-        <div class="opportunity-card">
-          <span class="opportunity-icon">📚</span>
-          <h3>Mentorship & Learning</h3>
-          <p>
-            Seeking guidance from experienced engineers and opportunities to 
-            learn from those working on advanced robotics systems.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Methods -->
-    <section class="contact-methods">
-      <h2 class="section-title">Best Ways to Reach Me</h2>
-
+    <!-- Direct contact -->
+    <section class="contact-methods" aria-labelledby="direct-title">
+      <h2 id="direct-title">Get in touch</h2>
       <div class="methods-grid">
-        <!-- Email -->
-        <div class="contact-method">
-          <div class="method-icon-circle">📧</div>
-          <h3>Email</h3>
-          <p>
-            For detailed inquiries, project discussions, or formal opportunities
-          </p>
-          <a href="mailto:ibnoury17@gmail.com" class="contact-button">
-            ibnoury17@gmail.com
-          </a>
-          <span class="response-time">⚡ Response: 24-48 hours</span>
-        </div>
-
-        <!-- LinkedIn -->
-        <div class="contact-method">
-          <div class="method-icon-circle">💼</div>
-          <h3>LinkedIn</h3>
-          <p>
-            Professional networking, quick messages, and staying connected
-          </p>
-          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" 
-             target="_blank" 
-             class="contact-button">
-            Connect on LinkedIn
-          </a>
-          <span class="response-time">⚡ Response: 12-24 hours</span>
-        </div>
+        <article class="contact-method">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            Email
+          </h3>
+          <p><a id="direct-email" href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a></p>
+          <button class="method-action" id="copy-email" type="button" hidden>Copy email</button>
+          <div id="copy-status" role="status" aria-atomic="true"></div>
+        </article>
+        <article class="contact-method">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m3-15v8m-4-4h8"/></svg>
+            LinkedIn
+          </h3>
+          <p>Connect with me to discuss your team’s robotics or controls work.</p>
+          <a class="method-action" href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn (opens in a new tab)">Connect on LinkedIn<span aria-hidden="true">&nbsp;↗</span></a>
+        </article>
+        <article class="contact-method resume-method">
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>
+            Résumé
+          </h3>
+          <p>Email me for my résumé. Include the role and company if you have a position in mind.</p>
+          <a class="method-action" href="mailto:ibnoury17@gmail.com?subject=R%C3%A9sum%C3%A9%20request%20for%20Mouhameth%20Ba">Request my résumé<span aria-hidden="true">&nbsp;↗</span></a>
+        </article>
       </div>
     </section>
-
-    <!-- Contact Form -->
+    <!-- Contact form -->
     <section class="contact-form-section">
       <div class="form-container">
-        <h3>Quick Message</h3>
-        <p class="form-description">
-          Prefer a form? Send me a message below and I'll get back to you soon.
-        </p>
-
-        <form method="post" action="https://formspree.io/f/xnjnaqjn">
+        <h2 id="quick-message" tabindex="-1">Send a message</h2>
+        <p class="form-description">Hiring for an engineering role? Share the company, location and start date if you know them. Project ideas and technical questions are welcome too.</p>
+        <form class="contact-fields" aria-labelledby="quick-message" method="post" action="https://formspree.io/f/xnjnaqjn">
           <div class="field">
             <label for="name">Name</label>
-            <input type="text" name="name" id="name" required />
+            <input type="text" name="name" id="name" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input type="email" name="email" id="email" required />
+            <input type="email" name="email" id="email" autocomplete="email" required>
           </div>
-          <div class="field">
-            <label for="subject">Subject</label>
-            <input type="text" name="subject" id="subject" />
+          <div class="field wide">
+            <label for="subject">Subject <span>(optional)</span></label>
+            <input type="text" name="subject" id="subject">
+            <fieldset class="subjects" hidden>
+              <legend>Choose a subject or write your own. Select again to clear.</legend>
+              <div class="choices">
+                <button type="button" aria-pressed="false">Engineering opportunity</button>
+                <button type="button" aria-pressed="false">Interview request</button>
+                <button type="button" aria-pressed="false">Résumé request</button>
+                <button type="button" aria-pressed="false">Project collaboration</button>
+                <button type="button" aria-pressed="false">Technical discussion</button>
+              </div>
+            </fieldset>
           </div>
-          <div class="field">
+          <div class="field wide">
             <label for="message">Message</label>
-            <textarea name="message" id="message" rows="6" required></textarea>
+            <textarea name="message" id="message" rows="5" required></textarea>
           </div>
-          <input type="submit" value="Send Message" class="submit-button" />
+          <input type="submit" value="Send message" class="submit-button wide">
         </form>
       </div>
     </section>
+    <div class="portfolio-overview">
+      <section aria-labelledby="interests-title">
+        <h2 id="interests-title">Professional interests</h2>
+        <dl class="interests">
+          <dt>Industrial controls</dt>
+          <dd>I’m interested in PLC logic and fault diagnostics that help technicians trace why a production line stopped.</dd>
+          <dt>Robotics engineering</dt>
+          <dd>I want to explore how robots use camera and sensor data to track targets and avoid obstacles.</dd>
+          <dt>Embedded systems</dt>
+          <dd>I enjoy turning sensor readings into precise motor commands, from individual finger movements to a gauge needle.</dd>
+          <dt>Engineering collaboration</dt>
+          <dd>I welcome project ideas, technical discussions and mentorship from engineers working in automation.</dd>
+        </dl>
+      </section>
 
-    <!-- Footer -->
-    <section id="footer">
-      <div class="inner">
-        <h2 class="major">Connect</h2>
-        <ul class="contact">
-          <li class="icon solid fa-envelope">
-            <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-          </li>
-          <li class="icon brands fa-linkedin">
-            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">LinkedIn</a>
-          </li>
-        </ul>
-        <ul class="copyright">
-          <li>&copy; Mouhameth Ba. All rights reserved.</li>
-          <li>Dina metti, waaye dinagnu ci Gueneu</li>
-        </ul>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Scripts -->
-  <script src="assets/js/jquery.min.js"></script>
-  <script src="assets/js/browser.min.js"></script>
-  <script src="assets/js/breakpoints.min.js"></script>
-  <script src="assets/js/util.js"></script>
-  <script src="assets/js/main.js"></script>
-
-  <script>
-    // Header scroll effect
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-  </script>
-<script>
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    document.getElementById('preloader').classList.add('hidden');
-  }, 2000); // 2 second delay
-});
-</script> 
-
-<!-- Loading Screen -->
-<div id="preloader">
-  <div class="loader-container">
-    <div class="robot-icon">💬</div>
-    <div class="loading-text">INITIALIZING SYSTEMS...</div>
-    <div class="progress-bar">
-      <div class="progress-fill"></div>
+      <nav aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title">Explore my work</h2>
+        <div class="portfolio-links">
+          <a href="experience.html">
+            <span><strong>Professional experience</strong>Automotive controls at Kautex and GM, plus robotics maintenance at CBRE.</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="projects/robotic-hand.html">
+            <span><strong>Robotic hand case study</strong>See how our wireless prototype controls five fingers independently. Try the simulator.</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="projects.html">
+            <span><strong>Engineering projects</strong>Explore AFROBOT’s vision system and the FPGA-based LiDAR distance gauge.</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="bio.html">
+            <span><strong>My story</strong>Follow my journey from Dakar to Detroit and see how factory work shaped my approach to engineering.</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </nav>
     </div>
+    </main>
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="inner">
+        <div class="footer-row">
+          <div>
+            <strong>Mouhameth Ba</strong>
+            <p>Mechatronics &amp; Robotics Systems Engineering</p>
+          </div>
+          <div class="footer-links">
+            <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
+            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+        <div class="footer-row signature">
+          <span>&copy; Mouhameth Ba. All rights reserved.</span>
+          <span lang="wo">Dina metti, waaye dinagnu ci Geneu</span>
+        </div>
+      </div>
+    </footer>
+
   </div>
-</div>
+
+<script>
+    (() => {
+      const subject = document.getElementById('subject');
+      const shortcuts = document.querySelector('.subjects');
+      const choices = shortcuts.querySelectorAll('button');
+      function syncSubject() {
+        for (const choice of choices) {
+          const pressed = String(subject.value === choice.textContent);
+          if (choice.getAttribute('aria-pressed') !== pressed) choice.setAttribute('aria-pressed', pressed);
+        }
+      }
+      for (const choice of choices) {
+        choice.addEventListener('click', () => {
+          subject.value = subject.value === choice.textContent ? '' : choice.textContent;
+          syncSubject();
+        });
+      }
+      subject.addEventListener('input', syncSubject);
+      window.addEventListener('pageshow', syncSubject);
+      shortcuts.hidden = false;
+      const copyButton = document.getElementById('copy-email');
+      const email = document.getElementById('direct-email');
+      const status = document.getElementById('copy-status');
+      let clearStatus;
+      copyButton.hidden = false;
+      copyButton.addEventListener('click', async () => {
+        clearTimeout(clearStatus);
+        try {
+          await navigator.clipboard.writeText(email.textContent.trim());
+          status.textContent = 'Email address copied.';
+          clearStatus = setTimeout(() => { status.textContent = ''; }, 4000);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = 'Automatic copy unavailable. Copy the selected address manually.';
+        }
+      });
+      const menu = document.getElementById('menu');
+      const closeOutside = event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      };
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
