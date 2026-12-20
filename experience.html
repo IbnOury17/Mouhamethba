@@ -1,796 +1,886 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
-  <title>Experience | Mouhameth Ba</title>
-  <meta name="description" content="Mechatronics & Robotics Technician at Amazon Robotics/CBRE. 8 SACA Gold certifications, PLC systems, industrial automation, and preventive maintenance experience.">
-		 
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics &amp; Industrial Controls Experience | Mouhameth Ba</title>
+  <meta name="description" content="Explore Mouhameth Ba’s work in automotive controls at Kautex Textron, paint shop diagnostics at General Motors and industrial robotics at CBRE.">
   <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://mouhamethba.com">
+  <meta name="theme-color" content="#07241e">
+  <link rel="canonical" href="https://mouhamethba.com/experience.html">
+
   <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
+  <meta property="og:url" content="https://mouhamethba.com/experience.html">
+  <meta property="og:title" content="Mouhameth Ba | Robotics &amp; Industrial Controls Experience">
+  <meta property="og:description" content="Explore my work in industrial automation, from Amazon Robotics systems to automotive controls at GM and Kautex Textron.">
+  <meta property="og:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
+  <meta property="og:image:alt" content="Mouhameth Ba in a green graduation cap and gown">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-
-
-<style>
-  .chart-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
-
-.chart-modal.hidden {
-  display: none;
-}
-
-.chart-container {
-  position: relative;
-  width: 90%;
-  height: 90vh;
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.chart-container iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.close-btn {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: #111;
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 10;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-}
-
-.close-btn:hover {
-  background: #333;
-}
-
-/* Courses Section Styles */
-.courses-section {
-  margin-top: 2rem;
-}
-
-.view-courses-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
-  background: rgba(91, 192, 222, 0.1);
-  border: 2px solid #5bc0de;
-  color: #5bc0de;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 1rem;
-}
-
-.view-courses-btn:hover {
-  background: rgba(91, 192, 222, 0.2);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(91, 192, 222, 0.3);
-}
-
-.view-courses-btn .icon {
-  transition: transform 0.3s ease;
-}
-
-.view-courses-btn.active .icon {
-  transform: rotate(180deg);
-}
-
-.courses-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease;
-  margin-top: 0;
-}
-
-.courses-content.expanded {
-  max-height: 3000px;
-  margin-top: 2rem;
-}
-
-.course-category {
-  margin-bottom: 2.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 2rem;
-  border-radius: 12px;
-  border-left: 4px solid #5bc0de;
-}
-
-.course-category h4 {
-  color: #5bc0de;
-  margin-bottom: 1.5rem;
-  font-size: 1.3rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.course-category h4 .icon {
-  font-size: 1.5rem;
-}
-
-.course-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-.course-item {
-  background: rgba(91, 192, 222, 0.05);
-  padding: 1rem 1.2rem;
-  border-radius: 8px;
-  border: 1px solid rgba(91, 192, 222, 0.2);
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.course-item:hover {
-  background: rgba(91, 192, 222, 0.1);
-  border-color: #5bc0de;
-  transform: translateX(5px);
-}
-
-.course-item::before {
-  content: "→";
-  color: #5bc0de;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.course-item.placeholder {
-  border-style: dashed;
-  opacity: 0.5;
-  font-style: italic;
-  color: #999;
-}
-
-.course-item.placeholder::before {
-  content: "✎";
-}
-
- 
-    .skills-section {
-      padding: 3rem 0;
+  <meta name="twitter:image:alt" content="Mouhameth Ba in a green graduation cap and gown">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Robotics & Industrial Controls Experience | Mouhameth Ba",
+      "url": "https://mouhamethba.com/experience.html",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Mouhameth Ba",
+        "url": "https://mouhamethba.com/bio.html",
+        "jobTitle": "Maintenance Technician II (Controls)",
+        "worksFor": { "@type": "Organization", "name": "Kautex Textron" },
+        "sameAs": ["https://www.linkedin.com/in/mouhameth-ba-588b82207/"]
+      }
     }
-    
-    .skills-header {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-    
-    .skills-category {
-      margin-bottom: 3rem;
-    }
-    
-    .skills-category h3 {
-      color: #5bc0de;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid rgba(91, 192, 222, 0.3);
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-    
-    .skill-item {
-      margin-bottom: 1.5rem;
-    }
-    
-    .skill-header {
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--career-accent); outline-offset: 3px; }
+    summary { cursor: pointer; }
+    .skip { position: fixed; top: .5rem; left: .5rem; z-index: 10; background: var(--career-cream); color: var(--career-bg); padding: .7rem; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    #main:focus-visible { outline-offset: -3px; }
+    @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+    #header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.5rem;
-    }
-    
-    .skill-name {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #fff;
-    }
-    
-    .skill-level {
-      font-size: 0.85rem;
-      color: #999;
-      font-weight: 600;
-    }
-
-    .skills-tags {
-      display: flex;
+      gap: .5rem;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1rem;
+      padding: .5rem 6vw;
+      background: #07241ef5;
+      border-bottom: 1px solid #ffffff21;
+      color: var(--career-cream);
+      font-weight: 650;
     }
-    
-    .skill-tag {
+    #header a, #header summary { display: flex; align-items: center; min-height: 44px; }
+    #header summary { border: 1px solid var(--career-edge); border-radius: .45rem; padding: 0 1rem; gap: .7rem; list-style: none; }
+    #header summary::-webkit-details-marker { display: none; }
+    #header summary::after { content: ""; width: 1rem; height: .7rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+    #menu { position: relative; margin-left: auto; }
+
+    #header > a { max-width: 100%; }
+
+    #menu nav {
+      position: absolute;
+      right: 0;
+      top: calc(100% + .6rem);
+      width: min(17rem, 88vw);
+      max-height: calc(100vh - 5rem);
+      max-height: calc(100dvh - 5rem);
+      overflow: auto;
+      background: var(--career-panel);
+      border: 1px solid var(--career-edge);
+      border-radius: .8rem;
+      padding: .7rem;
+      box-shadow: 0 1rem 2rem #0005;
+    }
+    #menu a { padding: 0 .8rem; }
+    #menu a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+    #menu a[aria-current], #menu a:hover { color: var(--career-accent); }
+
+    /* Professional introduction */
+    body {
+      --career-cream: #fff4d8;
+      --career-bg: #07241e;
+      --career-panel: #10352b;
+      --career-accent: #eac16e;
+      --career-muted: #dce7d5;
+      --career-edge: #526d51;
+    }
+    #banner.career-hero {
+      margin: 0;
+      padding: clamp(5rem, 9vw, 8rem) 6vw clamp(4rem, 7vw, 7rem);
+      background:
+        linear-gradient(#eac16e0b 1px, transparent 1px) center / 44px 44px,
+        linear-gradient(90deg, #eac16e0b 1px, transparent 1px) center / 44px 44px,
+        radial-gradient(ellipse at 75% 42%, #1c4c3c, var(--career-bg) 68%);
+      color: var(--career-cream);
+      font: 400 1rem/1.55 system-ui, sans-serif;
+    }
+    .career-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .career-links a {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.2rem;
-      background: rgba(91, 192, 222, 0.1);
-      border: 2px solid rgba(91, 192, 222, 0.3);
-      border-radius: 25px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-    
-    .skill-tag:hover {
-      background: rgba(91, 192, 222, 0.2);
-      border-color: #5bc0de;
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(91, 192, 222, 0.3);
-    }
-    
-    .skill-tag .icon {
-      font-size: 1.2rem;
-    }
-    
-    .skill-tag .proficiency {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-left: 0.3rem;
-    }
-    
-    .prof-expert { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .prof-advanced { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
-    .prof-intermediate { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
-    .prof-learning { background: #8b5cf6; box-shadow: 0 0 8px #8b5cf6; }
-    
-    .skills-legend {
-      display: flex;
       justify-content: center;
-      gap: 2rem;
-      margin: 2rem 0;
-      flex-wrap: wrap;
+      padding: .7rem 1rem;
+      border: 1px solid var(--career-edge);
+      border-radius: .5rem;
+      min-height: 46px;
+      font-weight: 650;
+      background: var(--career-panel);
     }
-    
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      color: #999;
+    .career-links a:first-child { background: var(--career-accent); color: var(--career-bg); }
+    .career-links a:hover, .career-links a:first-child:hover { background: #ffe3a6; color: var(--career-bg); }
+    @media (max-width: 23rem), (max-height: 26rem) {
+      #header { position: relative; }
+      #banner.career-hero { padding-top: 2rem; }
+      html { scroll-padding-top: .75rem; }
+      #menu { position: static; }
+      #menu nav { right: 6vw; max-height: 55vh; }
     }
-    
-    .legend-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-    
-    .skill-cards {
+
+    body { background: var(--career-bg); color: var(--career-muted); }
+    .career-layout {
+      width: min(100%, 1180px);
+      margin: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1.45fr 1fr;
+      align-items: center;
+      gap: 5vw;
+    }
+    .eyebrow, .position dt {
+      margin: 0;
+      color: #94e0bc;
+      font: 650 .85rem/1.55 ui-monospace, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 1rem 0 1.4rem;
+      font-size: clamp(3rem, 5.85vw, 5.4rem);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+    }
+    h1 span { color: var(--career-accent); }
+    .intro { font-size: clamp(1.05rem, 1.35vw, 1.22rem); max-width: 50ch; color: var(--career-muted); margin: 0 0 2rem; }
+    .positions { margin: 0; display: grid; gap: 1rem; }
+    .position {
+      padding: clamp(1.3rem, 2.4vw, 2rem);
+      background: var(--career-panel);
+      border: 1px solid var(--career-edge);
+      border-radius: 1rem;
+    }
+    .position dt { display: flex; align-items: center; gap: .7rem; }
+    .position dt::before {
+      content: "";
+      flex: none;
+      width: .7rem;
+      height: .7rem;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .incoming dt { color: var(--career-accent); }
+    .incoming dt::before { background: transparent; }
+    .position dd { margin: .5rem 0 0; font-weight: 550; }
+    .position strong { display: block; font-size: clamp(1.5rem, 2.3vw, 2rem); letter-spacing: -.035em; }
+    .position small { display: block; margin-top: .8rem; color: var(--career-muted); font-size: .95rem; font-weight: 400; }
+    .inner { width: min(88vw, 62rem); margin: auto; }
+
+    #history { padding: 3rem 0; border-top: 1px solid var(--career-edge); }
+    #history h2 { color: var(--career-cream); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin: 0; }
+    #history section { padding: 1.5rem 0; border-bottom: 1px solid var(--career-edge); }
+    #history h3 { color: var(--career-cream); font-size: 1.35rem; margin: 0; }
+    #history em { color: var(--career-accent); }
+    /* Engineering development and recruiter contact */
+    .closing {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      padding: clamp(3rem, 6vw, 5rem) 0;
+    }
+    .closing h2, #footer h2 {
+      color: var(--career-cream);
+      font-size: clamp(2rem, 3.7vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+      margin: .7rem 0 1.25rem;
+    }
+    .closing p:not(.eyebrow) { line-height: 1.7; }
+    .closing .career-links { margin-top: 1.5rem; }
+    .resume {
+      background: var(--career-cream);
+      color: var(--career-bg);
+      border-top: .35rem solid var(--career-accent);
+      border-radius: 1rem;
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+    }
+    .resume .eyebrow { color: #305744; }
+    .resume h2 { color: inherit; font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
+    .resume a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: .7rem 1rem;
+      border-radius: .5rem;
+      background: var(--career-bg);
+      color: var(--career-cream);
+      font-weight: 650;
+    }
+    .resume a:focus-visible { outline-color: var(--career-bg); }
+    #footer { background: var(--career-panel); padding: 3rem 0 1.5rem; }
+    #footer h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-top: 0; }
+    #footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--career-accent);
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+    #footer a:hover { color: var(--career-cream); }
+    .contact-options, .signature { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+    .signature {
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--career-edge);
+      font-size: .92rem;
+    }
+    .signature [lang="wo"] { color: var(--career-cream); font-style: italic; }
+    @media (max-width: 800px) {
+      .closing { grid-template-columns: 1fr; }
+      .contact-options, .signature { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 900px) {
+      .career-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .positions { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .positions { grid-template-columns: 1fr; }
+      .career-links a { width: 100%; }
+      h1 { font-size: clamp(2.35rem, 10vw, 3.6rem); }
+    }
+
+    /* Professional timeline */
+    .work-list { list-style: none; margin: 2rem 0; padding: 0; }
+    .work-list > li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 2rem;
+      padding: 0 0 2.5rem 2rem;
+    }
+    .work-list > li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: .5rem;
+      top: .8rem;
+      height: 100%;
+      border-left: 1px solid var(--career-edge);
+    }
+    .work-list > li::after {
+      content: "";
+      position: absolute;
+      left: .5rem;
+      top: .8rem;
+      transform: translate(-50%, -50%);
+      width: .8rem;
+      height: .8rem;
+      border-radius: 50%;
+      background: var(--career-accent);
+    }
+    .work-list > li:first-child::after { background: #94e0bc; box-shadow: 0 0 0 .32rem #94e0bc24; }
+    .work-list > li:first-child .eyebrow { color: #94e0bc; }
+    .work-list .eyebrow { color: var(--career-accent); line-height: 1.6rem; }
+    .work-list header p { margin: .25rem 0 0; }
+    .work-list header strong { color: var(--career-cream); font-size: 1.2rem; }
+    #history .work-list h3 { line-height: 1.2; letter-spacing: -.025em; }
+    .work-list article { min-width: 0; }
+    .work-list article + article { border-top: 1px solid var(--career-edge); margin-top: 1.6rem; padding-top: 1.6rem; }
+    .work-dates { margin: .45rem 0 .9rem; color: #94e0bc; font-size: .95rem; }
+    .work-list ul { padding-left: 1.15rem; }
+    .work-list ul li { padding-left: .25rem; margin: .5rem 0; }
+    .work-list ul li::marker { color: var(--career-accent); }
+    .work-result { padding: 1rem 1.2rem; border-left: 3px solid var(--career-accent); background: var(--career-panel); margin: 1rem 0 0; }
+    .work-result strong { color: var(--career-cream); }
+    .work-result a { display: inline-block; color: var(--career-accent); text-decoration: underline; text-underline-offset: .25em; }
+    .work-list article:target { outline: 2px solid var(--career-accent); outline-offset: .5rem; }
+    .work-list article, #impact-title { scroll-margin-top: .8rem; }
+    @media (max-width: 820px) {
+      .work-list > li { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding-left: 1.8rem; }
+      .work-list header p { margin: 0; }
+      #gm-controls { scroll-margin-top: 7.5rem; }
+    }
+    /* Engineering impact */
+    .impact { width: min(88vw, 1180px); margin: auto; padding: clamp(2.5rem, 5vw, 5rem) 0; }
+    .impact h2 {
+      margin: 0 0 1.6rem;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      color: var(--career-cream);
+    }
+    .impact-feature {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      background: var(--career-panel);
+      border-radius: 1.1rem;
+      overflow: hidden;
+    }
+    .impact-copy, .estimate { padding: clamp(1.35rem, 3.3vw, 3rem); }
+    .impact h3 {
+      margin: .8rem 0;
+      color: var(--career-cream);
+      font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+      line-height: 1.16;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .impact-copy p { margin: 0; max-width: 53ch; }
+    .impact a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 650;
+      color: var(--career-accent);
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+    .impact a:hover { color: var(--career-cream); }
+    .impact-copy a { margin-top: .65rem; }
+    .estimate {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--career-cream);
+      color: var(--career-bg);
+      border-top: .35rem solid var(--career-accent);
+    }
+    .estimate .eyebrow { color: #305744; max-width: 25ch; }
+    .estimate p { margin: 0; }
+    .estimate .value { margin: .75rem 0 1.2rem; font-weight: 650; font-size: 1.25rem; }
+    .estimate strong {
+      display: block;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      line-height: 1;
+      letter-spacing: -.07em;
+      font-variant-numeric: tabular-nums;
+    }
+    .impact-training { margin-top: 2.25rem; }
+    .impact-training header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+    .impact-training h3 { margin: 0; font-size: 1.4rem; }
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      list-style: none;
+      padding: 1.5rem 0;
+      border-block: 1px solid var(--career-edge);
+    }
+    .impact-stats li { padding-right: 1rem; }
+    .impact-stats li + li { border-left: 1px solid var(--career-edge); padding-left: 2vw; }
+    .impact-stats strong { display: block; color: var(--career-accent); font-size: 2.3rem; line-height: 1.2; }
+    @media (max-width: 800px) {
+      .impact-feature { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .impact-stats { grid-template-columns: 1fr; gap: 1rem; }
+      .impact-stats li { display: grid; grid-template-columns: 5rem 1fr; align-items: center; padding: 0; }
+      .impact-stats li + li { border: none; padding: 0; }
+      .impact-stats strong { font-size: 1.8rem; }
+    }
+    /* Education and professional credentials */
+    #history .academics, #history .courses { padding: 3rem 0; }
+    #history .academics h2, #history .courses h2 { line-height: 1.13; margin-bottom: 1.6rem; }
+    .academics p { margin: 0; }
+    .credential-row {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 1.25rem;
+      padding: 1.45rem 0;
+      border-top: 1px solid var(--career-edge);
+    }
+    #history .academics h3 { line-height: 1.25; margin-bottom: .45rem; }
+    .credential-row:first-of-type .eyebrow { color: var(--career-accent); }
+    .academics .study-plan { padding: 1rem 0 1rem 1rem; border-left: 2px solid var(--career-edge); }
+    .qualification-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
       margin-top: 2rem;
     }
-    
-    .skill-card {
-      background: rgba(255,255,255,0.03);
-      padding: 2rem;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      transition: all 0.3s ease;
-      cursor: pointer;
+    .qualification-grid article {
+      border: 1px solid var(--career-edge);
+      border-radius: 1rem;
+      background: var(--career-panel);
+      padding: clamp(1.25rem, 3vw, 2rem);
     }
-    
-    .skill-card:hover {
-      border-color: #5bc0de;
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(91, 192, 222, 0.2);
+    .qualification-grid .eyebrow { color: var(--career-accent); margin-bottom: .75rem; }
+    .qualification-grid a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: .65rem;
+      color: var(--career-cream);
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: .25em;
     }
-    
-    .skill-card .icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      display: block;
+    .qualification-grid a:hover { color: var(--career-accent); }
+    .courses details { border-top: 1px solid var(--career-edge); }
+    .courses summary {
+      padding: 1.1rem .25rem;
+      font-size: 1.12rem;
+      font-weight: 650;
+      color: var(--career-cream);
     }
-    
-    .skill-card h4 {
-      color: #5bc0de;
-      margin-bottom: 0.5rem;
+    .courses summary::marker, .courses summary:hover, .courses details[open] summary { color: var(--career-accent); }
+    .courses ul { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem 2rem; padding-left: 1.5rem; margin: 0 0 1.6rem; }
+    .courses li::marker { color: #94e0bc; }
+    @media (max-width: 740px) {
+      .qualification-grid, .credential-row, .courses ul { grid-template-columns: 1fr; }
+      .credential-row { gap: .6rem; }
     }
-    
-    .skill-card .skill-list {
-      list-style: none;
-      padding: 0;
-      margin: 1rem 0 0 0;
+    /* Technical competencies */
+    #history .competencies { padding: 3rem 0; border-top: 1px solid var(--career-edge); }
+    #history .competencies h2 { line-height: 1.12; margin-bottom: 1rem; }
+    .competencies > p { margin: 0 0 .65rem; }
+    .competency { padding: 1.75rem 0 .5rem; }
+    #history .competency h3 { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1rem; line-height: 1.25; }
+    .competency h3 span { font: 600 .95rem ui-monospace, monospace; color: var(--career-accent); }
+    .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+    .examples > div {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.15rem, 2.3vw, 1.6rem);
+      background: var(--career-panel);
+      border-radius: .85rem;
+      border: 1px solid var(--career-edge);
     }
-    
-    .skill-card .skill-list li {
-      padding: 0.3rem 0;
-      color: #ccc;
-      font-size: 0.9rem;
+    .examples > div + div { background: transparent; }
+    .examples > div + div dt { color: var(--career-accent); }
+    .examples dd { margin: .65rem 0 0; flex: 1; display: flex; flex-direction: column; }
+    .examples p { margin: 0 0 .6rem; }
+    .examples a {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 650;
+      color: var(--career-cream);
+      text-decoration: underline;
+      text-underline-offset: .25em;
     }
-    
-    .skill-card .skill-list li::before {
-      content: "→ ";
-      color: #5bc0de;
-      font-weight: bold;
+    .examples a:hover { color: var(--career-accent); }
+    @media (max-width: 720px) {
+      .examples { grid-template-columns: 1fr; gap: .6rem; }
     }
-</style>
+    /* Reflow dense columns when the reader increases the text size. */
+    @supports (container-type: inline-size) {
+      #page-wrapper { container-type: inline-size; }
+      @container (max-width: 18rem) {
+        #header { position: relative; }
+        #menu { position: static; }
+        #menu nav { right: 6vw; max-height: 50vh; }
+        #banner.career-hero { padding-top: 2rem; }
+        #banner h1 { font-size: 1.65rem; }
+        .impact-stats li { grid-template-columns: 1fr; }
+      }
+      @container (max-width: 46rem) {
+        .work-list > li { grid-template-columns: 1fr; gap: .9rem; }
+        .impact-feature, .examples, .credential-row, .courses ul, .qualification-grid,
+        .closing, .career-layout, .positions { grid-template-columns: 1fr; }
+      }
+    }
+    @media (forced-colors: active) {
+      .resume a, .career-links a { border: 1px solid LinkText; }
+      .resume a:focus-visible { outline-color: Highlight; }
+    }
+  </style>
 </head>
 
-<body class="is-preload">
-
-<div id="page-wrapper">
-
-  <!-- Header -->
-  <header id="header">
-    <h1><a href="index.html">Mouhameth Ba</a></h1>
-    <nav>
-      <a href="#menu">Menu</a>
-    </nav>
-  </header>
-
-  <!-- Menu -->
-            <nav id="menu">
-                <div class="inner">
-                        <h2>Menu</h2>
-                        <ul class="links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="bio.html">Bio</a></li>
-                        <li><a href="projects.html">Projects</a></li>
-                        <li><a href="experience.html">Experience</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        </ul>
-                        <a href="#" class="close">Close</a>
-                </div>
-            </nav>
-
-
-  <!-- Wrapper -->
-             <section id="wrapper">
-                <header>
-                    <div class="inner">
-                    <h2>Experience</h2>
-                    <p>Professional background in mechatronics, robotics, and industrial automation.</p>
-                    </div>
-                </header>
-
-                <div class="wrapper">
-                    <div class="inner">
-
-						<!-- GM — INCOMING -->
-                    <section>
-                        <h3 class="major">Incoming Robotics &amp; Automation Engineering Intern</h3>
-                        <p><strong>General Motors — Warren Technical Center, MI</strong><br>
-                        <em>Summer 2027 — Accepted Offer</em></p>
-                        <p>Joining the Global Manufacturing Robotics &amp; Automation team.</p>
-                    </section>
-
-                    <!-- KAUTEX -->
-                    <section>
-                        <h3 class="major">Maintenance Technician II (Controls)</h3>
-                        <p><strong>Kautex Textron</strong><br>
-                        <em>November 2026 — Present</em></p>
-                        <ul>
-                          <li>Troubleshoot PLC-controlled automotive manufacturing equipment, industrial robots, drives, motors and electrical systems.</li>
-                          <li>Diagnose industrial communication, fiber-optic and I/O faults in collaboration with controls and advanced manufacturing engineers.</li>
-                          <li>Perform root cause analysis and corrective maintenance to restore equipment reliability.</li>
-                        </ul>
-                    </section>
-
-                    <!-- GM -->
-                    <section>
-                        <h3 class="major">Controls Engineering Co-op</h3>
-                        <p><strong>General Motors — Arlington Assembly, TX</strong><br>
-                        <em>May 2026 — August 2026</em></p>
-                        <ul>
-                          <li>Supported controls engineering projects in the paint shop, including PLC logic and sensor-based fault diagnostics.</li>
-                          <li>Investigated false misload alarms and identified an estimated 16.6 hours of potential annual downtime recovery.</li>
-                          <li>Worked with Siemens TIA Portal, HMI systems and industrial machine vision technologies.</li>
-                        </ul>
-                    </section>
-
-                    <!-- AMAZON / CBRE -->
-                    <section>
-                        <h3 class="major">Mechatronics & Robotics Technician</h3>
-                        <p><strong>CBRE — Amazon Robotics Account</strong><br>
-                        <em>August 2025 — November 2026</em></p>
-
-                        <ul>
-                          <li>Maintain and troubleshoot Amazon Robotics systems, conveyors, sensors, and PLC-controlled equipment in a high-availability environment.</li>
-                          <li>Perform electrical and mechanical diagnostics on automated material-handling systems to quickly restore system uptime.</li>
-                          <li>Execute preventive and corrective maintenance to support operational reliability.</li>
-                          <li>Work closely with control system leads and operations teams to identify root causes and resolve automation failures.</li>
-                        </ul>
-                    </section>
-
-                    <!-- AMAZON / CBRE 2 -->
-                    <section>
-                        <h3 class="major">Mechatronics & Robotics Apprentice </h3>
-                        <p><strong>CBRE — Amazon Robotics Account</strong><br>
-                        <em>July 2024 — August 2025</em></p>
-
-                        <ul>
-                          <li>Earned 8 SACA Gold certifications in PLCs, electrical systems, mechanical systems, and pneumatics within a 12-week program.</li>
-                          <li>Gained hands-on experience reading wiring diagrams, creating control schematics, and working with technical documentation.</li>
-                          <li>Developed proficiency using FactoryTalk, Studio 5000, and RSLogix in real industrial applications.</li>
-                          <li>Completed over 10 practical benchmarks per discipline, demonstrating technical readiness and problem-solving ability.</li>
-                          <li>Worked closely with experienced mentors to build strong analytical thinking, troubleshooting skills, and professional discipline.</li>
-                        </ul>
-                    </section>
-
-                     <!-- AMAZON -->
-                    <section>
-                        <h3 class="major">Quality Coach & Process Guide </h3>
-                        <p><strong>AMAZON</strong><br>
-                        <em> September 2023 -July 2024</em></p>
-
-                        <ul>
-                            <li>Monitored Pick Error Indicators and shorts to coach associates and improve order accuracy.</li>
-                            <li>Partnered with problem-solving teams to investigate complex issues and identify root causes.</li>
-                            <li>Applied DPMO analysis to develop targeted coaching strategies, reducing errors and improving quality metrics.</li>
-                            <li>Used data-driven insights to identify trends and support continuous improvement initiatives.</li>
-                        </ul>
-                    </section>
-
-                    <!-- EDUCATION -->
-                    <section>
-                        <h3 class="major">Education</h3>
-                       <p>
-                            <strong>B.S. Mechatronics & Robotics Systems Engineering<br>
-                            with a concentration in Electrical Engineering and a minor in Mathematics<br></strong>
-                            <em>University of Detroit Mercy - Detroit, MI</em><br>
-
-                            <em>Expected Graduation: Winter 2028</em>
-                          </p>
-                           <strong>Planned M.S. in Vehicle Cyber Engineering<br></strong>
-                            <em>University of Detroit Mercy - Detroit, MI</em><br>
-
-                            <em>Planned graduate study</em>
-                          </p>
-                          
-                          <p>
-                            <strong>Associate Degrees</strong><br>
-                            <em>Oakland Community College — Auburn Hills, MI</em><br>
-                            <em>Graduated Winter 2025</em>
-                          <ul>
-                            <li>Associate in Pre-Engineering</li>
-                            <li>Associate of Applied Science</li>
-                            <li>Associate of Technological Science</li>
-                          </ul></p>
-                          
-                          <p>
-                            <strong>Technical Degree in Mechatronics & Robotics</strong><br>
-                            <em>Vincennes University — Vincennes, IN</em><br>
-                            <em>Graduated 2024</em>
-
-                             <br>Degree in Mechantronics and Robotics</br>
-                             <button id="open-boebot-chart" class="button primary">
-                              View U.S. Department of Labor Certification
-                                  </button>
-                                  
-                                  <div id="boebot-chart-modal" class="chart-modal hidden">
-                                <div class="chart-container">
-                                  <button id="close-boebot-chart" class="close-btn">✕</button>
-                                  <iframe
-                                    src="Document/Apprentice Electronic Completion Certificate - Ba, Mouhameth, ZA2024099719 - 41484215.pdf"
-                                    title="DOL Mechatronics Certificate"
-                                    frameborder="0"
-                                    loading="lazy">
-                                  </iframe>
-                                </div>
-                              </div>      
-                        </p>
-                        
-                        <!-- COURSES SECTION -->
-                        <div class="courses-section">
-                          <button id="view-courses-btn" class="view-courses-btn">
-                            <span>📚</span>
-                            <span>View Academic Coursework</span>
-                            <span class="icon">▼</span>
-                          </button>
-
-                          <div id="courses-content" class="courses-content">
-                            
-                            <!-- Engineering Core -->
-                            <div class="course-category">
-                              <h4><span class="icon">⚙️</span>Engineering Core</h4>
-                              <div class="course-grid">
-                                <div class="course-item">Programming (C/C++)</div>
-                                <div class="course-item">Electrical & Computer Engineering Fundamentals + Lab</div>
-								<div class="course-item">Intro to Microcontroller + Lab</div>
-                                <div class="course-item">Statics </div>
-								<div class="course-item">Dynamics</div>
-                                <div class="course-item">Mechanics of Materials</div>
-                                <div class="course-item">Engineering Graphics & Design</div>
-								<div class="course-item">Engineering Programming</div>
-								 <div class="course-item"> Fund of Engineering Design/ CAD </div>
-                                
-                              </div>
-                            </div>
-
-                            <!-- Mathematics & Sciences -->
-                            <div class="course-category">
-                              <h4><span class="icon">🔬</span>Mathematics & Sciences</h4>
-                              <div class="course-grid">
-                                <div class="course-item">Calculus I</div>
-                                <div class="course-item">Calculus II</div>
-                                <div class="course-item">Calculus III</div>
-								<div class="course-item">Differential Equations</div>
-                                <div class="course-item">Engineering Physics I + Lab</div>
-                                <div class="course-item">Engineering Physics II + Lab</div>
-								<div class="course-item">General Chemistry I + Lab</div>
-								<div class="course-item">Introduction to Geology + Lab</div>
-                              </div>
-                            </div>
-
-                            <!-- Social Sciences & Humanities -->
-                            <div class="course-category">
-                              <h4><span class="icon">📖</span>Social Sciences & Humanities</h4>
-                              <div class="course-grid">
-                                <div class="course-item">Principles of Macroeconomics</div>
-                                 <div class="course-item">Ethics</div>
-								  <div class="course-item">Worl Civ From Modern Era</div>
-								  <div class="course-item">Fundamental of Speech</div>
-								  <div class="course-item">Advanced French</div>
-                              </div>
-                            </div>
-
-                            <!-- Specialized/Technical -->
-                            <div class="course-category">
-                              <dl>
-                            	<h4><span class="icon">🤖</span>Specialized & Technical Classes</h4>
-                              <dd>These classes were taken during the Amazon mechatronics and Robotics Apprenchip Program</dd>
-                             </dl>
-                              <div class="course-grid">
-                               	<div class="course-item">Mechanical Maintenance I & II</div>
-								 <div class="course-item">Electrical Maintenance I & II</div>
-								  <div class="course-item">Pneumatic Fluid Power System</div>
-								  <div class="course-item">Pneumatic Fluid Power Troubleshooting</div>
-								  <div class="course-item">PLC Operation and Maintenance</div>
-								  <div class="course-item">PLC Operation and Troubleshooting </div>
-                              </div>
-                            </div>
-
-                          </div>
-                        </div>
-
-                    </section>
-
-                    <!-- SKILLS -->
-                    <section class="wrapper">
-  <div class="inner">
-    <h2 class="major" style="text-align: center;">Core Competencies</h2>
-    
-    <div class="skill-cards">
-      
-      <div class="skill-card">
-        <span class="icon">🤖</span>
-        <h4>Robotics & Automation</h4>
-        <ul class="skill-list">
-          <li>Autonomous systems design</li>
-          <li>Autonomous Drive</li>
-          <li>Robotics control systems</li>
-          <li>heavy-duty six-axis robotic arms</li>
-          <li>Sensor integration</li>
-          <li>Behavior architectures</li>
-          <li>Industrial conveyors</li>
-          <li>Electrical Cabinets</li>
-          <li>Pneumatics Systems</li>
-        </ul>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div id="page-wrapper">
+    <header id="header">
+      <a href="index.html">Mouhameth Ba</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Portfolio">
+          <a href="index.html">Home</a>
+          <a href="bio.html">Bio</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html" aria-current="page">Experience</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </details>
+    </header>
+    <main id="main" tabindex="-1">
+    <section id="banner" class="career-hero" aria-labelledby="career-title">
+      <div class="career-layout">
+        <div>
+          <p class="eyebrow">Professional experience</p>
+          <h1 id="career-title">Industrial<br>Automation<br><span>&amp; Robotics</span></h1>
+          <p class="intro">I troubleshoot industrial robots, PLCs and electrical systems in automotive manufacturing. My work has taken me from automated conveyors at Amazon to paint shop controls at General Motors.</p>
+          <div class="career-links">
+            <a href="#impact-title">Explore experience <span aria-hidden="true">&nbsp;↓</span></a>
+            <a href="projects.html">View engineering projects <span aria-hidden="true">&nbsp;→</span></a>
+          </div>
+        </div>
+        <dl class="positions">
+          <div class="position">
+            <dt>Current position</dt>
+            <dd><strong>Kautex Textron</strong>
+              Maintenance Technician II (Controls)
+              <small>Automotive manufacturing<br><time datetime="2026-11">November 2026</time> – Present</small>
+            </dd>
+          </div>
+          <div class="position incoming">
+            <dt>Incoming internship</dt>
+            <dd><strong>General Motors</strong>
+              Robotics &amp; Automation Engineering Intern
+              <small>Global Manufacturing Robotics &amp; Automation<br>Warren Technical Center, Michigan<br>Summer 2027 · Offer accepted</small>
+            </dd>
+          </div>
+        </dl>
       </div>
+    </section>
 
-      <div class="skill-card">
-        <span class="icon">💻</span>
-        <h4>Programming</h4>
-        <ul class="skill-list">
-          <li>C/C++/Python</li>
-          <li>MATLAB/Simulink</li>
-          <li>PLC programming (Ladder Logic, Structured Text)</li>
-          <li>Microcontroller programming</li>
-          <li>FactoryTalk, Studio 5000, RSLogix</li>
-          <li>HMI development</li>
-          <li>Data analysis</li>
-          <li>Advanced Microsoft Office</li>
-          <li>Embedded systems</li>
+    <section class="impact" aria-labelledby="impact-title">
+      <h2 id="impact-title" tabindex="-1">Engineering impact</h2>
+      <article class="impact-feature" aria-labelledby="gm-impact">
+        <div class="impact-copy">
+          <p class="eyebrow">GM Arlington Assembly · Paint shop</p>
+          <h3 id="gm-impact">How much production time could we recover by reducing false alarms?</h3>
+          <p>I investigated false misload alarms in the paint shop at GM Arlington Assembly. My co-op also involved PLC logic, sensor-based fault diagnostics and Siemens TIA Portal.</p>
+          <a href="#gm-controls">Explore my GM controls work <span aria-hidden="true">&nbsp;↓</span></a>
+        </div>
+        <div class="estimate">
+          <p class="eyebrow">Estimated potential downtime recovery</p>
+          <p class="value"><strong>16.6</strong> hours per year</p>
+          <p>I estimated the time the plant could recover. Actual savings remain unverified.</p>
+        </div>
+      </article>
+      <section class="impact-training" aria-labelledby="training-title">
+        <header>
+          <h3 id="training-title">CBRE apprenticeship · Amazon Robotics</h3>
+          <a href="#cbre-training">View apprenticeship details <span aria-hidden="true">&nbsp;↓</span></a>
+        </header>
+        <ul class="impact-stats" role="list">
+          <li><strong>8</strong> SACA Gold certifications earned</li>
+          <li><strong>12</strong> weeks of technical training</li>
+          <li><strong>10+</strong> practical benchmarks completed per discipline</li>
         </ul>
-      </div>
+        <p>My training covered programmable logic controllers (PLCs), electrical systems, mechanical systems and pneumatics.</p>
+      </section>
+    </section>
+    <div id="history">
+      <div class="inner">
+        <h2 id="roles" tabindex="-1">Work history</h2>
+        <ol class="work-list" role="list" aria-labelledby="roles">
+          <li>
+            <header>
+              <p class="eyebrow">Current role</p>
+              <strong>Kautex Textron</strong>
+              <p>Automotive manufacturing</p>
+            </header>
+            <article id="kautex-controls" tabindex="-1" aria-labelledby="kautex-title">
+              <h3 id="kautex-title">Maintenance Technician II (Controls)</h3>
+              <p class="work-dates"><time datetime="2026-11">November 2026</time> – Present</p>
+              <ul>
+                <li>Diagnose industrial network, fiber-optic and I/O faults alongside controls and advanced manufacturing engineers.</li>
+                <li>Troubleshoot PLC-controlled equipment, industrial robots, motors and drives. Trace failures to their source and carry out corrective maintenance.</li>
+              </ul>
+            </article>
+          </li>
+          <li>
+            <header>
+              <p class="eyebrow">Controls engineering</p>
+              <strong>General Motors</strong>
+              <p>Arlington Assembly, Texas</p>
+            </header>
+            <article id="gm-controls" tabindex="-1" aria-labelledby="gm-title">
+              <h3 id="gm-title">Controls Engineering Co-op</h3>
+              <p class="work-dates"><time datetime="2026-05">May 2026</time> – <time datetime="2026-08">August 2026</time></p>
+              <ul>
+                <li>Investigated false misload alarms in the paint shop and estimated how much production time the plant could recover.</li>
+                <li>Supported PLC logic and sensor-based fault diagnostics. Worked with Siemens TIA Portal, human-machine interfaces (HMIs) and industrial machine vision.</li>
+              </ul>
+              <p class="work-result"><strong>Estimated opportunity</strong> · Addressing the false alarms could reduce downtime by <strong>16.6 hours per year</strong>. Actual savings remain unverified.</p>
+            </article>
+          </li>
+          <li>
+            <header>
+              <p class="eyebrow">Robotics</p>
+              <strong>CBRE</strong>
+              <p>Amazon Robotics account</p>
+            </header>
+            <div>
+              <article id="cbre-robotics" tabindex="-1" aria-labelledby="tech-title">
+                <h3 id="tech-title">Mechatronics &amp; Robotics Technician</h3>
+                <p class="work-dates"><time datetime="2025-08">August 2025</time> – <time datetime="2026-11">November 2026</time></p>
+                <ul>
+                  <li>Diagnosed electrical and mechanical faults in robotic systems, conveyors, sensors and PLC-controlled material-handling equipment.</li>
+                  <li>Worked with controls leads and operations teams to trace automation failures and restore equipment to service. Performed preventive and corrective maintenance.</li>
+                </ul>
+              </article>
+              <article id="cbre-training" tabindex="-1" aria-labelledby="training-role">
+                <h3 id="training-role">Mechatronics &amp; Robotics Apprentice</h3>
+                <p class="work-dates"><time datetime="2024-07">July 2024</time> – <time datetime="2025-08">August 2025</time></p>
+                <ul>
+                  <li>Read wiring diagrams, drew control schematics and worked with FactoryTalk, Studio 5000 and RSLogix.</li>
+                  <li>Earned 8 SACA Gold certifications in a 12-week program. Completed more than 10 practical benchmarks per discipline.</li>
+                </ul>
+                <p class="work-result"><strong>U.S. Department of Labor</strong> · Completed the CBRE-sponsored apprenticeship on August 2, 2025.<br>
+                  <a href="Document/Apprentice%20Electronic%20Completion%20Certificate%20-%20Ba%2C%20Mouhameth%2C%20ZA2024099719%20-%2041484215.pdf">View apprenticeship certificate (PDF)</a>
+                </p>
+              </article>
+            </div>
+          </li>
+          <li>
+            <header>
+              <p class="eyebrow">Operations quality</p>
+              <strong>Amazon</strong>
+            </header>
+            <article aria-labelledby="quality-title">
+              <h3 id="quality-title">Quality Coach &amp; Process Guide</h3>
+              <p class="work-dates"><time datetime="2023-09">September 2023</time> – <time datetime="2024-07">July 2024</time></p>
+              <ul>
+                <li>Used picking errors, shortages and defects per million opportunities (DPMO) to identify where associates needed coaching on order accuracy.</li>
+                <li>Investigated recurring errors with problem-solving teams and adapted coaching to address the causes.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+        <section class="competencies" aria-labelledby="competencies">
+          <p class="eyebrow">Industry &amp; project work</p>
+          <h2 id="competencies" tabindex="-1">Technical competencies</h2>
 
-      <div class="skill-card">
-        <span class="icon">⚡</span>
-        <h4>Electronics</h4>
-        <ul class="skill-list">
-          <li>Analog circuits</li>
-          <li>Signal conditioning</li>
-          <li>Motor control and VFD diagnostics</li>
-          <li>System diagnostics</li>
-          <li>Power electronics</li>
-          <li>Sensors and actuators</li>
-          <li>AC/DC Motor</li>
-          <li>Oscilloscopes & Diagnostic Tools</li>
-        </ul>
-      </div>
+          <article class="competency">
+            <h3><span aria-hidden="true">01</span>Controls &amp; system response</h3>
+            <dl class="examples">
+              <div>
+                <dt class="eyebrow">General Motors · Controls</dt>
+                <dd>
+                  <p>I investigated false misload alarms in the paint shop. My controls work also covered PLC logic, Siemens TIA Portal and human-machine interfaces.</p>
+                  <a href="#gm-controls">Review the GM investigation</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="eyebrow">Robotic hand · Simulation</dt>
+                <dd>
+                  <p>We modeled sensor filtering in Simulink and used MATLAB to compare two controllers during simulated fist and half-bend holds.</p>
+                  <a href="projects/robotic-hand.html#model">Compare the simulated responses</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
 
-      <div class="skill-card">
-        <span class="icon">🔧</span>
-        <h4>Industrial Systems</h4>
-        <ul class="skill-list">
-          <li>FactoryTalk/RSLogix</li>
-          <li>Siemens TIA Portal</li>
-          <li>Industrial fiber-optic communication and I/O diagnostics</li>
-          <li>Preventive maintenance</li>
-          <li>Root cause analysis</li>
-          <li>Technical documentation</li>
-          <li>Safety protocols</li>
-          <li>Process Mapping</li>
-          <li>Lean manufacturing</li>
-          <li>Data Analytics Software</li>
-        </ul>
-      </div>
+          <article class="competency">
+            <h3><span aria-hidden="true">02</span>Sensor signals &amp; electrical diagnostics</h3>
+            <dl class="examples">
+              <div>
+                <dt class="eyebrow">Kautex Textron · Diagnostics</dt>
+                <dd>
+                  <p>I trace I/O, fiber-optic and industrial communication faults with controls engineers and troubleshoot motors and drives on manufacturing equipment.</p>
+                  <a href="#kautex-controls">See my work at Kautex</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="eyebrow">AFROBOT · Sensor integration</dt>
+                <dd>
+                  <p>AFROBOT tracks a green target with a Pixy2 camera. LM324 amplifier circuits condition infrared sensor signals for obstacle detection.</p>
+                  <a href="projects/AFROBOT.html">Explore AFROBOT’s sensors</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
 
+          <article class="competency">
+            <h3><span aria-hidden="true">03</span>Robotics &amp; motion control</h3>
+            <dl class="examples">
+              <div>
+                <dt class="eyebrow">CBRE · Amazon Robotics</dt>
+                <dd>
+                  <p>I diagnosed electrical and mechanical failures in robots, conveyors and sensors, then worked with operations and controls teams to restore equipment to service.</p>
+                  <a href="#cbre-robotics">See my robotics technician role</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="eyebrow">Robotic hand · Embedded C++</dt>
+                <dd>
+                  <p>Our Arduino C++ firmware runs on two ESP32 boards. The receiver rejects duplicate ESP-NOW packets and generates independent PWM signals for five servos.</p>
+                  <a href="projects/robotic-hand.html#specifications">Inspect the hardware and firmware</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="competency">
+            <h3><span aria-hidden="true">04</span>Industrial controls &amp; digital logic</h3>
+            <dl class="examples">
+              <div>
+                <dt class="eyebrow">CBRE · Apprenticeship</dt>
+                <dd>
+                  <p>I read wiring diagrams, drew control schematics and worked with FactoryTalk, Studio 5000 and RSLogix during my mechatronics apprenticeship.</p>
+                  <a href="#cbre-training">Review training and credentials</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="eyebrow">LiDAR gauge · FPGA design</dt>
+                <dd>
+                  <p>SystemVerilog logic on a Cmod A7 FPGA measures LiDAR pulse widths, calculates distance and drives a stepper motor to position the gauge needle.</p>
+                  <a href="projects/LidarGauge.html">Follow the signal to the gauge</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+        <section class="academics" aria-labelledby="credentials-title">
+
+          <h2 id="credentials-title">Education &amp; certifications</h2>
+          <div class="credential-row">
+            <p class="eyebrow">In progress<br>Expected winter 2028</p>
+            <div>
+              <h3>University of Detroit Mercy</h3>
+              <p>B.S. in Mechatronics &amp; Robotics Systems Engineering</p>
+              <p>Electrical Engineering concentration · Mathematics minor</p>
+            </div>
+          </div>
+          <div class="credential-row">
+            <p class="eyebrow">Completed · 2025</p>
+            <div>
+              <h3>Oakland Community College</h3>
+              <p>Three associate degrees</p>
+            </div>
+          </div>
+          <div class="credential-row">
+            <p class="eyebrow">Completed · 2024</p>
+            <div>
+              <h3>Vincennes University</h3>
+              <p>Technical degree in Mechatronics &amp; Robotics</p>
+            </div>
+          </div>
+          <p class="study-plan"><strong>Planned graduate study</strong> · I plan to pursue an M.S. in Vehicle Cyber Engineering at the University of Detroit Mercy.</p>
+          <div class="qualification-grid">
+            <article>
+              <p class="eyebrow">Apprenticeship</p>
+              <h3>Electromechanical Technician CB</h3>
+              <p>U.S. Department of Labor · Office of Apprenticeship</p>
+              <p>Sponsored by CBRE, Inc.</p>
+              <p>Completed <time datetime="2025-08-02">August 2, 2025</time></p>
+              <a href="Document/Apprentice%20Electronic%20Completion%20Certificate%20-%20Ba%2C%20Mouhameth%2C%20ZA2024099719%20-%2041484215.pdf">View apprenticeship certificate (PDF)</a>
+            </article>
+            <article>
+              <p class="eyebrow">Industry certifications</p>
+              <h3>8 SACA Gold certifications</h3>
+              <p>I earned these certifications during a 12-week program covering programmable logic controllers (PLCs), electrical systems, mechanical systems and pneumatics.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="courses" aria-labelledby="course-title">
+          <h2 id="course-title">Academic coursework</h2>
+          <details open>
+            <summary>Industrial automation &amp; maintenance · Apprenticeship</summary>
+            <ul>
+              <li>Mechanical Maintenance I &amp; II</li>
+              <li>Electrical Maintenance I &amp; II</li>
+              <li>Pneumatic Fluid Power System</li>
+              <li>Pneumatic Fluid Power Troubleshooting</li>
+              <li>PLC Operation and Maintenance</li>
+              <li>PLC Operation and Troubleshooting</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Electrical engineering &amp; programming</summary>
+            <ul>
+              <li>Programming (C/C++)</li>
+              <li>Electrical &amp; Computer Engineering Fundamentals + Lab</li>
+              <li>Intro to Microcontroller + Lab</li>
+              <li>Engineering Programming</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Engineering mechanics &amp; design</summary>
+            <ul>
+              <li>Statics</li>
+              <li>Dynamics</li>
+              <li>Mechanics of Materials</li>
+              <li>Engineering Graphics &amp; Design</li>
+              <li>Fundamentals of Engineering Design / CAD</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Mathematics &amp; sciences</summary>
+            <ul>
+              <li>Calculus I</li>
+              <li>Calculus II</li>
+              <li>Calculus III</li>
+              <li>Differential Equations</li>
+              <li>Engineering Physics I + Lab</li>
+              <li>Engineering Physics II + Lab</li>
+              <li>General Chemistry I + Lab</li>
+              <li>Introduction to Geology + Lab</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Humanities, social sciences &amp; communication</summary>
+            <ul>
+              <li>Principles of Macroeconomics</li>
+              <li>Ethics</li>
+              <li>World Civilization from the Modern Era</li>
+              <li>Fundamental of Speech</li>
+              <li>Advanced French</li>
+            </ul>
+          </details>
+        </section>
+
+      </div>
     </div>
-  </div>
-</section>
 
+    <div class="closing inner">
+      <section aria-labelledby="development">
+        <p class="eyebrow">Engineering development</p>
+        <h2 id="development">What I bring from the factory floor</h2>
+        <p>When a machine stops, the technician needs to know which signal changed and where to look next. Troubleshooting robots and PLCs taught me to ask those questions while a system is still being designed.</p>
+        <p>I want to bring that perspective to a controls or robotics engineering team, building automated equipment that operators can rely on and technicians can diagnose.</p>
+        <div class="career-links">
+          <a href="projects.html">Explore my projects</a>
+          <a href="bio.html">Read my story</a>
+        </div>
+      </section>
+      <section class="resume" aria-labelledby="resume-title">
+        <p class="eyebrow">Résumé</p>
+        <h2 id="resume-title">Hiring for controls or robotics?</h2>
+        <p>Email me for my résumé. Include the role or a job description so I can point you to the most relevant projects and experience.</p>
+        <a href="mailto:ibnoury17@gmail.com?subject=R%C3%A9sum%C3%A9%20request%20for%20Mouhameth%20Ba">Request my résumé<span aria-hidden="true">&nbsp;↗</span></a>
+      </section>
+    </div>
+    </main>
 
-                      <section>
-                        <h3 class="major">Engineering Growth Path</h3>
-                        <p>
-                          My path into engineering began on the production floor, working hands-on with real robotic and automated systems.
-                          As a technician, I learned how systems fail, how downtime affects operations, and how design decisions show up in the real world.
-                        </p>
-                      
-                        <p>
-                          That experience motivated me to move beyond maintenance and into engineering—building a deeper understanding of
-                          electrical systems, programming, and robotics design through formal education and project-based work.
-                        </p>
-                      
-                        <p>
-                          Today, I combine hands-on industrial experience with engineering theory, aiming to grow into a role where I can
-                          design, analyze, and improve robotics and automation systems from concept to deployment.
-                        </p>
-                      </section>
-
-
-                    <!-- RESUME DOWNLOAD -->
-                    <section>
-                        <ul class="actions">
-                        <li>
-                            <a href="files/Mouhameth_BA_Resume.pdf" class="button primary icon solid fa-download">
-                            Download Resume
-                            </a>
-                        </li>
-                        </ul>
-                    </section>
-
-                    </div>
-                </div>
-            </section>
-
-
-  <!-- Footer -->
-  <section id="footer">
-    <div class="inner">
-      <h2 class="major">Get in touch</h2>
-      <ul class="contact">
-        <li class="icon solid fa-envelope">
+    <footer id="footer">
+      <div class="inner">
+        <h2>Connect with Mouhameth Ba</h2>
+        <div class="contact-options">
           <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-        </li>
-        <li class="icon brands fa-linkedin">
-          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">
-            LinkedIn
-          </a>
-        </li>
-      </ul>
-      <ul class="copyright">
-        <li>&copy; Mouhameth Ba. All rights reserved.</li>
-        <li> Dina metti, waaye dinagnu am ndam</li>
-      </ul>
-    </div>
-  </section>
-
-</div>
-
-<!-- Scripts -->
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.scrollex.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
-
+          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">&nbsp;↗</span></a>
+          <a href="contact.html">Send a message</a>
+        </div>
+        <div class="signature">
+          <span>&copy; Mouhameth Ba. All rights reserved.</span>
+          <span lang="wo">Dina metti, waaye dinagnu ci Geneu</span>
+        </div>
+      </div>
+    </footer>
+  </div>
 <script>
-  // Certificate Modal
-  const openBB = document.getElementById("open-boebot-chart");
-  const closeBB = document.getElementById("close-boebot-chart");
-  const modalBB = document.getElementById("boebot-chart-modal");
-
-  if (openBB && closeBB && modalBB) {
-    openBB.addEventListener("click", () => {
-      modalBB.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    });
-
-    closeBB.addEventListener("click", () => {
-      modalBB.classList.add("hidden");
-      document.body.style.overflow = "";
-    });
-  }
-
-  // Courses Toggle
-  const viewCoursesBtn = document.getElementById("view-courses-btn");
-  const coursesContent = document.getElementById("courses-content");
-
-  if (viewCoursesBtn && coursesContent) {
-    viewCoursesBtn.addEventListener("click", () => {
-      coursesContent.classList.toggle("expanded");
-      viewCoursesBtn.classList.toggle("active");
-      
-      const isExpanded = coursesContent.classList.contains("expanded");
-      const textSpan = viewCoursesBtn.children[1];
-      textSpan.textContent = isExpanded ? "Hide Academic Coursework" : "View Academic Coursework";
-    });
-  }
-</script>
-
-<script>
-// Animate progress bars when they come into view
-document.addEventListener('DOMContentLoaded', function() {
-  const skillBars = document.querySelectorAll('.skill-progress');
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.width = entry.target.style.width;
-      }
-    });
-  }, { threshold: 0.5 });
-  
-  skillBars.forEach(bar => {
-    bar.style.width = '0%';
-    observer.observe(bar);
-    
-    setTimeout(() => {
-      const targetWidth = bar.getAttribute('style').match(/width:\s*(\d+)%/)[1];
-      bar.style.width = targetWidth + '%';
-    }, 100);
-  });
-});
-</script>
-
-
+    (() => {
+      const menu = document.getElementById('menu');
+      const closeOutside = event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      };
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
-
-
