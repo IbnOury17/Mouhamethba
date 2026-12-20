@@ -1,529 +1,824 @@
-<!DOCTYPE HTML>
-
-<html>
-	 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
- <title>Mouhameth Ba | Robotics Engineer Portfolio</title>
-<meta name="description" content="Mechatronics engineering student and robotics technician at Amazon/CBRE. Building autonomous systems that work in the real world. View my projects: AFROBOT, Boe-Bot King, and more.">
-		 
-<meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mouhameth Ba | Robotics and Industrial Controls Portfolio</title>
+  <meta name="description" content="Explore Mouhameth Ba’s robotics projects, embedded systems and industrial controls experience at Kautex Textron, General Motors and CBRE.">
   <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://ibnoury17.github.io/Mouhamethba/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://ibnoury17.github.io/Mouhamethba">
+  <meta name="theme-color" content="#07241e">
+  <link rel="canonical" href="https://mouhamethba.com/">
   <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://ibnoury17.github.io/Mouhamethba/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		 <style>
-			 /* Technology Tags */
-    .tech-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      margin-bottom: 1rem;
+  <meta property="og:url" content="https://mouhamethba.com/">
+  <meta property="og:title" content="Mouhameth Ba | Robotics and Industrial Controls Portfolio">
+  <meta property="og:description" content="Explore a wireless robotic hand, autonomous robots and hands-on industrial controls experience.">
+  <meta property="og:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Mouhameth Ba in a green cap and gown">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://mouhamethba.com/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Mouhameth Ba",
+      "url": "https://mouhamethba.com/",
+      "image": "https://mouhamethba.com/images/gradmouhametba.jpg",
+      "jobTitle": "Maintenance Technician II (Controls)",
+      "worksFor": { "@type": "Organization", "name": "Kautex Textron" },
+      "sameAs": ["https://www.linkedin.com/in/mouhameth-ba-588b82207/"],
+      "knowsAbout": ["Robotics", "Industrial automation", "Embedded systems", "Mechatronics"]
     }
-    
-    .tech-tag {
-      display: inline-block;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      padding: 0.3rem 0.8rem;
-      border-radius: 15px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    
-    /* Project Status Badges */
-    .project-header {
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--home-accent); outline-offset: 3px; }
+    button, input[type="submit"], summary { cursor: pointer; }
+    button, input[type="submit"] { border: 0; padding: .6rem 1.25rem; border-radius: .45rem; font: inherit; }
+    button { background: var(--home-accent); color: var(--home-bg); }
+    label, .contact-panel input, textarea { display: block; width: 100%; }
+    .skip { position: fixed; top: .5rem; left: .5rem; z-index: 10; background: var(--home-cream); color: var(--home-bg); padding: .7rem; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    #header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      align-items: center;
+      padding: .5rem 6vw;
+      background: #07241ef5;
+      border-bottom: 1px solid #ffffff21;
+      color: var(--home-cream);
+      font-weight: 650;
     }
-    
-    .status-badge {
+    #header a, #header summary { display: flex; align-items: center; min-height: 44px; }
+    #header summary { border: 1px solid var(--home-edge); border-radius: .45rem; padding: 0 1rem; gap: .7rem; list-style: none; }
+    #header summary::-webkit-details-marker { display: none; }
+    #header summary::after { content: ""; width: 1rem; height: .7rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+    #menu { position: relative; }
+    #menu nav {
+      position: absolute;
+      right: 0;
+      top: calc(100% + .6rem);
+      width: min(17rem, 88vw);
+      max-height: calc(100dvh - 5rem);
+      overflow: auto;
+      background: var(--home-panel);
+      border: 1px solid var(--home-edge);
+      border-radius: .8rem;
+      padding: .7rem;
+      box-shadow: 0 1rem 2rem #0005;
+    }
+    #menu a { padding: 0 .8rem; }
+    #menu a[aria-current], #menu a:hover { color: var(--home-accent); }
+    @media (max-height: 26rem) { #header { position: absolute; } }
+
+    /* Homepage introduction */
+    body {
+      --home-cream: #fff4d8;
+      --home-bg: #07241e;
+      --home-panel: #10352b;
+      --home-accent: #eac16e;
+      --home-muted: #dce7d5;
+      --home-edge: #526d51;
+    }
+    #banner.home-hero {
+      margin: 0;
+      padding: clamp(5rem, 9vw, 8rem) 6vw clamp(4rem, 7vw, 7rem);
+      background:
+        linear-gradient(#eac16e0b 1px, transparent 1px) center / 44px 44px,
+        linear-gradient(90deg, #eac16e0b 1px, transparent 1px) center / 44px 44px,
+        radial-gradient(ellipse at 75% 42%, #1c4c3c, var(--home-bg) 68%);
+      color: var(--home-cream);
+      font: 400 1rem/1.55 system-ui, sans-serif;
+    }
+    .home-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 6vw;
+      align-items: center;
+      max-width: 1180px;
+      margin: auto;
+    }
+    #banner.home-hero p {
+      margin: 0;
+      font: inherit;
+      color: var(--home-muted);
+      text-transform: none;
+      letter-spacing: normal;
+      opacity: 1;
+      filter: none;
+      transform: none;
+      transition: none;
+    }
+    #banner.home-hero .home-fields {
+      color: #94e0bc;
+      font: 650 .85rem/1.6 ui-monospace, Consolas, monospace;
+      letter-spacing: .085em;
+      text-transform: uppercase;
+    }
+    #banner #home-name {
+      font: 750 clamp(3rem, 6.25vw, 5.6rem)/1.06 system-ui, sans-serif;
+      letter-spacing: -.06em;
+      text-transform: none;
+      margin: .8rem 0 1.3rem;
+      padding: 0;
+      border: 0;
+    }
+    #home-name span { color: var(--home-accent); font: inherit; }
+    #banner.home-hero .home-intro { max-width: 51ch; font-size: clamp(1.06rem, 1.38vw, 1.22rem); }
+    .home-roles { margin: 1.8rem 0; display: grid; gap: 1.15rem; }
+    .home-roles div { padding-left: 1rem; border-left: 2px solid #eac16e; }
+    .home-roles div + div { border-color: #94e0bc; }
+    .home-roles dt {
+      color: #eac16e;
+      font: 650 .8rem/1.4 ui-monospace, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: .3rem;
+    }
+    .home-roles div + div dt { color: #94e0bc; }
+    .home-roles dd { margin: 0; padding: 0; font-weight: 550; }
+    .home-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .home-links a, .home-reel-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
+      justify-content: center;
+      padding: .7rem 1rem;
+      border: 1px solid var(--home-edge);
+      border-radius: .5rem;
+      min-height: 46px;
+      font-weight: 650;
+      background: var(--home-panel);
     }
-    
-    .status-complete {
-      background: #d1fae5;
-      color: #065f46;
-      border: 2px solid #10b981;
+    .home-links a:first-child { background: var(--home-accent); color: var(--home-bg); }
+    .home-links a:hover { background: #ffe3a6; color: #07241e !important; }
+    .home-media { position: relative; margin: 0; padding-bottom: 2rem; }
+    .home-portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      display: block;
+      object-fit: cover;
+      object-position: center 42%;
+      border-radius: 1.3rem;
+      border: 1px solid #526d51;
     }
-    
-    .status-featured {
-      background: #fef3c7;
-      color: #92400e;
-      border: 2px solid #f59e0b;
+    .home-reel-link {
+      position: absolute;
+      bottom: 0;
+      left: -2rem;
+      padding: .65rem 1.15rem .65rem .65rem;
+      gap: .9rem;
+      border-radius: .95rem;
+      box-shadow: 0 .6rem 2rem #0006;
+      text-align: left;
     }
-    
-    .status-active {
-      background: #dbeafe;
-      color: #1e3a8a;
-      border: 2px solid #3b82f6;
+    .home-reel-link:hover { border-color: var(--home-accent); }
+    .home-reel-link img { width: 4rem; height: 4rem; border-radius: .5rem; }
+    .home-reel-link small { display: block; font-size: .85rem; color: var(--home-accent); }
+    #home-reel {
+      background: var(--home-panel);
+      color: white;
+      width: min(92vw, 72vh, 40rem);
+      padding: .75rem;
+      border-radius: 1rem;
+      border: 1px solid var(--home-edge);
+      margin: auto;
     }
-    
-    /* Project Metrics */
-    .project-metrics {
+    #home-reel:not([open]) { display: none; }
+    #home-reel::backdrop { background: #031914e8; }
+    #home-reel #reel-description { margin: .4rem 0 .75rem; font-size: .9rem; }
+    #home-reel video { display: block; width: 100%; aspect-ratio: 1; }
+    #home-reel form { margin: 0 0 .75rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    #home-reel button { width: auto; margin: 0; min-height: 44px; }
+    .home-hero :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    @media (max-width: 56rem) {
+      .home-layout { grid-template-columns: minmax(0, 1fr); max-width: 36rem; gap: 2rem; }
+      .home-media { width: min(100%, 23rem); justify-self: center; }
+      .home-reel-link { left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; }
+      #banner #home-name { font-size: clamp(2.2rem, 10.5vw, 4rem); }
+    }
+    @media (max-width: 33rem) {
+      .home-links { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+      .home-links a { font-size: .94rem; padding-inline: .4rem; }
+      .home-links a:first-child { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-hero a { transition: none; }
+    }
+    /* Forest, brass and cream */
+    body { background: var(--home-bg); color: var(--home-muted); }
+    #one { background: var(--home-panel); }
+    #one, #four { margin: 0; border-top: 1px solid var(--home-edge); }
+    #page-wrapper :is(h1,h2,h3,strong) { color: var(--home-cream); }
+    #page-wrapper a:hover, #menu a:hover { color: var(--home-accent) !important; }
+    #page-wrapper .home-links a:hover { background: #ffe3a6; color: #17231a !important; }
+    #page-wrapper :focus-visible { outline: 3px solid var(--home-accent); outline-offset: 4px; }
+    #footer input.primary { background: var(--home-accent); color: #17231a !important; }
+
+    /* Featured project and selected work */
+    .home-projects {
+      width: min(88%, 1180px);
+      margin: 0 auto;
+      padding-bottom: clamp(3rem, 6vw, 6rem);
+      font: 400 1rem/1.6 system-ui, sans-serif;
+    }
+    .home-projects :is(h2,h3) {
+      margin: 0;
+      font: 700 clamp(1.7rem, 3vw, 2.65rem)/1.12 system-ui, sans-serif;
+      letter-spacing: -.035em;
+      text-transform: none;
+    }
+    .home-projects p { margin: .9rem 0 0; }
+    .home-projects a { color: var(--home-cream); }
+    #robotic-hand {
+      padding: clamp(1.1rem, 3vw, 2.5rem);
+      background: linear-gradient(120deg, #164333, var(--home-panel) 65%);
+      border: 1px solid var(--home-edge);
+      border-radius: 1.3rem;
+    }
+    .hand-top, .selected-heading {
       display: flex;
-      gap: 1.5rem;
-      margin: 1rem 0;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      margin-bottom: 1.6rem;
     }
-    
-    .metric-item {
+    .project-kicker, .hand-ready {
+      color: var(--home-accent);
+      font: 650 .79rem/1.5 ui-monospace, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .hand-ready { color: #94e0bc; display: flex; align-items: center; gap: .6rem; }
+    .hand-ready::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+    .home-hand { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3vw; align-items: center; }
+    .home-hand img { display: block; width: 100%; height: auto; border-radius: .85rem; }
+
+    #hand-heading { font-size: clamp(1.45rem, 2.5vw, 2.25rem); text-wrap: balance; }
+    #hand-heading span { display: block; color: var(--home-accent); font: inherit; }
+    .hand-numbers {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      margin: 1.6rem 0;
+      padding: 1rem 0;
+      border-block: 1px solid var(--home-edge);
+    }
+    .hand-numbers div { display: flex; flex-direction: column-reverse; align-items: center; text-align: center; }
+    .hand-numbers div + div { border-left: 1px solid var(--home-edge); }
+    .hand-numbers dt { color: var(--home-muted); font: 400 .94rem/1.5 system-ui, sans-serif; margin: 0; }
+    .hand-numbers dd { margin: 0; padding: 0; color: var(--home-accent); font: 700 1.9rem/1.3 system-ui,sans-serif; }
+    .home-selected { margin-top: clamp(3rem, 6vw, 6rem); }
+    .selected-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.35rem; }
+    .selected-grid article {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      background: var(--home-panel);
+      border: 1px solid var(--home-edge);
+      border-radius: 1rem;
+      overflow: hidden;
     }
-    
-    .metric-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #5bc0de;
-    }
-    
-    .metric-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: #999;
-      letter-spacing: 0.5px;
-    }
-    
-    /* Enhanced Project Card */
-    .project-card-enhanced {
-      position: relative;
-      padding: 1.5rem;
-      background: rgba(255,255,255,0.02);
-      border-left: 4px solid #5bc0de;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-    
-    .project-card-enhanced:hover {
-      background: rgba(255,255,255,0.05);
-      border-left-width: 6px;
-      transform: translateX(5px);
-    }
-
-			  /* Lightbox Modal for Full-Size Images */
-    .lightbox-modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.95);
-      z-index: 10000;
-      cursor: zoom-out;
-    }
-    
-    .lightbox-modal.active {
-      display: flex;
+    .selected-grid :is(img, svg) { width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; background: #081e18; }
+    #two img { object-position: center 21%; }
+    #three img { object-fit: contain; background: #222226; }
+    .selected-grid article > div { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; }
+    .selected-grid h3 { margin-top: .65rem; font-size: 1.35rem; }
+    .selected-grid p { margin-bottom: 1rem; }
+    .home-selected a {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      color: var(--home-accent);
+      min-height: 44px;
+      border: none;
+      font-weight: 650;
     }
-    
-    .lightbox-content {
-      max-width: 90%;
-      max-height: 90%;
-      object-fit: contain;
-      border-radius: 8px;
+    .home-selected a:hover { text-decoration: underline; }
+    .selected-grid a { margin-top: auto; }
+    @media (max-width: 60rem) {
+      .home-hand, .selected-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .home-projects { max-width: 40rem; }
     }
-    
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      color: white;
-      font-size: 40px;
-      font-weight: bold;
-      cursor: pointer;
-      z-index: 10001;
+    @media (max-width: 36rem) {
+      .hand-numbers { grid-template-columns: 1fr; gap: .5rem; }
+      .hand-numbers div { flex-direction: row; justify-content: space-between; gap: .4rem; text-align: left; }
+      .hand-numbers div + div { border: 0; }
+      .hand-numbers dd { font-size: 1.3rem; white-space: nowrap; }
     }
-    
-    .lightbox-caption {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: white;
-      background: rgba(0,0,0,0.7);
-      padding: 1rem 2rem;
-      border-radius: 8px;
-      max-width: 80%;
-      text-align: center;
+
+    /* Technical expertise */
+    #expertise {
+      margin-top: clamp(3rem, 6vw, 6rem);
+      padding-top: clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--home-edge);
     }
-    
-    /* Side-by-Side Comparison */
-    .comparison-container {
+    #expertise h2 { margin: .55rem 0 1.65rem; }
+    .expertise-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin: 2rem 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
     }
-    
-    @media (max-width: 768px) {
-      .comparison-container {
-        grid-template-columns: 1fr;
-      }
+    .expertise-grid article {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.1rem, 2vw, 1.6rem);
+      background: var(--home-panel);
+      border-radius: 1rem;
+      border: 1px solid var(--home-edge);
     }
-    
-    .comparison-item {
-      text-align: center;
+    .expertise-grid h3 {
+      display: flex;
+      align-items: baseline;
+      gap: .8rem;
+      font-size: 1.3rem;
+      line-height: 1.25;
     }
-    
-    .comparison-label {
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      padding: 0.4rem 1rem;
-      background: #5bc0de;
-      color: white;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 0.85rem;
-	}
+    .expertise-grid h3 span {
+      color: #94e0bc;
+      font: 600 .88rem ui-monospace, Consolas, monospace;
+    }
+    .expertise-grid p { margin: .8rem 0 .65rem; }
+    .expertise-grid a {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      min-height: 44px;
+      margin-top: auto;
+      color: var(--home-accent);
+      font-weight: 650;
+      border: none;
+    }
+    .expertise-grid a:hover, .expertise-grid a:focus-visible { text-decoration: underline; }
+    @media (max-width: 60rem) {
+      .expertise-grid { grid-template-columns: minmax(0, 1fr); }
+    }
 
-		 </style>
-	</head>
-	<body class="is-preload">
+    /* Professional experience */
+    .career {
+      --date-width: 17rem;
+      --career-gap: 3.5rem;
+      width: min(88%, 1100px);
+      margin: auto;
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      font: 400 1rem/1.6 system-ui, sans-serif;
+    }
+    .career h2, .career h3 {
+      font: 700 1.25rem/1.25 system-ui, sans-serif;
+      text-transform: none;
+      letter-spacing: -.02em;
+      margin: 0;
+    }
+    .career h2 { margin: .5rem 0 2rem; font-size: clamp(1.7rem, 3vw, 2.65rem); }
+    .career p { color: var(--home-muted); margin: .6rem 0 0; max-width: 70ch; }
+    .career .career-company { margin-top: .25rem; color: #94e0bc; font-weight: 600; }
+    .career-next, .career-history li {
+      display: grid;
+      grid-template-columns: var(--date-width) minmax(0, 1fr);
+      gap: var(--career-gap);
+      padding: 1.5rem;
+    }
+    .career-next {
+      background: var(--home-panel);
+      border: 1px solid var(--home-edge);
+      border-left: 3px solid var(--home-accent);
+      border-radius: 1rem;
+    }
+    .career-next div:first-child p { margin: .2rem 0 0; color: var(--home-cream); font-weight: 650; }
+    .career-history { list-style: none; margin: 1.25rem 0; padding: 0; }
+    .career-history li { position: relative; }
+    .career-dates { color: var(--home-accent); font-size: .95rem; font-weight: 600; }
+    .career-history li::before, .career-history li::after {
+      content: "";
+      position: absolute;
+      top: 2.25rem;
+      left: calc(1.5rem + var(--date-width) + var(--career-gap) / 2);
+    }
+    .career-history li:not(:last-child)::before { height: 100%; width: 1px; background: var(--home-edge); }
+    .career-history li::after {
+      width: .8rem;
+      height: .8rem;
+      border: 2px solid var(--home-accent);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--home-bg);
+    }
+    .career-history li:first-child::after { background: #94e0bc; border-color: #94e0bc; }
+    .career-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--home-accent); font-weight: 650; }
+    @media (max-width: 56rem) {
+      .career-next, .career-history li { grid-template-columns: minmax(0, 1fr); gap: .55rem; padding: 1.2rem; }
+      .career-history li { padding-inline: 1.7rem 0; }
+      .career-history li::before, .career-history li::after { top: 1.95rem; left: .4rem; }
+    }
+    /* About and contact */
+    #footer { margin: 0; padding: 0; border-top: 1px solid var(--home-edge); }
+    .personal-layout, .personal-signature {
+      width: min(88%, 1100px);
+      margin: auto;
+      color: var(--home-muted);
+      font: 400 1rem/1.65 system-ui, sans-serif;
+    }
+    .personal-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding: clamp(3rem, 6vw, 5rem) 0;
+    }
+    .personal-layout h2 {
+      margin: .55rem 0 1rem;
+      font: 700 clamp(1.8rem, 3.2vw, 2.7rem)/1.12 system-ui, sans-serif;
+      letter-spacing: -.035em;
+      text-transform: none;
+      text-wrap: balance;
+    }
+    .personal-layout p { margin: 0; }
+    .personal-story p + p { margin-top: 1rem; }
+    .personal-story p:first-child { color: var(--home-cream); font-size: 1.12rem; }
+    .personal-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--home-accent);
+      font-weight: 650;
+      border: 0;
+    }
+    .personal-link:hover { text-decoration: underline; }
+    .contact-options { margin-top: 1.25rem; display: flex; flex-direction: column; align-items: flex-start; }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin: 0;
+      padding: clamp(1.1rem, 3vw, 2rem);
+      border: 1px solid var(--home-edge);
+      border-radius: 1rem;
+      background: var(--home-panel);
+    }
+    .contact-wide { grid-column: 1 / -1; }
+    .contact-panel label, #footer .contact-panel input.primary {
+      font: 650 1rem/1.4 system-ui, sans-serif;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    .contact-panel label { margin-bottom: .4rem; color: var(--home-cream); }
+    .contact-panel label span { color: var(--home-muted); font-weight: 400; }
+    .contact-panel input:not([type="submit"]), .contact-panel textarea {
+      min-height: 46px;
+      background: var(--home-bg);
+      color: var(--home-cream);
+      border: 1px solid #719886;
+      border-radius: .45rem;
+      font: inherit;
+      padding: .6rem .8rem;
+    }
+    .contact-panel textarea { resize: vertical; min-height: 8rem; }
+    #footer .contact-panel input.primary { min-height: 48px; width: fit-content; border-radius: .5rem; }
+    #footer .contact-panel input.primary:hover { background: #ffe3a6; }
+    .personal-signature {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .6rem;
+      border-top: 1px solid var(--home-edge);
+      padding: 1.5rem 0 2rem;
+      font-size: .94rem;
+    }
+    .personal-signature [lang="wo"] { color: var(--home-accent); font-style: italic; }
+    @media (max-width: 52rem) {
+      .personal-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    }
+    @media (max-width: 36rem) {
+      .contact-panel { grid-template-columns: minmax(0, 1fr); }
+      #footer .contact-panel input.primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div id="page-wrapper">
+    <header id="header">
+      <a href="index.html">Mouhameth Ba</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Portfolio">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="bio.html">Bio</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </details>
+    </header>
+    <main id="main" tabindex="-1">
+    <section id="banner" class="home-hero" aria-labelledby="home-name">
+      <div class="home-layout">
+        <div>
+          <p class="home-fields">Robotics · Mechatronics · Automation</p>
+          <h1 id="home-name">Mouhameth <span>Ba</span></h1>
+          <p class="home-intro">I troubleshoot industrial controls and build robots that track objects and mirror hand movements. I study Mechatronics &amp; Robotics Systems Engineering at the University of Detroit Mercy.</p>
+          <dl class="home-roles">
+            <div>
+              <dt>Current · Kautex Textron</dt>
+              <dd>Maintenance Technician II (Controls)</dd>
+            </div>
+            <div>
+              <dt>Incoming · General Motors · Summer 2027</dt>
+              <dd>Robotics &amp; Automation Engineering Intern</dd>
+            </div>
+          </dl>
+          <div class="home-links">
+            <a href="projects.html">Explore projects →</a>
+            <a href="experience.html">Experience</a>
+            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="home-media">
+          <img class="home-portrait" src="images/gradmouhametba.jpg" width="400" height="600"
+               alt="Mouhameth Ba in a green cap and gown outside the student center" fetchpriority="high">
+          <a class="home-reel-link" href="videos/engineering-hero.mp4">
+            <img src="images/engineering-hero.webp" width="64" height="64" alt="">
+            <span>Watch my projects<small>▶ 20-second reel</small></span>
+          </a>
+        </div>
+      </div>
+      <dialog id="home-reel" aria-labelledby="reel-title" aria-describedby="reel-description">
+        <form method="dialog">
+          <strong id="reel-title">Engineering projects</strong>
+          <button type="submit" autofocus>Close</button>
+        </form>
+        <p id="reel-description">Silent reel showing electronics assembly, AFROBOT on the bench and in motion, and the robotic hand prototype.</p>
+        <video controls muted playsinline preload="none" poster="images/engineering-hero.webp"
+               aria-label="Silent montage of electronics assembly, AFROBOT in motion and the robotic hand prototype"
+               src="videos/engineering-hero.mp4"></video>
+      </dialog>
+    </section>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+    <div class="home-projects">
+      <section id="robotic-hand" aria-labelledby="hand-heading">
+        <div class="hand-top">
+          <span class="project-kicker">Featured project</span>
+          <span class="hand-ready">Fully operational</span>
+        </div>
+        <div class="home-hand">
+          <img src="projects/robotic-hand/glove-demo.webp" alt="A flex-sensor glove and a 3D-printed robotic hand demonstrating a pinch" width="1365" height="768" loading="lazy" decoding="async">
+          <div>
+            <h2 id="hand-heading">Wireless Gesture-Controlled <span>Robotic Hand</span></h2>
+            <p>Amna Ben Abdelkader and I built a glove that controls all five fingers independently. An ESP32 in the glove sends sensor readings over ESP-NOW to a second ESP32 on the hand. Each servo pulls its own tendon.</p>
+            <p>When the ring finger stayed bent, we traced the problem to sensor drift and differences in tendon travel. We gave each finger its own calibration.</p>
+          </div>
+        </div>
+        <dl class="hand-numbers">
+          <div><dt>Independent fingers</dt><dd>5 / 5</dd></div>
+          <div><dt>Nominal command rate</dt><dd>50 Hz</dd></div>
+          <div><dt>MG996R servos</dt><dd>5</dd></div>
+        </dl>
+        <div class="home-links">
+          <a href="projects/robotic-hand.html">Explore case study →</a>
+          <a href="projects/robotic-hand.html#simulator">Try simulator</a>
+          <a href="projects/robotic-hand.html#documentation">Documents</a>
+        </div>
+      </section>
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<h1><a href="index.html">Mouhameth Ba</a></h1>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
+      <section class="home-selected" aria-labelledby="selected-title">
+        <div class="selected-heading">
+          <h2 id="selected-title">Selected projects</h2>
+          <a href="projects.html#project-filters">View all projects →</a>
+        </div>
+        <div class="selected-grid">
+          <article id="two">
+            <img src="images/front.jpeg" alt="AFROBOT’s front camera, electronics and wheeled chassis" width="1320" height="1663" loading="lazy" decoding="async">
+            <div>
+              <span class="project-kicker">Mobile robotics</span>
+              <h3>AFROBOT</h3>
+              <p>A Pixy2 camera tracks a green target while infrared sensors help the robot avoid obstacles.</p>
+              <a href="projects/AFROBOT.html">Explore AFROBOT →</a>
+            </div>
+          </article>
+          <article id="lidar">
+            <svg viewBox="0 0 360 210" role="img" aria-label="Illustration of a needle gauge driven by FPGA logic">
+              <path d="M72 153a108 108 0 0 1 216 0" fill="none" stroke="#325448" stroke-width="19"/>
+              <path d="M72 153a108 108 0 0 1 216 0" fill="none" stroke="#eac16e" stroke-width="17" stroke-dasharray="3 13.95"/>
+              <path d="M84 153a96 96 0 0 1 192 0" fill="none" stroke="#94e0bc" stroke-width="2"/>
+              <path d="M175 148L244 76L185 158Z" fill="#fff4d8"/>
+              <circle cx="180" cy="153" r="11" fill="#07241e" stroke="#eac16e" stroke-width="4"/>
+              <text x="180" y="190" text-anchor="middle" fill="#dce7d5" font-size="12" letter-spacing="2">GAUGE ILLUSTRATION</text>
+            </svg>
+            <div>
+              <span class="project-kicker">FPGA · SystemVerilog</span>
+              <h3>LiDAR distance gauge</h3>
+              <p>FPGA logic measures pulse widths from a LiDAR sensor and drives a stepper motor to position a gauge needle.</p>
+              <a href="projects/LidarGauge.html">See how the gauge works →</a>
+            </div>
+          </article>
+          <article id="three">
+            <img src="images/turtle%203D%20pic.png" alt="3D model of the floating Turtleduck shell" width="262" height="221" loading="lazy" decoding="async">
+            <div>
+              <span class="project-kicker">Electromechanical design</span>
+              <h3>Ashton the Turtleduck</h3>
+              <p>Saltwater completes the motor circuit in this floating toy. I worked on the 3D-printed body, waterproofing and corrosion resistance.</p>
+              <a href="projects/turtleduck.html">Explore Turtleduck →</a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-				<!-- Menu -->
-					<nav id="menu">
-					<div class="inner">
-						<h2>Menu</h2>
-						<ul class="links">
-						<li><a href="index.html">Home</a></li>
-						<li><a href="bio.html">Bio</a></li>
-						<li><a href="projects.html">Projects</a></li>
-						<li><a href="experience.html">Experience</a></li>
-						<li><a href="contact.html">Contact</a></li>
-						</ul>
-						<a href="#" class="close">Close</a>
-					</div>
-					</nav>
-
-
-				<section id="banner">
-  <div class="inner">
-    <div class="logo"><span class="icon solid fa-robot"></span></div>
-    <h2>Mouhameth Ba</h2>
-    <p>
-		Maintenance Technician II (Controls) — Kautex Textron <br>
-        Incoming Robotics &amp; Automation Engineering Intern — General Motors, Summer 2027 
-		  <br><br>
-		  I work hands-on with automated systems and study how they are designed,
-		  controlled, and improved.
-		  <br><br>
-		  <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">
-		    LinkedIn Profile
-		  </a>
-	</p>
- </div>
-</section>
-
+      <section id="expertise" aria-labelledby="expertise-title">
+        <span class="project-kicker">Industry and project work</span>
+        <h2 id="expertise-title">Technical expertise</h2>
+        <div class="expertise-grid">
+          <article>
+            <h3><span aria-hidden="true">01</span>Industrial controls</h3>
+            <p>At Kautex Textron, I troubleshoot PLC-controlled equipment, industrial robots and drives. At GM Arlington Assembly, I investigated false misload alarms in the paint shop.</p>
+            <a href="experience.html">Controls experience →</a>
+          </article>
+          <article>
+            <h3><span aria-hidden="true">02</span>Robotics and sensing</h3>
+            <p>AFROBOT uses a Pixy2 camera to follow a green target and infrared sensors to detect obstacles. LM324 amplifier circuits condition the sensor signals.</p>
+            <a href="projects/AFROBOT.html">AFROBOT circuits →</a>
+          </article>
+          <article>
+            <h3><span aria-hidden="true">03</span>Embedded systems</h3>
+            <p>Our robotic hand uses Arduino C++ on two ESP32 boards. The receiver rejects duplicate ESP-NOW packets and generates separate PWM signals for five servos.</p>
+            <a href="projects/robotic-hand.html#specifications">Hand hardware and firmware →</a>
+          </article>
+          <article>
+            <h3><span aria-hidden="true">04</span>FPGA design</h3>
+            <p>The LiDAR gauge uses SystemVerilog on a Cmod A7 FPGA to measure sensor pulse widths, calculate distance and drive a stepper motor.</p>
+            <a href="projects/LidarGauge.html">LiDAR gauge logic →</a>
+          </article>
+          <article>
+            <h3><span aria-hidden="true">05</span>Modeling and simulation</h3>
+            <p>We used Simulink to model sensor filtering and MATLAB to compare the response of two controllers during a simulated fist and half-bend hold.</p>
+            <a href="projects/robotic-hand.html#model">Controller comparison →</a>
+          </article>
+          <article>
+            <h3><span aria-hidden="true">06</span>Electromechanical design</h3>
+            <p>For Turtleduck, I worked on the 3D-printed body and motor waterproofing. When the copper electrodes corroded, I helped evaluate alternative materials.</p>
+            <a href="projects/turtleduck.html">Turtleduck design →</a>
+          </article>
+        </div>
+      </section>
+    </div>
 
 				<!-- Wrapper -->
-					<section id="wrapper">
+    <section id="one" aria-labelledby="about-title">
+      <div class="personal-layout">
+        <div>
+          <span class="project-kicker">About me</span>
+          <h2 id="about-title">From Dakar to Detroit</h2>
+          <a class="personal-link" href="bio.html">Read my full biography →</a>
+        </div>
+        <div class="personal-story">
+          <p>My grandmother raised me in Dakar, Senegal. Growing up there taught me to make the most of what I had and to look closely at why things break. In 2020, I moved to the United States to study engineering.</p>
+          <p>Today, I study Mechatronics &amp; Robotics Systems Engineering at the University of Detroit Mercy and work in controls at Kautex Textron. Troubleshooting equipment on the factory floor shapes how I design robots. On our robotic hand, for example, we compared sensor readings and servo commands to find out why a finger stayed bent.</p>
+          <p>Outside the lab, I enjoy playing soccer, going to comedy shows and catching a movie at the theater.</p>
+        </div>
+      </div>
+    </section>
 
-						<!-- One -->
-							<section id="one" class="wrapper spotlight style1">
- 								 <div class="inner">
-									<a href="bio.html" class="image">
-									<img src="images/gradmouhametba.jpg" alt="Mouhameth Ba" />
-									</a>
-									<div class="content">
-										<h2 class="major">About Me </h2>
-										<p>
-											  My name is <strong>Mouhameth Ba</strong>. I am originally from Senegal, West Africa,
-											  and have been living in the United States since 2020.
-											  I am currently pursuing a degree in <strong>Mechatronics & Robotics Systems Engineering</strong>
-											  while working as a <strong>Maintenance Technician II (Controls)</strong> at Kautex Textron. I previously completed a controls engineering co-op at GM Arlington Assembly and worked on Amazon Robotics systems through CBRE.
-											</p>
-											
-											<p>
-											  My work gives me daily, hands-on exposure to automated robotic systems,
-											  while my studies focus on understanding how those systems are designed,
-											  controlled, and improved.
-											  I am especially interested in robotics integration, automation, 
-												electrical systems, and embedded control.
-											</p>
-											
-											<p>
-											  Outside of engineering, I enjoy playing soccer, attending comedy shows,
-											  and going to the movie theatre.
-											</p>
+    <section id="four" aria-labelledby="experience-title">
+      <div class="career">
+        <span class="project-kicker">Professional experience</span>
+        <h2 id="experience-title">From operations to industrial controls</h2>
+        <div class="career-next">
+          <div>
+            <span class="project-kicker">Accepted offer</span>
+            <p>Summer 2027</p>
+          </div>
+          <div>
+            <h3 id="incoming-role">Incoming Robotics &amp; Automation Engineering Intern</h3>
+            <p class="career-company">General Motors · Warren Technical Center, Michigan</p>
+            <p>I’ve accepted an offer to join the Global Manufacturing Robotics &amp; Automation team.</p>
+          </div>
+        </div>
+        <ol class="career-history" aria-label="Work history, most recent first">
+          <li>
+            <div class="career-dates"><time datetime="2026-11">November 2026</time> – Present</div>
+            <div>
+              <h3>Maintenance Technician II (Controls)</h3>
+              <p class="career-company">Kautex Textron</p>
+              <p>I troubleshoot PLC-controlled manufacturing equipment, industrial robots and drives. I work with engineers to diagnose industrial communication, fiber-optic and I/O faults.</p>
+            </div>
+          </li>
+          <li>
+            <div class="career-dates"><time datetime="2026-05">May 2026</time> – <time datetime="2026-08">August 2026</time></div>
+            <div>
+              <h3>Controls Engineering Co-op</h3>
+              <p class="career-company">General Motors · Arlington Assembly, Texas</p>
+              <p>I investigated false misload alarms in the paint shop and estimated that addressing them could reduce downtime by 16.6 hours per year. I also worked with Siemens TIA Portal, HMIs and machine vision.</p>
+            </div>
+          </li>
+          <li>
+            <div class="career-dates"><time datetime="2025-08">August 2025</time> – <time datetime="2026-11">November 2026</time></div>
+            <div>
+              <h3>Mechatronics &amp; Robotics Technician</h3>
+              <p class="career-company">CBRE · Amazon Robotics account</p>
+              <p>I diagnosed electrical and mechanical faults in robotic systems, conveyors and sensors. I also performed preventive and corrective maintenance on automated material-handling equipment.</p>
+            </div>
+          </li>
+          <li>
+            <div class="career-dates"><time datetime="2024-07">July 2024</time> – <time datetime="2025-08">August 2025</time></div>
+            <div>
+              <h3>Mechatronics &amp; Robotics Apprentice</h3>
+              <p class="career-company">CBRE · Amazon Robotics account</p>
+              <p>I earned eight SACA Gold certifications covering PLCs, electrical systems, mechanical systems and pneumatics. I read wiring diagrams, drew control schematics and worked with Studio 5000.</p>
+            </div>
+          </li>
+          <li>
+            <div class="career-dates"><time datetime="2023-09">September 2023</time> – <time datetime="2024-07">July 2024</time></div>
+            <div>
+              <h3>Quality Coach &amp; Process Guide</h3>
+              <p class="career-company">Amazon</p>
+              <p>I used picking error data to coach associates on order accuracy and worked with problem-solving teams to investigate recurring errors.</p>
+            </div>
+          </li>
+        </ol>
+        <a class="career-link" href="experience.html">Full experience and education →</a>
+      </div>
+    </section>
+    </main>
 
-											<a href="bio.html" class="special">Read Full Biography</a>
-									</div>
-								</div>
-							</section>
+    <footer id="footer" aria-labelledby="contact-title">
+      <div class="personal-layout">
+        <div>
+          <span class="project-kicker">Contact</span>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Have a question about a project or an opportunity in robotics or industrial automation? I’d be glad to hear from you.</p>
+          <div class="contact-options">
+            <a class="personal-link" href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
+            <a class="personal-link" href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          </div>
+        </div>
+        <form class="contact-panel" method="post" action="https://formspree.io/f/xnjnaqjn" aria-labelledby="contact-title">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" autocomplete="email" required>
+          </div>
+          <div class="contact-wide">
+            <label for="subject">Subject <span>(optional)</span></label>
+            <input type="text" name="subject" id="subject">
+          </div>
+          <div class="contact-wide">
+            <label for="message">Message</label>
+            <textarea name="message" id="message" rows="6" required></textarea>
+          </div>
+          <input type="submit" value="Send message" class="primary contact-wide">
+        </form>
+      </div>
+      <div class="personal-signature">
+        <span>&copy; Mouhameth Ba. All rights reserved.</span>
+        <span lang="wo">Dina metti, waaye dinagnu ci Geneu</span>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const menu = document.getElementById('menu');
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener('focusin', event => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
 
-
-            <section id="robotic-hand" class="wrapper spotlight style3">
-              <div class="inner">
-                <a href="projects/robotic-hand.html" class="image"><img src="projects/robotic-hand/tendon-diagram.png" alt="Diagram of the five tendons connecting the servos to the robotic fingers" /></a>
-                <div class="content">
-                  <h2 class="major">Wireless Gesture-Controlled Robotic Hand</h2>
-                  <p>Amna Ben Abdelkader and I built a wearable glove that controls five fingers on a 3D-printed hand. One ESP32 sends the readings to a second ESP32 on the hand. Each servo pulls its own tendon.</p>
-                  <a href="projects/robotic-hand.html" class="special">Explore the robotic hand</a>
-                </div>
-              </div>
-            </section>
-
-						<!-- Two -->
-							<section id="two" class="wrapper alt spotlight style2">
-								<div class="inner">
-									<a href="projects/AFROBOT.html" class="image">
-									<img src="images/front.jpeg" alt="AFROBOT Project" />
-									</a>
-									<div class="content">
-
-										
-										<div class="project-header">
-								<h2 class="major">AFROBOT – Robotics Project</h2>
-							</div>
-							<span class="status-badge status-featured">
-								⭐ Featured Project
-								</span>
-							
-							<!-- Technology Tags -->
-							<div class="tech-tags">
-								<span class="tech-tag">Arduino</span>
-								<span class="tech-tag">Computer Vision</span>
-								<span class="tech-tag">drok DC buck</span>
-								<span class="tech-tag">IR Sensors</span>
-								<span class="tech-tag">Subsumption Architecture</span>
-								<span class="tech-tag">PWM Control</span>
-								<span class="tech-tag">Op-Amp Circuits</span>
-							</div>
-							
-							<!-- Project Metrics -->
-							<div class="project-metrics">
-								<div class="metric-item">
-								<span class="metric-value">4</span>
-								<span class="metric-label">Behavior Layers</span>
-								</div>
-								<div class="metric-item">
-								<span class="metric-value">11cm</span>
-								<span class="metric-label">Detection Range</span>
-								</div>
-								<div class="metric-item">
-								<span class="metric-value">1m</span>
-								<span class="metric-label">Tracking Distance</span>
-								</div>
-							</div>
-										<p>
-										  AfroBot is an autonomous mobile robot which act like a pet. This project helps me to explore how sensing, control,
-										  and behavior interact in a real system.
-										  The robot tracks a dark-green object using a Pixy2 vision sensor while avoiding
-										  obstacles with infrared distance sensors.
-										</p>
-										
-										<p>
-										  The system is organized using a subsumption-based behavior architecture,
-										  where simple behaviors like cruising, tracking, and escaping are layered
-										  and prioritized.
-										  This project helped me connect analog signal conditioning, PWM motor control,
-										  and embedded decision-making into one working robot.
-										</p>
-										<p><strong>Key Challenge:</strong> Complete system rebuild 2 days before deadline due to wiring failures. 
-											Learned that physical robustness is as critical as code logic.</p>
-
-										<a href="projects/AFROBOT.html" class="special">View Project</a>
-									</div>
-								</div>
-							</section>
-
-
-						<!-- Three -->
-							<section id="three" class="wrapper spotlight style3">
-								<div class="inner">
-									<a href="projects/turtleduck.html" class="image"><img src="images/Screenshot 2025-12-21 075012.png" alt="" /></a>
-									<div class="content">
-										<!-- Project Header with Status Badge -->
-										<div class="project-header">
-								<h2 class="major">Ashton The Turtleduck 🦆</h2>
-								</div>
-								<span class="status-badge status-complete">
-									⭐ Featured Project
-									</span>
-								
-								<!-- Technology Tags -->
-								<div class="tech-tags">
-									<span class="tech-tag">3D Design</span>
-									<span class="tech-tag">Ohm's Law</span>
-									<span class="tech-tag">Circuit Design</span>
-									<span class="tech-tag">Waterproofing</span>
-									<span class="tech-tag">Material Selection</span>
-								</div>
-											<p>
-											  Ashton the Turtleduck 🦆 started as a simple idea and quickly became a real
-											  engineering challenge.
-											  My team and I designed and built a floating electromechanical system that uses
-											  ionized water to complete a circuit and power a motor, applying Ohm’s Law in a
-											  very hands-on way.
-											</p>
-											
-											<p>
-											  I worked on the 3D-printed floating design, waterproofing the motor and electronics,
-											  and selecting materials that would not fail in water after we encountered
-											  corrosion issues with copper.
-											</p>
-											
-											<p>
-											  We evaluated performance by measuring voltage, current, and mechanical output,
-											  which revealed efficiency losses due to friction, water resistance, and sealing.
-											  This project was a strong reminder that engineering theory only matters if it
-											  survives real-world constraints.
-											</p>
-										<p><strong>Key Challenge:</strong> Theory meets reality. Efficiency losses from friction, water 
-											resistance, and sealing taught us how engineering constraints affect real-world performance.</p>
-
-
-												<a href="projects/turtleduck.html" class="special">Learn more</a>
-										<ul class="actions">
-								<li><a href="projects.html" class="button">View more Projects</a></li>
-									</div>
-								</div>
-							</section>
-
-						<!-- Four -->
-							
-					<section id="four" class="wrapper alt style1">
-						<div class="inner">
-								<h2 class="major">Work Experience</h2>
-								<section class="features">
-                <article>
-                  <h3 class="major">Incoming Robotics &amp; Automation Engineering Intern</h3>
-                  <p>General Motors — Warren Technical Center | Summer 2027</p>
-                  <p>Accepted offer to join Global Manufacturing Robotics &amp; Automation.</p>
-                </article>
-                <article>
-                  <h3 class="major">Maintenance Technician II (Controls)</h3>
-                  <p>Kautex Textron | November 2026 — Present</p>
-                  <p>Automotive controls, industrial robotics, PLC diagnostics, drives and electrical troubleshooting.</p>
-                </article>
-                <article>
-                  <h3 class="major">Controls Engineering Co-op</h3>
-                  <p>General Motors — Arlington Assembly | May — August 2026</p>
-                  <p>Manufacturing controls, PLC logic, sensor diagnostics and machine vision.</p>
-                </article>
-                <article>
-                  <h3 class="major">Mechatronics &amp; Robotics Technician</h3>
-                  <p>CBRE — Amazon Robotics | August 2025 — November 2026</p>
-                  <p>Industrial automation, robotic systems and equipment reliability.</p>
-                </article>
-              </section>
-								<ul class="actions">
-								<li><a href="experience.html" class="button">View Details</a></li>
-							</ul>
-						</div>
-					</section>
-
-
-			<!-- Footer -->
-
-					<section id="footer">
-						<div class="inner">
-							<h2 class="major">Get in touch</h2>
-							<p> Feel free to reach out for collaboration, questions, or professional opportunities. </p>
-							<form method="post" action="https://formspree.io/f/xnjnaqjn">
-				              <div class="fields">
-				                <div class="field">
-				                  <label for="name">Name</label>
-				                  <input type="text" name="name" id="name" required />
-				                </div>
-				                <div class="field">
-				                  <label for="email">Email</label>
-				                  <input type="email" name="email" id="email" required />
-				                </div>
-				                <div class="field">
-				                  <label for="subject">Subject</label>
-				                  <input type="text" name="subject" id="subject" />
-				                </div>
-				                <div class="field">
-				                  <label for="message">Message</label>
-				                  <textarea name="message" id="message" rows="6" required></textarea>
-				                </div>
-				              </div>
-				              <ul class="actions" style="justify-content: center;">
-				                <li><input type="submit" value="Send Message" class="primary" /></li>
-				              </ul>
-				            </form>
-
-							<ul class="contact">
-								<li class="icon solid fa-envelope">
-									<a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-								</li>
-								<li class="icon brands fa-linkedin">
-									<a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">
-									LinkedIn
-									</a>
-								</li>
-								</ul>
-
-							<ul class="copyright">
-								<li>&copy; Mouhameth Ba. All rights reserved.</li>
-								<li> Dina metti, waaye dinagnu ci Geneu</li>
-							</ul>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+      const link = document.querySelector('.home-reel-link');
+      const dialog = document.getElementById('home-reel');
+      if (!dialog.showModal) return;
+      const video = dialog.querySelector('video');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        video.play().catch(() => video.focus());
+      });
+      dialog.addEventListener('close', () => {
+        video.pause();
+        video.currentTime = 0;
+        link.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+</body>
 
 </html>
-
-
-
-
-
-
-
