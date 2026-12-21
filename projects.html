@@ -1,1095 +1,561 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
-  <title>Projects | Mouhameth Ba</title>
-  <meta name="description" content="Autonomous robotics projects: AFROBOT with subsumption architecture, Boe-Bot King line follower, and more. Engineering solutions built to function reliably.">  
-
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
-  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Projects | Mouhameth Ba</title>
+  <meta name="description" content="Explore robotics, mechatronics and software projects by Mouhameth Ba, including a wireless robotic hand, AFROBOT and an FPGA distance gauge.">
   <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://ibnoury17.github.io/Mouhamethba/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://ibnoury17.github.io/Mouhamethba">
+  <meta name="theme-color" content="#07241e">
+  <link rel="canonical" href="https://mouhamethba.com/projects.html">
+
   <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://ibnoury17.github.io/Mouhamethba/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-    
-<style>
-  * {
-    box-sizing: border-box;
-  }
+  <meta property="og:url" content="https://mouhamethba.com/projects.html">
+  <meta property="og:title" content="Engineering Projects | Mouhameth Ba">
+  <meta property="og:description" content="Explore a wireless robotic hand, autonomous robots and an FPGA distance gauge.">
+  <meta property="og:image" content="https://mouhamethba.com/projects/robotic-hand/glove-demo.webp">
+  <meta property="og:image:alt" content="Wireless robotic hand and glove on the workbench">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://mouhamethba.com/projects/robotic-hand/glove-demo.webp">
+  <meta name="twitter:image:alt" content="Wireless robotic hand and glove on the workbench">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Engineering Projects | Mouhameth Ba",
+      "url": "https://mouhamethba.com/projects.html",
+      "author": {
+        "@type": "Person",
+        "name": "Mouhameth Ba",
+        "url": "https://mouhamethba.com/bio.html",
 
-  /* Engineering montage */
-  .hero-section {
-    background:
-      linear-gradient(#50deef08 1px, transparent 1px) center / 44px 44px,
-      linear-gradient(90deg, #50deef08 1px, transparent 1px) center / 44px 44px,
-      radial-gradient(ellipse at 78% 44%, #153c4b, #070d14 67%);
-    border-bottom: 1px solid #264354;
-    color: #f3f5f7;
-    font: 400 1rem/1.55 system-ui, sans-serif;
-    padding: clamp(6rem, 10vh, 9rem) 5vw clamp(3rem, 7vh, 6rem);
-  }
-  .hero-inner {
-    max-width: 1240px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 5vw;
-  }
-  .hero-section .hero-title {
-    font: 750 clamp(2.65rem, 6.35vw, 5.6rem)/1.02 system-ui, sans-serif;
-    text-transform: none;
-    color: white;
-    letter-spacing: -.055em;
-    margin: 1.15rem 0 1.5rem;
-  }
-  .hero-title span { display: block; color: #50deef; font: inherit; }
-  .hero-fields {
-    color: #90e7ef;
-    font: 600 clamp(.75rem, 1vw, .9rem)/1.6 ui-monospace, Consolas, monospace;
-    text-transform: uppercase;
-    letter-spacing: .065em;
-    margin: 0;
-  }
-  .hero-intro { color: #cedde7; max-width: 39ch; font-size: clamp(1.05rem, 1.45vw, 1.3rem); margin: 0 0 2rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-  .hero-actions a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: .7rem 1.2rem;
-    font-weight: 650;
-    background: #102531;
-    border: 1px solid #496071;
-    border-radius: .5rem;
-  }
-  .hero-actions a:first-child { color: #070d14; background: #50deef; border-color: transparent; }
-  .hero-actions a:hover { background: #b4eef5; color: #070d14 !important; }
-  .hero-reel {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    background: #0d1a26;
-    border: 1px solid #356275;
-    border-radius: 1.2rem;
-    box-shadow: 0 1.2rem 4rem #0005;
-  }
-  #hero-video { width: 100%; height: auto; aspect-ratio: 1; display: block; object-fit: cover; }
-  .hero-reel figcaption {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: .65rem;
-    padding: .65rem 1rem;
-    min-height: 4.1rem;
-    font-size: .92rem;
-  }
-  #reel-control {
-    background: #102531;
-    box-shadow: none;
-    border: 1px solid #496071;
-    border-radius: .45rem;
-    font: 600 .9rem/1.2 system-ui, sans-serif;
-    letter-spacing: normal;
-    text-transform: none;
-    padding: .65rem .85rem;
-    min-height: 44px;
-    height: auto;
-    width: auto;
-  }
-  #reel-control[hidden] { display: none; }
-  #reel-control:hover { border-color: #50deef; }
-  .hero-section :focus-visible { outline: 3px solid white; outline-offset: 4px; }
-  #project-filters, #hand-title { scroll-margin-top: 5rem; }
-  @media (max-width: 52rem) {
-    .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 34rem; }
-    .hero-section .hero-title { font-size: clamp(2.5rem, 11vw, 4.6rem); }
-    .hero-section { padding-top: 5.2rem; }
-    .hero-intro { margin-bottom: 1.35rem; }
-    .hero-actions a { flex: 1 1 auto; padding-inline: .8rem; }
-  }
-
-  /* Main Content */
-  #main-content {
-    background: linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%);
-    position: relative;
-  }
-
-  /* Philosophy Section */
-  .philosophy-section {
-    padding: 6rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-  }
-
-  .philosophy-card {
-    background: linear-gradient(135deg, rgba(91, 192, 222, 0.1) 0%, rgba(46, 204, 113, 0.05) 100%);
-    padding: 4rem;
-    border-radius: 30px;
-    border: 2px solid rgba(91, 192, 222, 0.3);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .philosophy-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(91, 192, 222, 0.1) 0%, transparent 70%);
-    animation: rotate 20s linear infinite;
-  }
-
-  @keyframes rotate {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-
-  .philosophy-header {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .philosophy-icon {
-    font-size: 4rem;
-    background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .philosophy-header h2 {
-    font-size: 2.5rem;
-    color: #5bc0de;
-    margin: 0;
-  }
-
-  .philosophy-content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .philosophy-content p {
-    font-size: 1.2rem;
-    line-height: 1.8;
-    color: #ccc;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Filter Buttons */
-  .filter-section {
-    text-align: center;
-    padding: 4rem 2rem 2rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  .filter-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 4rem;
-  }
-
-  .filter-btn {
-    padding: 1rem 2.5rem;
-    background: rgba(91, 192, 222, 0.1);
-    border: 2px solid rgba(91, 192, 222, 0.3);
-    color: #5bc0de;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .filter-btn:hover,
-  .filter-btn.active {
-    background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-    color: #000;
-    border-color: transparent;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(91, 192, 222, 0.5);
-  }
-
-  /* Projects Grid */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-    gap: 3rem;
-    padding: 0 2rem 6rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  /* Project Card - 3D Effect */
-  .project-card {
-    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-    border-radius: 25px;
-    overflow: hidden;
-    border: 2px solid rgba(91, 192, 222, 0.2);
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    position: relative;
-    transform-style: preserve-3d;
-    perspective: 1000px;
-  }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(91, 192, 222, 0.2) 0%, rgba(46, 204, 113, 0.2) 100%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    z-index: 1;
-  }
-
-  .project-card:hover {
-    transform: translateY(-20px) rotateX(5deg);
-    box-shadow: 0 30px 60px rgba(91, 192, 222, 0.4);
-    border-color: #5bc0de;
-  }
-
-  .project-card:hover::before {
-    opacity: 1;
-  }
-
-  .project-image {
-    width: 100%;
-    height: 350px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .project-card:hover .project-image img {
-    transform: scale(1.15) rotate(2deg);
-  }
-
-  .project-badge {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-    color: #000;
-    padding: 0.5rem 1.5rem;
-    border-radius: 20px;
-    font-weight: 800;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    z-index: 2;
-    box-shadow: 0 5px 15px rgba(91, 192, 222, 0.5);
-  }
-
-  .project-content {
-    padding: 2.5rem;
-    position: relative;
-    z-index: 2;
-  }
-
-  .project-title {
-    font-size: 1.8rem;
-    color: #5bc0de;
-    margin-bottom: 1rem;
-    font-weight: 800;
-    transition: all 0.3s ease;
-  }
-
-  .project-card:hover .project-title {
-    color: #2ecc71;
-    transform: translateX(10px);
-  }
-
-  .project-tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .tech-tag {
-    background: rgba(91, 192, 222, 0.2);
-    padding: 0.4rem 1rem;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    color: #5bc0de;
-    font-weight: 600;
-    border: 1px solid rgba(91, 192, 222, 0.3);
-  }
-
-  .project-description {
-    color: #aaa;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-    font-size: 1rem;
-  }
-
-  .project-highlights {
-    list-style: none;
-    padding: 0;
-    margin: 1.5rem 0;
-  }
-
-  .project-highlights li {
-    color: #ccc;
-    padding: 0.5rem 0;
-    padding-left: 1.5rem;
-    position: relative;
-    font-size: 0.95rem;
-  }
-
-  .project-highlights li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: #5bc0de;
-    font-weight: bold;
-  }
-
-  .project-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 1rem 2.5rem;
-    background: linear-gradient(135deg, #5bc0de 0%, #2ecc71 100%);
-    color: #000;
-    border-radius: 50px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    border: none;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-
-  .project-cta:hover {
-    transform: translateX(10px);
-    box-shadow: 0 10px 30px rgba(91, 192, 222, 0.6);
-  }
-
-  /* Floating Particles Background */
-  .particles {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: #5bc0de;
-    border-radius: 50%;
-    opacity: 0.3;
-    animation: float 10s infinite ease-in-out;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0) translateX(0); }
-    25% { transform: translateY(-30px) translateX(20px); }
-    50% { transform: translateY(-60px) translateX(-20px); }
-    75% { transform: translateY(-30px) translateX(20px); }
-  }
-
-  /* Project Stats */
-  .project-stats {
-    display: flex;
-    justify-content: space-around;
-    padding: 2rem 0;
-    border-top: 1px solid rgba(91, 192, 222, 0.2);
-    margin-top: 1.5rem;
-  }
-
-  .stat-item {
-    text-align: center;
-  }
-
-  .stat-number {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #5bc0de;
-    display: block;
-    margin-bottom: 0.3rem;
-  }
-
-  .stat-label {
-    font-size: 0.8rem;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .projects-grid { 
-      grid-template-columns: 1fr; 
-      gap: 2rem;
-      padding: 0 1rem 4rem;
+        "sameAs": ["https://www.linkedin.com/in/mouhameth-ba-588b82207/"]
+      }
     }
-    .philosophy-card { padding: 2.5rem 1.5rem; }
-    .philosophy-header h2 { font-size: 1.8rem; }
-    .project-image { height: 250px; }
-    .filter-buttons { gap: 0.5rem; }
-    .filter-btn { padding: 0.7rem 1.5rem; font-size: 0.85rem; }
-  }
-  /* Featured robotic hand — keep the outer card available to the category filter. */
-  .project-card.hand-feature {
-    grid-column: 1 / -1;
-    min-width: 0;
-    scroll-margin-top: 5rem;
-    padding: clamp(1rem, 3.2vw, 3rem);
-    color: #d3e0ec;
-    background:
-      linear-gradient(#50deef08 1px, transparent 1px) center / 36px 36px,
-      linear-gradient(90deg, #50deef08 1px, transparent 1px) center / 36px 36px,
-      radial-gradient(ellipse at 15% 35%, #103346, #070d14 72%);
-    border: 1px solid #356275;
-    font: 400 1rem/1.55 system-ui, sans-serif;
-    transition: border-color .25s, box-shadow .25s, opacity .25s;
-  }
-  .hand-feature::before { content: none; }
-  .hand-feature:hover, .hand-feature:focus-within {
-    transform: none;
-    border-color: #50deef;
-    box-shadow: 0 0 30px #50deef1a;
-  }
-  .hand-heading, .hand-tools, .hand-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
-  .hand-heading {
-    justify-content: space-between;
-    font: 700 .8rem/1.5 ui-monospace, Consolas, monospace;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: #ffbf72;
-  }
-  .hand-status { display: flex; align-items: center; gap: .65rem; color: #62ebbc; }
-  .hand-status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px #62ebbc22; }
-  .hand-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.25rem, 3vw, 3rem);
-    margin-block: 1.6rem;
-  }
-  .hand-photo { overflow: hidden; border-radius: .85rem; border: 1px solid #356275; }
-  .hand-photo img { display: block; width: 100%; height: auto; transition: transform .4s; }
-  .hand-feature #hand-title {
-    margin: 0 0 .85rem;
-    color: #f3f5f7;
-    font: 750 clamp(1.65rem, 2.65vw, 2.4rem)/1.1 system-ui, sans-serif;
-    text-transform: none;
-    letter-spacing: -.04em;
-    text-wrap: balance;
-  }
-  .hand-copy h2 span { display: block; color: #50deef; font: inherit; }
-  .hand-copy p { margin: .85rem 0 0; }
-  .hand-copy .hand-course, .hand-copy .hand-team { margin: .15rem 0; font-size: .92rem; }
-  .hand-copy .hand-team { font-weight: 650; color: white; }
-  .hand-tools { list-style: none; margin: 0; padding: 0; gap: .5rem; }
-  .hand-tools li { padding: .3rem .75rem; border: 1px solid #356275; border-radius: .45rem; background: #102531; color: #91edfa; font-size: .85rem; font-weight: 600; }
-  .hand-metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.5rem 0; padding: 1.1rem 0; border-block: 1px solid #31404d; }
-  .hand-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; text-align: center; padding: 0 .5rem; }
-  .hand-metrics div + div { border-left: 1px solid #31404d; }
-  .hand-metrics dt { font: inherit; font-size: .92rem; color: #c0cbd5; letter-spacing: normal; text-transform: none; margin: 0; }
-  .hand-metrics dd { margin: 0; padding: 0; font-size: 1.85rem; line-height: 1.3; color: #50deef; font-weight: 700; }
-  .hand-links a { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 46px; padding: .65rem 1.2rem; border: 1px solid #496071; border-radius: .45rem; color: #f3f5f7; font-weight: 650; }
-  .hand-links a:first-child { background: #50deef; color: #070d14; border-color: transparent; }
-  .hand-links a:hover { background: #b4eef5; color: #070d14 !important; }
-  .hand-links a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .hand-feature:hover .hand-photo img { transform: scale(1.015); }
-  }
-  @media (max-width: 62rem) {
-    .hand-layout { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 36rem) {
-    .hand-links, .hand-metrics { grid-template-columns: minmax(0, 1fr); display: grid; }
-    .hand-metrics div { flex-direction: row; justify-content: space-between; gap: .5rem; text-align: left; padding: .35rem 0; }
-    .hand-metrics div + div { border: 0; }
-    .hand-metrics dd { white-space: nowrap; font-size: 1.35rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .project-card.hand-feature, .hand-photo img, .hand-links a { transition: none; }
-  }
-</style>
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 4.5rem; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--lab-accent); outline-offset: 3px; }
+    summary { cursor: pointer; }
+    .skip { position: fixed; top: .5rem; left: .5rem; z-index: 10; background: var(--lab-cream); color: var(--lab-bg); padding: .7rem; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    #main:focus-visible { outline-offset: -3px; }
+    @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+    #header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+      padding: .5rem 6vw;
+      background: #07241ef5;
+      border-bottom: 1px solid #ffffff21;
+      color: var(--lab-cream);
+      font-weight: 650;
+    }
+    #header a, #header summary { display: flex; align-items: center; min-height: 44px; }
+    #header summary { border: 1px solid var(--lab-edge); border-radius: .45rem; padding: 0 1rem; gap: .7rem; list-style: none; }
+    #header summary::-webkit-details-marker { display: none; }
+    #header summary::after { content: ""; width: 1rem; height: .7rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+    #menu { position: relative; margin-left: auto; }
+
+    #header > a { max-width: 100%; }
+
+    #menu nav {
+      position: absolute;
+      right: 0;
+      top: calc(100% + .6rem);
+      width: min(17rem, 88vw);
+      max-height: calc(100vh - 5rem);
+      max-height: calc(100dvh - 5rem);
+      overflow: auto;
+      background: var(--lab-panel);
+      border: 1px solid var(--lab-edge);
+      border-radius: .8rem;
+      padding: .7rem;
+      box-shadow: 0 1rem 2rem #0005;
+    }
+    #menu a { padding: 0 .8rem; }
+    #menu a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
+    #menu a[aria-current], #menu a:hover { color: var(--lab-accent); }
+
+    /* Professional introduction */
+    body {
+      --lab-cream: #fff4d8;
+      --lab-bg: #07241e;
+      --lab-panel: #10352b;
+      --lab-accent: #eac16e;
+      --lab-muted: #dce7d5;
+      --lab-edge: #526d51;
+    }
+    #banner.lab-hero {
+      margin: 0;
+      padding: clamp(5rem, 9vw, 8rem) 6vw clamp(4rem, 7vw, 7rem);
+      background:
+        linear-gradient(#eac16e0b 1px, transparent 1px) center / 44px 44px,
+        linear-gradient(90deg, #eac16e0b 1px, transparent 1px) center / 44px 44px,
+        radial-gradient(ellipse at 75% 42%, #1c4c3c, var(--lab-bg) 68%);
+      color: var(--lab-cream);
+      font: 400 1rem/1.55 system-ui, sans-serif;
+    }
+    .lab-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .lab-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: .7rem 1rem;
+      border: 1px solid var(--lab-edge);
+      border-radius: .5rem;
+      min-height: 46px;
+      font-weight: 650;
+      background: var(--lab-panel);
+    }
+    .lab-links a:first-child { background: var(--lab-accent); color: var(--lab-bg); }
+    .lab-links a:hover, .lab-links a:first-child:hover { background: #ffe3a6; color: var(--lab-bg); }
+    @media (max-width: 23rem), (max-height: 26rem) {
+      #header { position: relative; }
+      #banner.lab-hero { padding-top: 2rem; }
+      html { scroll-padding-top: .75rem; }
+      #menu { position: static; }
+      #menu nav { right: 6vw; max-height: 55vh; }
+    }
+
+    body { background: var(--lab-bg); color: var(--lab-muted); }
+    /* Projects */
+    .wrap, #footer .inner { width: min(88vw, 1180px); margin: auto; }
+    .desktop { display: flex; gap: 2rem; }
+    .desktop [aria-current] { color: var(--lab-accent); text-decoration: underline; text-underline-offset: .4em; }
+    #menu { display: none; }
+    [hidden] { display: none !important; }
+    .intro { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6vw; max-width: 1180px; margin: auto; }
+    #banner.lab-hero { padding-block: clamp(5.5rem, 8vw, 7rem) clamp(2rem, 4vw, 4rem); }
+    .kicker, .count {
+      color: #94e0bc;
+      font: 650 .84rem/1.55 ui-monospace, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 0;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.04em; color: var(--lab-cream); }
+    h1 { margin: 1rem 0 1.35rem; font-size: clamp(3.15rem, 6.6vw, 5.9rem); line-height: 1.02; letter-spacing: -.06em; }
+    h1 span { display: block; color: var(--lab-accent); }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); text-wrap: balance; }
+    .intro-copy { margin: 0 0 1.7rem; max-width: 49ch; font-size: clamp(1.05rem, 1.4vw, 1.22rem); color: var(--lab-muted); }
+    .hero-reel { margin: 0; border: 1px solid var(--lab-edge); background: var(--lab-panel); border-radius: 1.25rem; overflow: hidden; }
+    .hero-reel video, .hero-reel img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .hero-reel figcaption { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .4rem 1rem; font-size: .9rem; }
+    button { font: inherit; cursor: pointer; color: inherit; background: transparent; border: 0; min-height: 44px; }
+    #reel-control { text-decoration: underline; text-underline-offset: .25em; color: var(--lab-accent); font-weight: 650; }
+    #project-filters { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.6rem 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .filter-btn { border-radius: 2rem; padding: .5rem 1.1rem; border: 1px solid var(--lab-edge); font-weight: 600; }
+    .filter-btn:hover { border-color: var(--lab-accent); }
+    .filter-btn[aria-pressed="true"] { color: var(--lab-bg); background: var(--lab-accent); border-color: var(--lab-accent); }
+    .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 2.5vw, 2rem); }
+    .project-card { border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--lab-edge); background: var(--lab-panel); display: flex; flex-direction: column; }
+    .hand-feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 1fr; background: var(--lab-cream); color: var(--lab-bg); border: 0; }
+    .hand-feature figure { display: flex; flex-direction: column; margin: 0; background: #051a16; color: var(--lab-muted); justify-content: center; }
+    .hand-feature img { display: block; width: 100%; height: auto; }
+    .hand-feature figcaption { padding: 1.1rem 1.4rem; font-size: .9rem; }
+    .hand-feature h2 { color: inherit; margin-top: .7rem; }
+    .hand-feature .kicker { color: #29533d; }
+    .hand-feature :focus-visible { outline-color: var(--lab-bg); }
+    .hand-feature .lab-links a { color: var(--lab-cream); background: var(--lab-bg); padding-inline: .85rem; }
+    .hand-feature .lab-links a:not(:first-child) { background: transparent; color: var(--lab-bg); }
+    .hand-feature .lab-links a:hover { background: #f1d390; }
+    .details { flex: 1; display: flex; flex-direction: column; padding: clamp(1.3rem, 2.5vw, 2.25rem); }
+    .details .project-title { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-top: .55rem; }
+    .details p { margin: .9rem 0 0; }
+    .details .kicker { margin: 0; }
+    .metrics { display: flex; gap: 1rem; justify-content: space-between; margin: 1.35rem 0; border-block: 1px solid #526d5166; padding-block: 1rem; }
+    .metrics div { display: flex; flex-direction: column-reverse; }
+    .metrics dt { font-size: .875rem; }
+    .metrics dd { margin: 0; font-size: 1.35rem; font-weight: 750; letter-spacing: -.03em; }
+    .photo { display: block; width: 100%; height: clamp(16rem, 25vw, 22rem); object-fit: cover; background: #091e19; }
+    img[src="images/front.jpeg"] { object-position: 50% 30%; }
+    .contain { object-fit: contain; }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; padding: 1.15rem 0 .65rem; list-style: none; margin: 0; }
+    .tags li { color: var(--lab-cream); border: 1px solid var(--lab-edge); border-radius: .45rem; padding: .25rem .6rem; font-size: .86rem; }
+    .project-cta { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; color: var(--lab-accent); font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
+    .project-cta:hover { color: var(--lab-cream); }
+    .project-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; }
+    .project-card.wide .photo { height: 100%; }
+    .project-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; }
+    .project-card:last-child .photo { height: 100%; min-height: 14rem; }
+    .closing { padding: clamp(3rem, 6vw, 5rem) 0; display: grid; grid-template-columns: 1fr 1.2fr; align-items: start; gap: 3rem; }
+    .closing h2 { margin-top: .6rem; }
+    .closing p:not(.kicker) { margin: 0 0 1.4rem; font-size: 1.08rem; }
+    @media (max-width: 900px) {
+      .desktop { display: none; }
+      #menu { display: block; }
+      .intro { gap: 2rem; grid-template-columns: 1fr 1fr; }
+      .hand-feature { grid-template-columns: 1fr; }
+      .hand-feature figure { background: var(--lab-bg); }
+      .hand-feature figcaption { padding: .85rem 0; }
+    }
+    @media (max-width: 740px) {
+      .intro, .catalog, .closing, .project-card.wide, .project-card:last-child { grid-template-columns: minmax(0, 1fr); }
+      .hero-reel { width: min(100%, 26rem); justify-self: center; }
+      .closing { gap: 1.25rem; }
+      .filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
+      .filter-btn { padding: .45rem .25rem; font-size: .95rem; }
+      .photo { height: clamp(14rem, 63vw, 21rem); }
+      .hand-feature figcaption { padding-inline: 1rem; }
+      .project-card.wide .photo { height: 16rem; }
+      .project-card:last-child .photo { height: auto; min-height: 0; }
+      h1 { font-size: clamp(2.5rem, 12vw, 4.25rem); }
+      .count { font-size: .75rem; }
+    }
+    @media (max-width: 520px) {
+      .lab-links a { flex: 1 1 auto; }
+      .hand-feature .lab-links a:first-child { flex-basis: 100%; }
+      .metrics dd { font-size: 1.15rem; }
+    }
+    @media (max-height: 26rem), (max-width: 23rem) { #banner.lab-hero { padding-top: 2rem; } }
+    @media (forced-colors: active) { .filter-btn[aria-pressed="true"] { outline: 2px solid Highlight; } }
+
+    #footer { background: var(--lab-panel); border-top: 1px solid var(--lab-edge); }
+    #footer .inner { padding-block: 2.4rem 1.5rem; }
+    #footer strong { font-size: 1.45rem; letter-spacing: -.025em; color: var(--lab-cream); }
+    #footer p { margin: .2rem 0 0; }
+    .footer-row, .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.6rem; }
+    .footer-row { justify-content: space-between; }
+    .footer-links { gap: .25rem 1.6rem; }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      min-height: 44px;
+      color: var(--lab-accent);
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
+    .footer-links a:hover { color: var(--lab-cream); }
+    .signature {
+      margin-top: 1.6rem;
+      border-top: 1px solid var(--lab-edge);
+      padding-top: 1.3rem;
+      font-size: .93rem;
+    }
+    .signature [lang="wo"] { color: var(--lab-cream); font: italic 1.1rem/1.5 Georgia, serif; }
+    @media (max-width: 640px) {
+      .footer-row, .footer-links { flex-direction: column; align-items: flex-start; }
+    }
+    #page-wrapper { container-type: inline-size; }
+    @container (max-width: 46rem) {
+      .desktop { display: none; }
+      #menu { display: block; }
+      .intro, .hand-feature, .catalog, .project-card.wide, .project-card:last-child, .closing {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-reel { width: min(100%, 26rem); justify-self: center; }
+    }
+    @container (max-width: 30rem) {
+      .metrics { display: grid; gap: .45rem; }
+      .metrics div { flex-direction: row; justify-content: space-between; align-items: center; gap: .5rem; }
+      .filters { width: 100%; }
+      .filter-btn { flex: 1 1 auto; }
+    }
+    @container (max-width: 20rem) {
+      #header { position: relative; }
+      #banner.lab-hero { padding-top: 2rem; }
+      h1 { font-size: 1.45rem; }
+      .filters { grid-template-columns: minmax(0, 1fr); }
+      #menu { position: static; }
+      #menu nav { right: 6vw; max-height: 50vh; }
+      .details { padding: 1rem .65rem; }
+    }
+  </style>
 </head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div id="page-wrapper">
+    <header id="header">
+      <a href="index.html">Mouhameth Ba</a>
+      <nav class="desktop" aria-label="Portfolio">
+          <a href="index.html">Home</a>
+          <a href="bio.html">Bio</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Portfolio">
+          <a href="index.html">Home</a>
+          <a href="bio.html">Bio</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </details>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="banner" class="lab-hero" aria-labelledby="projects-title">
+        <div class="intro">
+          <div>
+            <p class="kicker">Robotics · Mechatronics · Embedded systems</p>
+            <h1 id="projects-title">Engineering <span>Projects</span></h1>
+            <p class="intro-copy">I build systems that turn sensor readings into motion, from a robot that follows a target to a hand that mirrors five fingers.</p>
+            <div class="lab-links">
+              <a href="#project-filters">Explore projects <span aria-hidden="true">&nbsp;↓</span></a>
+              <a href="projects/robotic-hand.html">Robotic hand <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </div>
+          <figure class="hero-reel">
+            <video id="hero-video" controls muted loop playsinline preload="none" width="900" height="900"
+                   poster="images/engineering-hero.webp" aria-label="Electronics assembly, AFROBOT on the bench and in motion, and the robotic hand">
+              <source src="videos/engineering-hero.mp4" type="video/mp4" />
+            </video>
+            <figcaption>
+              <span id="reel-label">Electronics workbench</span>
+              <button type="button" id="reel-control" aria-controls="hero-video" hidden>Play video</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-<body class="is-preload">
+      <div class="wrap" id="main-content">
+        <div id="project-filters" tabindex="-1">
+          <div class="filters" role="group" aria-label="Filter projects by discipline" hidden>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All projects</button>
+            <button type="button" class="filter-btn" data-filter="robotics" aria-pressed="false">Robotics</button>
+            <button type="button" class="filter-btn" data-filter="mechatronics" aria-pressed="false">Mechatronics</button>
+            <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+          </div>
+          <p class="count" role="status" aria-atomic="true">6 projects</p>
+        </div>
 
-<!-- Floating Particles -->
-<div class="particles">
-  <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
-  <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
-  <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
-  <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
-  <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
-  <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
-  <div class="particle" style="left: 70%; animation-delay: 2s;"></div>
-  <div class="particle" style="left: 80%; animation-delay: 4s;"></div>
-  <div class="particle" style="left: 90%; animation-delay: 1s;"></div>
-</div>
+        <section class="catalog" aria-label="Engineering project collection">
+          <article class="project-card hand-feature" data-category="robotics mechatronics software" aria-labelledby="hand-title">
+            <figure>
+              <img src="projects/robotic-hand/glove-demo.webp" width="1365" height="768"
+                   alt="A sensor glove and the tendon-driven robotic hand on the test bench" decoding="async">
+              <figcaption>Mouhameth Ba and Amna Ben Abdelkader<br>University of Detroit Mercy · ELEE 4000 · Fall 2026</figcaption>
+            </figure>
+            <div class="details">
+              <p class="kicker">Featured project · Operational prototype</p>
+              <h2 id="hand-title">Wireless gesture-controlled robotic hand</h2>
+              <p>We built a glove that controls each finger independently. Two ESP32 boards exchange sensor readings over ESP-NOW. We calibrated the servo limits on the bench and compared controller responses in MATLAB and Simulink.</p>
+              <dl class="metrics">
+                <div><dt>Independent fingers</dt><dd>5 of 5</dd></div>
+                <div><dt>Nominal command rate</dt><dd>50 Hz</dd></div>
+                <div><dt>MG996R servos</dt><dd>5</dd></div>
+              </dl>
+              <div class="lab-links">
+                <a href="projects/robotic-hand.html">Explore case study <span aria-hidden="true">&nbsp;→</span></a>
+                <a href="projects/robotic-hand.html#simulator">Try simulator</a>
+                <a href="projects/robotic-hand.html#documentation">Documentation</a>
+              </div>
+            </div>
+          </article>
 
-<div id="page-wrapper">
+          <article class="project-card" data-category="robotics mechatronics" aria-labelledby="project-1">
+            <img class="photo" src="images/front.jpeg" width="1320" height="1663" loading="lazy" decoding="async"
+                 alt="AFROBOT’s camera and electronics mounted above its wheeled chassis">
+            <div class="details">
+              <p class="kicker">Mobile robotics</p>
+              <h2 class="project-title" id="project-1">AFROBOT</h2>
+              <p>A Pixy2 camera follows a green target while infrared sensors detect obstacles. The robot switches between cruising, tracking and escaping obstacles. Tests showed obstacle detection at about 11 cm and tracking up to one meter.</p>
+              <ul class="tags" role="list"><li>Arduino</li><li>Pixy2</li><li>Infrared sensing</li><li>Subsumption architecture</li></ul>
+              <a href="projects/AFROBOT.html" class="project-cta">Explore AFROBOT <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </article>
 
-  <!-- Header -->
-  <header id="header">
-    <h1><a href="index.html">Mouhameth Ba</a></h1>
-    <nav>
-      <a href="#menu">Menu</a>
-    </nav>
-  </header>
+          <article class="project-card" data-category="robotics mechatronics" aria-labelledby="project-2">
+            <img class="photo" src="images/LidarPic2.JPG" width="1980" height="2308" loading="lazy" decoding="async"
+                 alt="LiDAR instrument with its sensor, analog needle and digital display">
+            <div class="details">
+              <p class="kicker">Digital design</p>
+              <h2 class="project-title" id="project-2">LiDAR distance gauge</h2>
+              <p>Eight SystemVerilog modules measure pulse widths from a Garmin LiDAR sensor. A 64-sample moving average smooths the reading. The 12 MHz FPGA drives a four-digit display and positions the needle across 945 motor steps.</p>
+              <ul class="tags" role="list"><li>SystemVerilog</li><li>Cmod A7 FPGA</li><li>PWM</li><li>Stepper motor</li></ul>
+              <a href="projects/LidarGauge.html" class="project-cta">See how the gauge works <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </article>
 
-  <!-- Menu -->
-  <nav id="menu">
-    <div class="inner">
-      <h2>Menu</h2>
-      <ul class="links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="bio.html">Bio</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <a href="#" class="close">Close</a>
-    </div>
-  </nav>
+          <article class="project-card" data-category="mechatronics" aria-labelledby="project-3">
+            <img class="photo contain" src="images/turtle%203D%20pic.png" width="262" height="221" loading="lazy" decoding="async"
+                 alt="3D model of the floating Turtleduck body">
+            <div class="details">
+              <p class="kicker">Electromechanical design</p>
+              <h2 class="project-title" id="project-3">Ashton the Turtleduck</h2>
+              <p>Saltwater completes the motor circuit in this floating toy. I worked on the 3D-printed body and motor waterproofing, then helped evaluate alternative materials after the copper electrodes corroded.</p>
+              <ul class="tags" role="list"><li>3D printing</li><li>Motor drive</li><li>Materials testing</li></ul>
+              <a href="projects/turtleduck.html" class="project-cta">Explore Turtleduck <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </article>
 
-  <!-- Hero Section -->
-  <section class="hero-section" aria-labelledby="projects-title">
-    <div class="hero-inner">
-      <div>
-        <p class="hero-fields">Robotics · Mechatronics · Embedded systems</p>
-        <h1 class="hero-title" id="projects-title">Engineering <span>Projects</span></h1>
-        <p class="hero-intro">I build robots that turn sensor readings into motion, from a mobile robot that follows a target to a hand that mirrors five fingers.</p>
-        <div class="hero-actions">
-          <a href="#project-filters">Explore projects ↓</a>
-          <a href="projects/robotic-hand.html">Featured project →</a>
+          <article class="project-card" data-category="robotics" aria-labelledby="project-4">
+            <img class="photo" src="images/boeBotKing/IMG_6924.PNG" width="950" height="911" loading="lazy" decoding="async"
+                 alt="Wheeled Boe-Bot with wiring and a controller on its chassis">
+            <div class="details">
+              <p class="kicker">Mobile robotics</p>
+              <h2 class="project-title" id="project-4">Boe-Bot King</h2>
+              <p>Two infrared QTI sensors guide the robot along a line. The controller corrects its path from the sensor readings and uses whisker switches to recover after encountering obstacles.</p>
+              <ul class="tags" role="list"><li>QTI sensors</li><li>Line following</li><li>Obstacle recovery</li></ul>
+              <a href="projects/kingbot.html" class="project-cta">Explore Boe-Bot King <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software" aria-labelledby="project-5">
+            <img class="photo" src="images/TreeRoot.jpg" width="612" height="347" loading="lazy" decoding="async"
+                 alt="Blue branching tree illustration from the original portfolio">
+            <div class="details">
+              <p class="kicker">Web development</p>
+              <h2 class="project-title" id="project-5">Engineering portfolio</h2>
+              <p>I built this site to connect technical decisions with the evidence behind them. The project filters, interactive hand simulator and engineering reports let visitors explore the work at different levels of detail.</p>
+              <ul class="tags" role="list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li></ul>
+              <a href="projects/PersonalWebsiteProject.html" class="project-cta">Read the website project story <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+          </article>
+        </section>
+
+        <section class="closing" aria-labelledby="approach">
+          <div>
+            <p class="kicker">Engineering philosophy</p>
+            <h2 id="approach">How I test a design</h2>
+          </div>
+          <div>
+            <p>When a finger on our robotic hand stayed bent, we compared the sensor readings and servo commands with the motion we could see. That’s how I approach troubleshooting. I follow the signal from input to output and check each step against the hardware.</p>
+            <div class="lab-links">
+              <a href="contact.html#quick-message">Discuss a project</a>
+              <a href="experience.html">View experience</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer id="footer">
+      <div class="inner">
+        <div class="footer-row">
+          <div>
+            <strong>Mouhameth Ba</strong>
+            <p>Mechatronics &amp; Robotics Systems Engineering</p>
+          </div>
+          <div class="footer-links">
+            <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
+            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+        <div class="footer-row signature">
+          <span>&copy; Mouhameth Ba. All rights reserved.</span>
+          <span lang="wo">Dina metti, waaye dinagnu ci Geneu</span>
         </div>
       </div>
-      <figure class="hero-reel">
-        <video id="hero-video" muted loop playsinline preload="none" width="900" height="900"
-               poster="images/engineering-hero.webp" aria-label="Electronics assembly, AFROBOT on the bench and in motion, and the robotic hand">
-          <source src="videos/engineering-hero.mp4" type="video/mp4" />
-        </video>
-        <figcaption>
-          <span id="reel-label">Electronics workbench</span>
-          <button type="button" id="reel-control" aria-controls="hero-video" hidden>Play video</button>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <div id="main-content">
-
-    <!-- Philosophy Section -->
-    <section class="philosophy-section">
-      <div class="philosophy-card">
-        <div class="philosophy-header">
-          <span class="philosophy-icon">⚙️</span>
-          <h2>Engineering Philosophy</h2>
-        </div>
-        <div class="philosophy-content">
-          <p>
-            I approach engineering as a balance between theory and reality.
-            A system is only successful if it works reliably under real-world constraints,
-            not just in simulations or ideal lab conditions.
-          </p>
-          <p>
-            Across my projects, I focus on clear system behavior, simple but robust control logic,
-            and designs that can be tested, debugged, and improved through iteration.
-            I value understanding <strong>why</strong> a system behaves the way it does,
-            especially when it fails.
-          </p>
-          <p>
-            This portfolio reflects that mindset: <strong>projects built to function,
-            adapt, and teach lessons that translate directly to real engineering environments.</strong>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Filter Section -->
-    <section class="filter-section" id="project-filters" tabindex="-1">
-      <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="robotics">Robotics</button>
-        <button class="filter-btn" data-filter="mechatronics">Mechatronics</button>
-        <button class="filter-btn" data-filter="software">Software</button>
-      </div>
-    </section>
-
-    <!-- Projects Grid -->
-    <div class="projects-grid">
-
-      <article class="project-card hand-feature" data-category="robotics mechatronics software" aria-labelledby="hand-title">
-        <div class="hand-heading">
-          <span>Featured engineering project</span>
-          <span class="hand-status">Fully operational</span>
-        </div>
-        <div class="hand-layout">
-          <div class="hand-photo">
-            <img src="projects/robotic-hand/glove-demo.webp" width="1365" height="768" loading="lazy"
-                 alt="A flex-sensor glove and the 3D-printed hand demonstrating a pinch on the lab bench" />
-          </div>
-          <div class="hand-copy">
-            <h2 id="hand-title">Wireless Gesture-Controlled <span>Robotic Hand</span></h2>
-            <p class="hand-course">University of Detroit Mercy · ELEE 4000 · Fall 2026</p>
-            <p class="hand-team">Mouhameth Ba and Amna Ben Abdelkader</p>
-            <p>We built a glove that controls each finger of a 3D-printed hand independently. The glove sends five sensor readings over ESP-NOW. The hand rejects duplicate packets and drives one servo per tendon.</p>
-            <p>We calibrated each finger’s travel limits on the bench and modeled the controller’s response in MATLAB.</p>
-          </div>
-        </div>
-        <ul class="hand-tools" aria-label="Technologies">
-          <li>ESP32</li><li>ESP-NOW</li><li>Arduino C++</li><li>MATLAB</li><li>Simulink</li><li>PWM</li>
-        </ul>
-        <dl class="hand-metrics">
-          <div><dt>Operational fingers</dt><dd>5 / 5</dd></div>
-          <div><dt>Nominal command rate</dt><dd>50 Hz</dd></div>
-          <div><dt>MG996R servos</dt><dd>5</dd></div>
-        </dl>
-        <div class="hand-links">
-          <a href="projects/robotic-hand.html">Explore case study <span aria-hidden="true">→</span></a>
-          <a href="projects/robotic-hand.html#simulator">Try simulator</a>
-          <a href="projects/robotic-hand.html#documentation">Documentation</a>
-        </div>
-      </article>
-
-      <!-- AFROBOT -->
-      <article class="project-card" data-category="robotics mechatronics">
-        <div class="project-image">
-          <span class="project-badge">🏆 Featured</span>
-          <img src="images/front.jpeg" alt="AFROBOT Project" />
-        </div>
-        <div class="project-content">
-          <h3 class="project-title">AFROBOT: Autonomous Drive Pet</h3>
-          
-          <div class="project-tech-tags">
-            <span class="tech-tag">Arduino</span>
-            <span class="tech-tag">Subsumption Architecture</span>
-            <span class="tech-tag">IR Sensors</span>
-            <span class="tech-tag">Pixy2 Camera</span>
-            <span class="tech-tag">Motor Control</span>
-          </div>
-
-          <p class="project-description">
-            An autonomous robot demonstrating behavior-based control through subsumption architecture. 
-            Integrates analog sensing, embedded control, and motor actuation for real-time navigation.
-          </p>
-
-          <ul class="project-highlights">
-            <li>Cruise – steady forward motion</li>
-            <li>Track – follow dark-green object detection</li>
-            <li>Escape – intelligent obstacle avoidance</li>
-            <li>Real-time sensor fusion and decision-making</li>
-          </ul>
-
-          <div class="project-stats">
-            <div class="stat-item">
-              <span class="stat-number">3</span>
-              <span class="stat-label">Behaviors</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">~11cm</span>
-              <span class="stat-label">Detection Range</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">1m</span>
-              <span class="stat-label">Tracking Range</span>
-            </div>
-          </div>
-
-          <a href="projects/AFROBOT.html" class="project-cta">
-            Explore Project →
-          </a>
-        </div>
-      </article>
-
-       <!-- LIDAR GAUGE -->
-      <article class="project-card" data-category="robotics mechatronics">
-        <div class="project-image">
-          <span class="project-badge">🏆 Featured</span>
-          <img src="images/LidarPic2.JPG" alt="LIDAR GAUGE Project" />
-        </div>
-        <div class="project-content">
-          <h3 class="project-title">LIDAR GAUGE: A PRECISION DISTANCE MEASUREMENT DEVICE</h3>
-          
-          <div class="project-tech-tags">
-            <span class="tech-tag">Arduino</span>
-            <span class="tech-tag">Subsumption Architecture</span>
-            <span class="tech-tag">IR Sensors</span>
-            <span class="tech-tag">Pixy2 Camera</span>
-            <span class="tech-tag">Motor Control</span>
-          </div>
-
-          <p class="project-description">
-             The LIDAR Distance Gauge is a fully synthesized FPGA instrument built in SystemVerilog RTL on a Digilent Cmod A7 35T. It 
-              reads real-world distance from a Garmin LIDAR Lite v3 PWM sensor,nprocesses the signal through an 8-module hardware pipeline, 
-              and physically drives an automotive-style x27.168 gauge needle — no processor, no firmware, only synthesized logic. 
-              
-          </p>
-
-          <ul class="project-highlights">
-            <li>Real-time LIDAR distance sensing via PWM pulse-width measurement</li>
-            <li>64-sample moving average filter for stable, jitter-free readings</li>
-            <li>Homing FSM with power-on reset generator for safe startup</li>
-            <li>Parallel 4-digit 7-segment numeric display alongside the analog needle</li>
-          </ul>
-
-          <div class="project-stats">
-            <div class="stat-item">
-              <span class="stat-number">8</span>
-              <span class="stat-label">RTL Modules</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">~945</span>
-              <span class="stat-label">Stepper Steps</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">12 MHz</span>
-              <span class="stat-label">FPGA Clock</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">x64</span>
-              <span class="stat-label">Filter Samples</span>
-            </div>
-          </div>
-
-          <a href="projects/LidarGauge.html" class="project-cta">
-            Explore Project →
-          </a>
-        </div>
-      </article>
-
-      <!-- Turtle Duck -->
-      <article class="project-card" data-category="mechatronics">
-        <div class="project-image">
-          <span class="project-badge">💧 Unique</span>
-          <img src="images/turtle 3D pic.png" alt="Turtle Duck Saltwater Toy" />
-        </div>
-        <div class="project-content">
-          <h3 class="project-title">Turtle Duck Saltwater Toy</h3>
-          
-          <div class="project-tech-tags">
-            <span class="tech-tag">3D Printing</span>
-            <span class="tech-tag">Waterproofing</span>
-            <span class="tech-tag">Ohm's Law</span>
-            <span class="tech-tag">Material Selection</span>
-          </div>
-
-          <p class="project-description">
-            An electromechanical floating system using ionized water to complete circuits and power motors. 
-            Practical application of electrical theory in challenging environmental conditions.
-          </p>
-
-          <ul class="project-highlights">
-            <li>3D-printed floating body design</li>
-            <li>Waterproofing and corrosion prevention</li>
-            <li>Real-world performance testing</li>
-            <li>Material durability analysis</li>
-          </ul>
-
-          <div class="project-stats">
-            <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Waterproof</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">3D</span>
-              <span class="stat-label">Printed Parts</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">V=IR</span>
-              <span class="stat-label">Core Principle</span>
-            </div>
-          </div>
-
-          <a href="projects/turtleduck.html" class="project-cta">
-            View Project →
-          </a>
-        </div>
-      </article>
-
-      <!-- Boe-Bot King -->
-      <article class="project-card" data-category="robotics">
-        <div class="project-image">
-          <span class="project-badge">🤖 Line Follower</span>
-          <img src="images/boeBotKing/IMG_6924.PNG" alt="KINGBOT" />
-        </div>
-        <div class="project-content">
-          <h3 class="project-title">Boe-Bot King</h3>
-          
-          <div class="project-tech-tags">
-            <span class="tech-tag">QTI Sensors</span>
-            <span class="tech-tag">Real-Time Control</span>
-            <span class="tech-tag">Path Following</span>
-            <span class="tech-tag">Sensor Calibration</span>
-          </div>
-
-          <p class="project-description">
-            A line-following robot with real-time decision-making using dual QTI infrared sensors. 
-            Demonstrates reliable autonomous navigation through sensor integration and control logic.
-          </p>
-
-          <ul class="project-highlights">
-            <li>Dual QTI infrared sensor integration</li>
-            <li>Real-time path correction algorithms</li>
-            <li>Whisker-based obstacle recovery</li>
-            <li>Optimized sensor placement and tuning</li>
-          </ul>
-
-          <div class="project-stats">
-            <div class="stat-item">
-              <span class="stat-number">2</span>
-              <span class="stat-label">QTI Sensors</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">Real-Time</span>
-              <span class="stat-label">Response</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Autonomous</span>
-            </div>
-          </div>
-
-          <a href="projects/kingbot.html" class="project-cta">
-            View Project →
-          </a>
-        </div>
-      </article>
-
-      <!-- Portfolio Website -->
-      <article class="project-card" data-category="software">
-        <div class="project-image">
-          <span class="project-badge">🌐 Web Dev</span>
-          <img src="images/TreeRoot.jpg" alt="Personal Website Project" />
-        </div>
-        <div class="project-content">
-          <h3 class="project-title">Personal Portfolio Website</h3>
-          
-          <div class="project-tech-tags">
-            <span class="tech-tag">HTML/CSS/JS</span>
-            <span class="tech-tag">Responsive Design</span>
-            <span class="tech-tag">UX/UI</span>
-            <span class="tech-tag">System Design</span>
-          </div>
-
-          <p class="project-description">
-            A six-month engineering project focused on clear communication, logical structure, 
-            and scalable design. Built as a system for presenting technical work effectively.
-          </p>
-
-          <ul class="project-highlights">
-            <li>Six months of planning and design iteration</li>
-            <li>System-level thinking for information architecture</li>
-            <li>Interactive elements for technical explanation</li>
-            <li>Scalable structure for future growth</li>
-          </ul>
-
-          <div class="project-stats">
-            <div class="stat-item">
-              <span class="stat-number">6+</span>
-              <span class="stat-label">Months</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">∞</span>
-              <span class="stat-label">Evolving</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Custom</span>
-            </div>
-          </div>
-
-          <a href="projects/PersonalWebsiteProject.html" class="project-cta">
-            View Project →
-          </a>
-        </div>
-      </article>
-
-    </div>
+    </footer>
 
   </div>
 
-  <!-- Footer -->
-  <section id="footer">
-    <div class="inner">
-      <h2 class="major">Get in touch</h2>
-      <ul class="contact">
-        <li class="icon solid fa-envelope">
-          <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-        </li>
-        <li class="icon brands fa-linkedin">
-          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">
-            LinkedIn
-          </a>
-        </li>
-      </ul>
-      <ul class="copyright">
-        <li>&copy; Mouhameth Ba. All rights reserved.</li>
-        <li>Dina metti, waaye dinagnu ci Geneu</li>
-      </ul>
-    </div>
-  </section>
+  <script>
+    (() => {
+      const menu = document.getElementById('menu');
+      const closeOutside = event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      };
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
+      const filters = document.querySelector('.filters');
+      const cards = [...document.querySelectorAll('.project-card')];
+      const buttons = filters.querySelectorAll('button');
+      const count = document.querySelector('.count');
+      filters.addEventListener('click', event => {
+        const selected = event.target.closest('button');
+        if (!selected) return;
+        const filter = selected.dataset.filter;
+        buttons.forEach(button => {
+          button.classList.toggle('active', button === selected);
+          button.setAttribute('aria-pressed', String(button === selected));
+        });
+        cards.forEach(card => {
+          card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+          card.classList.remove('wide');
+        });
+        const shown = cards.filter(card => !card.hidden);
+        if (shown.length && shown.length % 2 === 0) shown[shown.length - 1].classList.add('wide');
+        count.textContent = filter === 'all' ? shown.length + ' projects' : shown.length + ' of ' + cards.length + ' projects';
+      });
+      filters.hidden = false;
 
-</div>
+      // Leave the poster visible until playback starts, including on reduced-motion devices.
+      const reel = document.getElementById('hero-video');
+      const control = document.getElementById('reel-control');
+      const caption = document.getElementById('reel-label');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const scenes = ['Electronics assembly', 'AFROBOT · Hardware', 'AFROBOT · In motion',
+                      'Robotic hand · Prototype', 'Electronics assembly'];
+      let requested = !reducedMotion.matches && !navigator.connection?.saveData;
+      let visible = true;
 
-<!-- Scripts -->
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/jquery.scrollex.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
-
-<script>
-// Filter functionality
-document.addEventListener('DOMContentLoaded', function() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', function() {
-      // Remove active class from all buttons
-      filterBtns.forEach(b => b.classList.remove('active'));
-      // Add active class to clicked button
-      this.classList.add('active');
-
-      const filter = this.getAttribute('data-filter');
-
-      projectCards.forEach(card => {
-        if (filter === 'all') {
-          card.style.display = 'block';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 10);
+      function syncPlayback() {
+        if (requested && visible && !document.hidden) {
+          reel.play().catch(error => {
+            if (error.name !== 'AbortError') {
+              requested = false;
+              control.textContent = 'Play video';
+            }
+          });
         } else {
-          const categories = card.getAttribute('data-category');
-          if (categories.includes(filter)) {
-            card.style.display = 'block';
-            setTimeout(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'scale(1)';
-            }, 10);
-          } else {
-            card.style.opacity = '0';
-            card.style.transform = 'scale(0.8)';
-            setTimeout(() => {
-              card.style.display = 'none';
-            }, 300);
-          }
+          reel.pause();
         }
+      }
+
+      function showPoster() {
+        if (!reel.isConnected) return;
+        requested = false;
+        control.hidden = true;
+        caption.textContent = 'Electronics workbench';
+        const still = new Image();
+        still.src = reel.poster;
+        still.alt = 'Assembling electronics at the lab bench';
+        still.style.cssText = 'display:block;width:100%;height:auto';
+        reel.replaceWith(still);
+      }
+
+      reel.controls = false;
+      control.hidden = false;
+      control.addEventListener('click', () => {
+        requested = reel.paused;
+        syncPlayback();
       });
-    });
-  });
-
-  // Leave the poster visible until playback starts, including on reduced-motion devices.
-  const reel = document.getElementById('hero-video');
-  const control = document.getElementById('reel-control');
-  const caption = document.getElementById('reel-label');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const scenes = ['Electronics assembly', 'AFROBOT · Hardware', 'AFROBOT · In motion',
-                  'Robotic hand · Prototype', 'Electronics assembly'];
-  let requested = !reducedMotion.matches && !navigator.connection?.saveData;
-  let visible = true;
-
-  function syncPlayback() {
-    if (requested && visible && !document.hidden) {
-      reel.play().catch(error => {
-        if (error.name !== 'AbortError') {
+      reel.addEventListener('playing', () => { control.textContent = 'Pause video'; });
+      reel.addEventListener('pause', () => { control.textContent = 'Play video'; });
+      reel.addEventListener('timeupdate', () => {
+        const label = scenes[Math.floor(reel.currentTime / 4)] || scenes[0];
+        if (caption.textContent !== label) caption.textContent = label;
+      });
+      reel.addEventListener('error', showPoster, { once: true });
+      reel.querySelector('source').addEventListener('error', showPoster, { once: true });
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
           requested = false;
-          control.textContent = 'Play video';
+          syncPlayback();
         }
       });
-    } else {
-      reel.pause();
-    }
-  }
-
-  function showPoster() {
-    requested = false;
-    control.hidden = true;
-    caption.textContent = 'Electronics workbench';
-    const still = new Image();
-    still.src = reel.poster;
-    still.alt = 'Assembling electronics at the lab bench';
-    still.style.cssText = 'display:block;width:100%;height:auto';
-    reel.replaceWith(still);
-  }
-
-  control.hidden = false;
-  control.addEventListener('click', () => {
-    requested = reel.paused;
-    syncPlayback();
-  });
-  reel.addEventListener('playing', () => { control.textContent = 'Pause video'; });
-  reel.addEventListener('pause', () => { control.textContent = 'Play video'; });
-  reel.addEventListener('timeupdate', () => {
-    const label = scenes[Math.floor(reel.currentTime / 4)] || scenes[0];
-    if (caption.textContent !== label) caption.textContent = label;
-  });
-  reel.addEventListener('error', showPoster, { once: true });
-  reel.querySelector('source').addEventListener('error', showPoster, { once: true });
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) {
-      requested = false;
-      syncPlayback();
-    }
-  });
-  document.addEventListener('visibilitychange', syncPlayback);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncPlayback();
-    }).observe(reel);
-  } else {
-    syncPlayback();
-  }
-});
-</script>
-
+      document.addEventListener('visibilitychange', syncPlayback);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          syncPlayback();
+        }).observe(reel);
+      } else {
+        syncPlayback();
+      }
+    })();
+  </script>
 </body>
 </html>
