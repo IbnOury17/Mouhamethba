@@ -1,747 +1,102 @@
-<!DOCTYPE HTML>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
-  <title>King Boe | Mouhameth Ba</title>
-<meta name="description" content="From Senegal to industrial robotics in the US. My journey in mechatronics engineering, automation systems, and hands-on problem solving.">
-  
-		
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
-  <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://mouhamethba/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://mouhamethba">
-  <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://mouhamethba/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #000;
-      overflow-x: hidden;
-    }
-
-    /* ========== SPEED LINES BACKGROUND ========== */
-    .speed-lines {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .speed-line {
-      position: absolute;
-      height: 2px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 107, 0, 0.5) 50%, transparent 100%);
-      animation: speedMove 3s linear infinite;
-    }
-
-    @keyframes speedMove {
-      0% {
-        left: -100%;
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        left: 100%;
-        opacity: 0;
-      }
-    }
-
-    /* ========== CIRCUIT PATTERN ========== */
-    .circuit-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: 
-        repeating-linear-gradient(90deg, transparent 0px, transparent 49px, rgba(255, 107, 0, 0.05) 49px, rgba(255, 107, 0, 0.05) 51px),
-        repeating-linear-gradient(0deg, transparent 0px, transparent 49px, rgba(255, 107, 0, 0.05) 49px, rgba(255, 107, 0, 0.05) 51px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ========== HEADER ========== */
-    #header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 80px;
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
-      backdrop-filter: blur(20px);
-      border-bottom: 2px solid rgba(255, 107, 0, 0.3);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 3rem;
-      transition: all 0.3s ease;
-    }
-
-    #header.scrolled {
-      height: 60px;
-      background: rgba(0, 0, 0, 0.95);
-      box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
-    }
-
-    #header h1 a {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header h1 a:hover {
-      filter: drop-shadow(0 0 20px rgba(255, 107, 0, 0.8));
-    }
-
-    #header nav a {
-      color: #ff6b00;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      padding: 0.8rem 2rem;
-      border: 2px solid rgba(255, 107, 0, 0.3);
-      border-radius: 50px;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header nav a:hover {
-      background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
-      color: #000;
-      border-color: transparent;
-      box-shadow: 0 5px 20px rgba(255, 107, 0, 0.5);
-    }
-
-    /* ========== HERO SECTION ========== */
-    .hero-section {
-      position: relative;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-top: 80px;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
-      z-index: 2;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 2rem;
-      max-width: 1200px;
-    }
-
-    .hero-crown {
-      font-size: 8rem;
-      margin-bottom: 2rem;
-      animation: floatCrown 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 40px rgba(255, 107, 0, 0.8));
-    }
-
-    @keyframes floatCrown {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-20px) rotate(5deg); }
-    }
-
-    .hero-title {
-      font-size: 6rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 3s linear infinite;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 40px rgba(255, 107, 0, 0.8));
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .hero-subtitle {
-      font-size: 1.8rem;
-      color: #ff8c00;
-      font-weight: 300;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.5s forwards;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-description {
-      font-size: 1.3rem;
-      color: #ccc;
-      max-width: 900px;
-      margin: 0 auto 3rem;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeInUp 1s ease 1s forwards;
-    }
-
-    /* ========== MAIN CONTENT ========== */
-    #main-content {
-      position: relative;
-      background: linear-gradient(180deg, #000 0%, #0a0a0a 50%, #000 100%);
-      z-index: 2;
-      padding-top: 0;
-    }
-
-    .project-section {
-      padding: 8rem 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      position: relative;
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .project-section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 5rem;
-      position: relative;
-    }
-
-    .section-number {
-      font-size: 8rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      position: absolute;
-      top: -2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: -1;
-    }
-
-    .section-title {
-      font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .section-subtitle {
-      font-size: 1.2rem;
-      color: #888;
-      text-transform: uppercase;
-      letter-spacing: 0.3em;
-    }
-
-    /* ========== CONTENT CARDS ========== */
-    .content-card {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.08) 0%, rgba(255, 140, 0, 0.04) 100%);
-      padding: 4rem;
-      border-radius: 30px;
-      border: 2px solid rgba(255, 107, 0, 0.3);
-      position: relative;
-      overflow: hidden;
-      margin: 3rem 0;
-      transition: all 0.5s ease;
-    }
-
-    .content-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255, 107, 0, 0.1) 0%, transparent 70%);
-      animation: rotate 30s linear infinite;
-    }
-
-    @keyframes rotate {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .content-card:hover {
-      border-color: #ff6b00;
-      box-shadow: 0 20px 60px rgba(255, 107, 0, 0.4);
-      transform: translateY(-10px);
-    }
-
-    .content-card p {
-      font-size: 1.2rem;
-      line-height: 2;
-      color: #ccc;
-      margin-bottom: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .content-card strong {
-      color: #ff8c00;
-    }
-
-    .content-card ul {
-      list-style: none;
-      padding: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .content-card li {
-      padding: 1rem 0 1rem 2.5rem;
-      position: relative;
-      color: #ccc;
-      font-size: 1.1rem;
-      line-height: 1.8;
-    }
-
-    .content-card li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: #ff6b00;
-      font-weight: bold;
-      font-size: 1.5rem;
-    }
-
-    /* ========== DECISION TABLE ========== */
-    .decision-section {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.15) 0%, rgba(255, 140, 0, 0.08) 100%);
-      border: 2px solid rgba(255, 107, 0, 0.4);
-      border-radius: 25px;
-      padding: 3rem;
-      margin: 4rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .decision-section::before {
-      content: '🎯';
-      position: absolute;
-      top: 2rem;
-      right: 2rem;
-      font-size: 4rem;
-      opacity: 0.1;
-    }
-
-    .decision-section h3 {
-      color: #ff6b00;
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin: 0 0 2rem 0;
-      text-align: center;
-    }
-
-    .decision-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 2rem 0;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 15px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 107, 0, 0.3);
-    }
-
-    .decision-table thead {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.3) 0%, rgba(255, 140, 0, 0.2) 100%);
-    }
-
-    .decision-table th {
-      padding: 1.5rem;
-      text-align: center;
-      color: #ff8c00;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 1rem;
-      border-bottom: 2px solid rgba(255, 107, 0, 0.3);
-    }
-
-    .decision-table td {
-      padding: 1.5rem;
-      text-align: center;
-      color: #ccc;
-      font-size: 1.1rem;
-      border-bottom: 1px solid rgba(255, 107, 0, 0.2);
-    }
-
-    .decision-table tbody tr:hover {
-      background: rgba(255, 107, 0, 0.1);
-    }
-
-    .decision-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .decision-note {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      background: rgba(255, 107, 0, 0.1);
-      border-radius: 15px;
-      border-left: 4px solid #ff6b00;
-      color: #ff8c00;
-      font-style: italic;
-      font-size: 1rem;
-    }
-
-    /* ========== SUBSUMPTION BUTTON & MODAL ========== */
-    .cyber-button {
-      display: inline-block;
-      padding: 1.2rem 3rem;
-      background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
-      color: #000;
-      font-weight: 800;
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
-      margin: 2rem 0;
-    }
-
-    .cyber-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(255, 107, 0, 0.6);
-    }
-
-    .chart-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.95);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(10px);
-    }
-
-    .chart-modal.hidden {
-      display: none;
-    }
-
-    .chart-container {
-      position: relative;
-      width: 90%;
-      height: 90vh;
-      background: #0a0a0a;
-      border-radius: 30px;
-      overflow: hidden;
-      border: 3px solid #ff6b00;
-      box-shadow: 0 0 100px rgba(255, 107, 0, 0.6);
-    }
-
-    .chart-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 2rem;
-      right: 2rem;
-      background: #ff4646;
-      color: white;
-      border: none;
-      font-size: 2rem;
-      cursor: pointer;
-      border-radius: 50%;
-      width: 60px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 30px rgba(255, 70, 70, 0.6);
-    }
-
-    .close-btn:hover {
-      transform: rotate(90deg) scale(1.1);
-      box-shadow: 0 0 40px rgba(255, 70, 70, 1);
-    }
-
-    /* ========== CODE/IMAGE SHOWCASE ========== */
-    .code-showcase {
-      margin: 4rem 0;
-      border-radius: 25px;
-      overflow: hidden;
-      border: 3px solid #ff6b00;
-      box-shadow: 0 0 60px rgba(255, 107, 0, 0.4);
-    }
-
-    .code-showcase img {
-      width: 100%;
-      display: block;
-    }
-
-    /* ========== VIDEO CONTAINER ========== */
-    .video-showcase {
-      margin: 4rem 0;
-      border-radius: 30px;
-      overflow: hidden;
-      border: 3px solid #ff6b00;
-      box-shadow: 0 0 60px rgba(255, 107, 0, 0.4);
-      position: relative;
-    }
-
-    .video-showcase::before {
-      content: '▶ DEMO VIDEO';
-      position: absolute;
-      top: 2rem;
-      left: 2rem;
-      background: #ff6b00;
-      color: #000;
-      padding: 0.7rem 1.5rem;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      z-index: 2;
-      letter-spacing: 0.1em;
-    }
-
-    .video-showcase video {
-      width: 100%;
-      display: block;
-    }
-
-    /* ========== HARDWARE GRID ========== */
-    .hardware-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin: 3rem 0;
-    }
-
-    .hardware-card {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
-      padding: 2.5rem;
-      border-radius: 20px;
-      border: 2px solid rgba(255, 107, 0, 0.3);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .hardware-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.2), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .hardware-card:hover::before {
-      left: 100%;
-    }
-
-    .hardware-card:hover {
-      transform: translateY(-15px) scale(1.02);
-      border-color: #ff6b00;
-      box-shadow: 0 20px 60px rgba(255, 107, 0, 0.4);
-    }
-
-    .hardware-icon {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      filter: drop-shadow(0 0 15px rgba(255, 107, 0, 0.6));
-    }
-
-    .hardware-title {
-      font-size: 1.3rem;
-      color: #ff6b00;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* ========== FOOTER ========== */
-    #footer {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
-      border-top: 2px solid rgba(255, 107, 0, 0.3);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    #footer h2 {
-      color: #ff6b00;
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 2rem;
-    }
-
-    #footer .contact a {
-      color: #ff8c00;
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #footer .contact a:hover {
-      color: #ff6b00;
-      text-shadow: 0 0 20px rgba(255, 107, 0, 0.8);
-    }
-
-    #footer .copyright {
-      text-align: center;
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 107, 0, 0.3);
-      color: #888;
-    }
-
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 768px) {
-      #header { padding: 0 1.5rem; }
-      .hero-title { font-size: 3rem; }
-      .hero-crown { font-size: 4rem; }
-      .section-title { font-size: 2.5rem; }
-      .hardware-grid { grid-template-columns: 1fr; }
-      .project-section { padding: 4rem 1.5rem; }
-    }
-  </style>
-</head>
-
-<body class="is-preload">
-
-  <!-- Speed Lines Background -->
-  <div class="speed-lines" id="speedLines"></div>
-  
-  <!-- Circuit Pattern Background -->
-  <div class="circuit-bg"></div>
-
-  <div id="page-wrapper">
-
-    <!-- Header -->
-    <header id="header">
-      <h1><a href="../projects.html">Projects</a></h1>
-      <nav><a href="#menu">Menu</a></nav>
-    </header>
-
-    <!-- Menu -->
-    <nav id="menu">
-      <div class="inner">
-        <h2>Menu</h2>
-        <ul class="links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../bio.html">Bio</a></li>
-          <li><a href="../projects.html">Projects</a></li>
-          <li><a href="../experience.html">Experience</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
-        <a href="#" class="close">Close</a>
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="hero-crown">👑</div>
-        <h1 class="hero-title">Boe-Bot King</h1>
-        <p class="hero-subtitle">King of the Line</p>
-        <p class="hero-description">
-          An autonomous line-following robot mastering reactive control, 
-          real-time decision making, and precision navigation through sensor-based intelligence
-        </p>
-      </div>
-    </section>
-
-    <!-- Main Content -->
-    <div id="main-content">
-
-      <!-- Overview -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">01</span>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boe-Bot King · Line following | Mouhameth Ba</title>
+<meta name="description" content="Two QTI sensors read the line while contact whiskers detect collisions. The control logic decides when to steer, advance or recover.">
+<link rel="canonical" href="https://mouhamethba.com/projects/kingbot.html">
+<meta property="og:title" content="Boe-Bot King · Line following | Mouhameth Ba">
+<meta property="og:image" content="https://mouhamethba.com/images/boeBotKing/IMG_6924.PNG">
+<meta property="og:description" content="Two QTI sensors read the line while contact whiskers detect collisions. The control logic decides when to steer, advance or recover.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#eac16e;--cream:#fff4d8;--line:#456453;--panel:#10352b}
+body{margin:0;background:#07241e;color:#dce7d5;font:1.04rem/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--gold);text-underline-offset:.26em}
+a:hover{color:white}
+:focus-visible{outline:3px solid #94e0bc;outline-offset:4px}
+.casebar,.casefoot,.study{width:min(76rem,92%);margin:auto}
+.casebar,.casefoot,.casebar nav,.caseactions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.casebar,.casefoot{padding:1.4rem 0}
+.casebar{border-bottom:1px solid var(--line)}
+.casebar a,.casefoot a{text-decoration:none;font-weight:650}
+.casebar a{color:var(--cream)}
+.casebar nav{font-size:.95rem;gap:clamp(.65rem,2vw,2rem)}
+.casebar a:hover,.casebar [aria-current]{color:var(--gold);text-decoration:underline}
+.casebar>a{font-size:1.25rem;letter-spacing:-.04em}
+.casebar>a:before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.65em;border:2px solid var(--gold);transform:rotate(45deg)}
+.casefoot{border-top:1px solid var(--line);padding-block:3rem}
+.casefoot span{color:var(--cream)}
+.skipcase{position:absolute;top:-10rem;background:#07241e;padding:1rem;z-index:9}
+.skipcase:focus{top:0}
+.study .lead{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(2rem,6vw,6rem) 0;background:radial-gradient(ellipse at 78% 45%,#21533d,transparent 56%)}
+.study h1,.study h2,.study h3{color:var(--cream);line-height:1.1;letter-spacing:-.04em;text-wrap:balance;margin:.45em 0}
+.study h1{font-size:clamp(2.5rem,5.8vw,5.4rem)}
+.study h1 span{color:var(--gold);display:block}
+.study h2{font-size:clamp(1.9rem,3.6vw,3.3rem)}
+.study h3{font-size:1.45rem;margin-top:1.5em}
+.kicker,.chapter:before,.tlp,.timeline-phase,.lead figcaption{font:700 .8rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--gold)}
+.study .lead p{font-size:1.14rem;max-width:51ch}
+.study figure{margin:0}
+.study img,.study video{display:block;max-width:100%;max-height:36rem;object-fit:contain;border-radius:1rem;margin:1.2rem auto}
+.study .lead :is(video,img){background:#051c17;width:100%;height:clamp(19rem,34vw,29rem);margin:0 0 .8rem;border:1px solid var(--line)}
+.study .lead .cover{object-fit:cover}
+.caseactions{justify-content:flex-start;margin-top:2rem}
+.action,.study summary{cursor:pointer;font-weight:700}
+.action{display:inline-block;color:#07241e;background:var(--gold);padding:.75rem 1.3rem;text-decoration:none;border-radius:2rem}
+.action:hover{color:#07241e;background:var(--cream)}
+.study .contents{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:1.2rem 0;font-size:.92rem}
+.study .contents a{text-decoration:none;color:var(--cream)}
+.study .contents a:hover{color:var(--gold);text-decoration:underline}
+.study{counter-reset:chap}
+.chapter{counter-increment:chap;border-top:1px solid var(--line);padding:clamp(2rem,5vw,4rem) 0;scroll-margin-top:1rem}
+.chapter:before{content:"/ " counter(chap,decimal-leading-zero)}
+.study p,.study li{max-width:82ch}
+.study strong,.study summary,.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{color:var(--gold)}
+.study li{margin-bottom:.8rem}
+.feature-grid,.hardware-grid,.tech-stack,.modgrid,.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem}
+.feature-block,.hardware-card,.tech-card,.modcard,.mbox,.study details,.study .calc,.pnode,.result-card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2vw,1.7rem);margin-block:.55rem;min-width:0}
+.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{display:block;font-size:1.2rem;font-weight:bold}
+.study .mval{font-size:2rem}
+.tli,.timeline-item,.challenge-item,.lesson{border-left:2px solid var(--gold);padding:.5rem 1.3rem;margin:1.5rem 0}
+.study pre,.study .terminal-body,.scrollbox{overflow:auto;max-width:100%;background:#041b16;border-radius:.75rem;margin:1rem 0}
+.study pre,.study .terminal-body{padding:1rem;font: .92rem/1.65 monospace}
+.study table{border-collapse:collapse;width:100%;min-width:32rem}
+.study th,.study td{text-align:left;padding:.95rem;border-bottom:1px solid var(--line)}
+.study th{background:var(--panel);color:var(--gold)}
+.study iframe{width:100%;height:65vh;border:none}
+.calc input{display:block;width:100%;accent-color:var(--gold);margin:1.5rem 0}
+.calc output{color:var(--gold);font-size:1.4rem}
+.parr{transform:rotate(90deg);width:1rem;margin:auto}
+@media(max-width:760px){.study .lead{grid-template-columns:1fr;gap:2rem}.casebar nav{width:100%;justify-content:space-between;font-size:clamp(.75rem,3.4vw,.94rem);gap:.25rem}.study .lead :is(video,img){height:auto;max-height:24rem}.casefoot{align-items:start;flex-direction:column}.study ul{padding-left:1.25rem}}
+</style></head>
+<body>
+<a class="skipcase" href="#main">Skip to case study</a>
+<div role="banner" class="casebar"><a href="../index.html">Mouhameth Ba</a><nav aria-label="Portfolio"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../projects.html" aria-current="true">Projects</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a></nav></div>
+<main id="main" class="study">
+<div class="lead">
+<div><a class="kicker" href="../projects.html">Projects</a> / <span class="kicker">Reactive robotics</span>
+<h1>Boe-Bot King <span>Line following</span></h1>
+<p>Two QTI sensors read the line while contact whiskers detect collisions. The control logic decides when to steer, advance or recover.</p>
+<div class="caseactions"><a class="action" href="#part-10">Watch the demo ↓</a><a href="#part-1">Explore the design</a></div></div>
+<figure><img fetchpriority="high" src="../images/boeBotKing/IMG_6924.PNG" alt="Boe-Bot King prototype" class=""><figcaption>Fig. 01 / Boe-Bot King prototype</figcaption></figure>
+</div>
+<nav class="contents" aria-label="Case study sections"><a href="#part-1">Project Overview</a>
+<a href="#part-2">Mission Objective</a>
+<a href="#part-3">Hardware selection</a>
+<a href="#part-4">Behavior Decision Mapping</a>
+<a href="#part-5">Control Architecture</a>
+<a href="#part-6">Software Design</a>
+<a href="#part-7">Testing & Performance</a>
+<a href="#part-8">Engineering Challenges</a>
+<a href="#part-9">Lessons Learned</a>
+<a href="#part-10">Documentation</a>
+<a href="#part-11">Conclusion</a></nav>
+<section class="chapter" id="part-1"><div class="section-header">
+          
           <h2 class="section-title">Project Overview</h2>
-          <p class="section-subtitle">Reactive Autonomy in Action</p>
+          
         </div>
 
         <div class="content-card">
@@ -756,15 +111,11 @@
             behind many real-world autonomous systems. Simple doesn't mean simplistic; it means intentionally designed 
             for robustness and clarity.
           </p>
-        </div>
-      </section>
-
-      <!-- Objective -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">02</span>
+        </div></section>
+<section class="chapter" id="part-2"><div class="section-header">
+          
           <h2 class="section-title">Mission Objective</h2>
-          <p class="section-subtitle">The Challenge</p>
+          
         </div>
 
         <div class="content-card">
@@ -778,72 +129,64 @@
             the same behavior under the same conditions? In autonomous systems, predictability is often more valuable 
             than complexity.
           </p>
-        </div>
-      </section>
-
-      <!-- Hardware Configuration -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">03</span>
-          <h2 class="section-title">Hardware Arsenal</h2>
-          <p class="section-subtitle">The Robot's Toolkit</p>
+        </div></section>
+<section class="chapter" id="part-3"><div class="section-header">
+          
+          <h2 class="section-title">Hardware selection</h2>
+          
         </div>
 
         <div class="hardware-grid">
           <div class="hardware-card">
-            <span class="hardware-icon">🤖</span>
+            
             <h3 class="hardware-title">Boe-Bot Chassis</h3>
-            <p style="color: #aaa;">Mobile platform with differential drive system</p>
+            <p>Mobile platform with differential drive system</p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">👁️</span>
+            
             <h3 class="hardware-title">Dual QTI Sensors</h3>
-            <p style="color: #aaa;">Infrared reflectance sensors for line detection</p>
+            <p>Infrared reflectance sensors for line detection</p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">📡</span>
+            
             <h3 class="hardware-title">Whisker Sensors</h3>
-            <p style="color: #aaa;">Contact-based collision detection system</p>
+            <p>Contact-based collision detection system</p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">🔊</span>
+            
             <h3 class="hardware-title">Feedback Systems</h3>
-            <p style="color: #aaa;">Piezoelectric speaker and status LEDs</p>
+            <p>Piezoelectric speaker and status LEDs</p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">🧠</span>
+            
             <h3 class="hardware-title">BASIC Stamp</h3>
-            <p style="color: #aaa;">Onboard microcontroller for autonomous operation</p>
+            <p>Onboard microcontroller for autonomous operation</p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">📟</span>
+            
             <h3 class="hardware-title">LCD Display</h3>
-            <p style="color: #aaa;">Real-time debugging and status feedback</p>
+            <p>Real-time debugging and status feedback</p>
           </div>
-        </div>
-      </section>
-
-      <!-- Decision Logic -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">04</span>
+        </div></section>
+<section class="chapter" id="part-4"><div class="section-header">
+          
           <h2 class="section-title">Behavior Decision Mapping</h2>
-          <p class="section-subtitle">Sensor-to-Action Strategy</p>
+          
         </div>
 
         <div class="decision-section">
-          <p style="color: #ccc; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; position: relative; z-index: 1;">
+          <p>
             Instead of using a complex state machine, Boe-Bot King relies on a <strong>direct sensor-to-action mapping strategy</strong>. 
             Each motion decision is selected based on the real-time state of the QTI and whisker sensors, 
             resulting in fast, predictable behavior and easier debugging during hardware testing.
           </p>
 
-          <table class="decision-table">
+          <div class="scrollbox" tabindex="0" role="region" aria-label="Behavior Decision Mapping table"><table class="decision-table">
             <thead>
               <tr>
                 <th>Left QTI</th>
@@ -884,21 +227,17 @@
                 <td>360° Recovery Turn</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
 
           <p class="decision-note">
             This rule-based mapping avoids complex state machines and simplifies debugging 
             during iterative hardware testing. Each behavior is deterministic and traceable.
           </p>
-        </div>
-      </section>
-
-      <!-- Control Logic & Subsumption -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">05</span>
+        </div></section>
+<section class="chapter" id="part-5"><div class="section-header">
+          
           <h2 class="section-title">Control Architecture</h2>
-          <p class="section-subtitle">Subsumption-Based Behavior</p>
+          
         </div>
 
         <div class="content-card">
@@ -916,24 +255,19 @@
             <li><strong>360° Turn:</strong> Triggered by whisker collision</li>
           </ul>
 
-          <p style="margin-top: 2rem;">
+          <p>
             Rather than using a complex state machine, this project adopts a <strong>subsumption architecture</strong> 
             to prioritize responsiveness and fault tolerance. Each behavior layer operates independently, 
             allowing the robot to react instantly to critical events without waiting for centralized logic.
           </p>
 
-          <button id="open-boebot-chart" class="cyber-button">
-            View Subsumption Architecture Diagram
-          </button>
+          
         </div>
-      </section>
-
-      <!-- Software Architecture -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">06</span>
+      <details><summary>View control flowchart</summary><a href="boebot-chart.html">Open full diagram</a><iframe loading="lazy" title="Control flowchart" src="boebot-chart.html"></iframe></details></section>
+<section class="chapter" id="part-6"><div class="section-header">
+          
           <h2 class="section-title">Software Design</h2>
-          <p class="section-subtitle">Modular & Maintainable</p>
+          
         </div>
 
         <div class="content-card">
@@ -952,16 +286,12 @@
         </div>
 
         <div class="code-showcase">
-          <img src="../images/boeBotKing/LCDSnippy.png" alt="LCD Program Code Snippet" />
-        </div>
-      </section>
-
-      <!-- Testing & Performance -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">07</span>
-          <h2 class="section-title">Testing & Performance</h2>
-          <p class="section-subtitle">Real-World Results</p>
+          <img src="../images/boeBotKing/LCDSnippy.png" alt="LCD Program Code Snippet" loading="lazy">
+        </div></section>
+<section class="chapter" id="part-7"><div class="section-header">
+          
+          <h2 class="section-title">Testing &amp; Performance</h2>
+          
         </div>
 
         <div class="content-card">
@@ -973,57 +303,49 @@
             What looked simple in theory required careful physical tuning in practice—a reminder that 
             autonomous systems live or die by their hardware implementation, not just their code.
           </p>
-        </div>
-      </section>
-
-      <!-- Challenges -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">08</span>
+        </div></section>
+<section class="chapter" id="part-8"><div class="section-header">
+          
           <h2 class="section-title">Engineering Challenges</h2>
-          <p class="section-subtitle">Problems & Solutions</p>
+          
         </div>
 
         <div class="hardware-grid">
           <div class="hardware-card">
-            <span class="hardware-icon">⚠️</span>
+            
             <h3 class="hardware-title">Sensor Inconsistency</h3>
-            <p style="color: #aaa; line-height: 1.7;">
+            <p>
               Inconsistent QTI sensor readings → sensor height adjusted using washers and alignment was carefully tuned
             </p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">🔄</span>
+            
             <h3 class="hardware-title">Over-Rotation</h3>
-            <p style="color: #aaa; line-height: 1.7;">
+            <p>
               Over-rotation during turns → calibrated pulse counters and optimized timing sequences
             </p>
           </div>
 
           <div class="hardware-card">
-            <span class="hardware-icon">🐛</span>
+            
             <h3 class="hardware-title">Logic Errors</h3>
-            <p style="color: #aaa; line-height: 1.7;">
+            <p>
               Software logic errors → resolved through on-hardware debugging and iterative testing
             </p>
           </div>
         </div>
 
-        <div class="content-card" style="margin-top: 3rem;">
+        <div class="content-card">
           <p>
             These challenges highlighted how <strong>small physical changes can have large impacts on autonomous behavior</strong>. 
             A few millimeters of sensor height adjustment made the difference between reliable detection and complete failure.
           </p>
-        </div>
-      </section>
-
-      <!-- Lessons Learned -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">09</span>
+        </div></section>
+<section class="chapter" id="part-9"><div class="section-header">
+          
           <h2 class="section-title">Lessons Learned</h2>
-          <p class="section-subtitle">Takeaways That Shaped Future Work</p>
+          
         </div>
 
         <div class="content-card">
@@ -1040,37 +362,29 @@
             These lessons carried directly into later projects like <strong>AfroBoat and AFROBOT</strong>, 
             where subsumption architectures and sensor reliability became foundational design principles.
           </p>
-        </div>
-      </section>
-
-      <!-- Media & Code -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">10</span>
+        </div></section>
+<section class="chapter" id="part-10"><div class="section-header">
+          
           <h2 class="section-title">Documentation</h2>
-          <p class="section-subtitle">Code & Demonstration</p>
+          
         </div>
 
-        <h3 style="color: #ff8c00; font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">Code Implementation</h3>
+        <h3>Code Implementation</h3>
         <div class="code-showcase">
-          <img src="../images/boeBotKing/code snippy.png" alt="Main Control Code Snippet" />
+          <img src="../images/boeBotKing/code snippy.png" alt="Main Control Code Snippet" loading="lazy">
         </div>
 
-        <h3 style="color: #ff8c00; font-size: 1.5rem; margin: 4rem 0 1.5rem; text-align: center;">Live Demonstration</h3>
+        <h3>Live Demonstration</h3>
         <div class="video-showcase">
-          <video controls muted playsinline>
-            <source src="../videos/BoeBotDemo.mp4" type="video/mp4" />
+          <video controls="" muted="" playsinline="" preload="none">
+            <source src="../videos/BoeBotDemo.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
-        </div>
-      </section>
-
-      <!-- Conclusion -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">11</span>
+        </div></section>
+<section class="chapter" id="part-11"><div class="section-header">
+          
           <h2 class="section-title">Conclusion</h2>
-          <p class="section-subtitle">Foundation for Future Work</p>
+          
         </div>
 
         <div class="content-card">
@@ -1084,107 +398,7 @@
             This wasn't just a class project. It was the beginning of understanding how to build systems that 
             <strong>respond intelligently to the real world</strong>, not just theoretical scenarios.
           </p>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- Modal -->
-    <div id="boebot-chart-modal" class="chart-modal hidden">
-      <div class="chart-container">
-        <button id="close-boebot-chart" class="close-btn">✕</button>
-        <iframe src="boebot-chart.html" title="Boe-Bot King Subsumption Architecture" frameborder="0" loading="lazy"></iframe>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <section id="footer">
-      <div class="inner">
-        <h2 class="major">Get in touch</h2>
-        <ul class="contact">
-          <li class="icon solid fa-envelope">
-            <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-          </li>
-          <li class="icon brands fa-linkedin">
-            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">LinkedIn</a>
-          </li>
-        </ul>
-        <ul class="copyright">
-          <li>&copy; Mouhameth Ba. All rights reserved.</li>
-          <li>Dina metti, waaye dinagnu am ndam</li>
-        </ul>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Scripts -->
-  <script src="../assets/js/jquery.min.js"></script>
-  <script src="../assets/js/browser.min.js"></script>
-  <script src="../assets/js/breakpoints.min.js"></script>
-  <script src="../assets/js/util.js"></script>
-  <script src="../assets/js/main.js"></script>
-
-  <script>
-    // Create speed lines
-    function createSpeedLines() {
-      const container = document.getElementById('speedLines');
-      for (let i = 0; i < 15; i++) {
-        const line = document.createElement('div');
-        line.className = 'speed-line';
-        line.style.top = Math.random() * 100 + '%';
-        line.style.width = (100 + Math.random() * 300) + 'px';
-        line.style.animationDelay = Math.random() * 3 + 's';
-        line.style.animationDuration = (2 + Math.random() * 2) + 's';
-        container.appendChild(line);
-      }
-    }
-
-    // Modal controls
-    const openBB = document.getElementById('open-boebot-chart');
-    const closeBB = document.getElementById('close-boebot-chart');
-    const modalBB = document.getElementById('boebot-chart-modal');
-
-    if (openBB && closeBB && modalBB) {
-      openBB.addEventListener('click', () => {
-        modalBB.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      });
-
-      closeBB.addEventListener('click', () => {
-        modalBB.classList.add('hidden');
-        document.body.style.overflow = '';
-      });
-    }
-
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.project-section').forEach(section => {
-      observer.observe(section);
-    });
-
-    // Header scroll effect
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-
-    // Initialize
-    document.addEventListener('DOMContentLoaded', () => {
-      createSpeedLines();
-    });
-  </script>
-
-</body>
-</html>
+        </div></section>
+</main>
+<div role="contentinfo" class="casefoot"><a href="../projects.html">← All projects</a><span lang="wo">Dina metti, waaye dinagnu ci Geneu</span><a href="../contact.html#quick-message">Contact Mouhameth</a><a href="PersonalWebsiteProject.html">Next project · Engineering →</a></div>
+</body></html>

@@ -1,645 +1,100 @@
-<!DOCTYPE HTML>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-
-  <title>Ashton The Turtleduck | Mouhameth Ba</title>
-  <meta name="description" content="From Senegal to industrial robotics in the US. My journey in mechatronics engineering, automation systems, and hands-on problem solving.">
-
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
-  <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://mouhamethba.com">
-  <meta property="og:type" content="website">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://mouhamethba.com/images/gradmouhametba.jpg">
-
-  <link rel="stylesheet" href="../assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-
-  <!-- FIX 1: Custom menu system + turtleduck ocean-blue accent -->
-  <link rel="stylesheet" href="/assets/css/custom-menu.css" />
-  <style>:root { --cm-accent: #0096ff; --cm-accent2: #00c8ff; }</style>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #000;
-      overflow-x: hidden;
-    }
-
-    /* ========== HEADER ========== */
-    #header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 80px;
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.1) 0%, rgba(0, 200, 255, 0.05) 100%);
-      backdrop-filter: blur(20px);
-      border-bottom: 2px solid rgba(0, 150, 255, 0.3);
-      /* FIX 2: raised to sit above the page wrapper but below our menu panel (z 20001) */
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 3rem;
-      transition: all 0.3s ease;
-    }
-
-    #header.scrolled {
-      height: 60px;
-      background: rgba(0, 0, 0, 0.95);
-      box-shadow: 0 10px 40px rgba(0, 150, 255, 0.3);
-    }
-
-    #header h1 {
-      margin: 0;
-    }
-
-    #header h1 a {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #0096ff 0%, #00c8ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header h1 a:hover {
-      filter: drop-shadow(0 0 20px rgba(0, 150, 255, 0.8));
-    }
-
-    /* FIX 3: scope nav styles to <a> only — leaves the cm-trigger <button> unstyled
-       so the custom-menu.css can own it cleanly */
-    #header nav a {
-      color: #0096ff;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      padding: 0.8rem 2rem;
-      border: 2px solid rgba(0, 150, 255, 0.3);
-      border-radius: 50px;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header nav a:hover {
-      background: linear-gradient(135deg, #0096ff 0%, #00c8ff 100%);
-      color: #000;
-      border-color: transparent;
-      box-shadow: 0 5px 20px rgba(0, 150, 255, 0.5);
-    }
-
-    /* ========== WATER RIPPLE BACKGROUND ========== */
-    .water-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 30% 50%, rgba(0, 150, 255, 0.05) 0%, transparent 50%),
-                  radial-gradient(circle at 70% 80%, rgba(0, 200, 255, 0.05) 0%, transparent 50%);
-      animation: waterMove 20s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes waterMove {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(20px, -20px) scale(1.05); }
-    }
-
-    /* ========== FLOATING BUBBLES ========== */
-    .bubbles-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .bubble {
-      position: absolute;
-      bottom: -100px;
-      width: 40px;
-      height: 40px;
-      background: radial-gradient(circle at 30% 30%, rgba(0, 200, 255, 0.3), rgba(0, 150, 255, 0.1));
-      border-radius: 50%;
-      animation: bubbleFloat 15s infinite ease-in;
-      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2),
-                  0 0 30px rgba(0, 150, 255, 0.3);
-    }
-
-    @keyframes bubbleFloat {
-      0% {
-        bottom: -100px;
-        opacity: 0;
-        transform: translateX(0) scale(0.5);
-      }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% {
-        bottom: 110%;
-        opacity: 0;
-        transform: translateX(var(--drift)) scale(1.2);
-      }
-    }
-
-    /* ========== HERO SECTION ========== */
-    .hero-section {
-      position: relative;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-top: 80px;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
-      z-index: 2;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 2rem;
-      max-width: 1200px;
-    }
-
-    .hero-emoji {
-      font-size: 8rem;
-      margin-bottom: 2rem;
-      animation: float 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 40px rgba(0, 150, 255, 0.6));
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(5deg); }
-    }
-
-    .hero-title {
-      font-size: 6rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #0096ff 0%, #00c8ff 50%, #0096ff 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 3s linear infinite;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 40px rgba(0, 150, 255, 0.8));
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .hero-subtitle {
-      font-size: 1.8rem;
-      color: #00c8ff;
-      font-weight: 300;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.5s forwards;
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-description {
-      font-size: 1.3rem;
-      color: #ccc;
-      max-width: 800px;
-      margin: 0 auto 3rem;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeInUp 1s ease 1s forwards;
-    }
-
-    /* ========== MAIN CONTENT ========== */
-    #main-content {
-      position: relative;
-      background: linear-gradient(180deg, #000 0%, #0a0a0a 50%, #000 100%);
-      z-index: 2;
-      padding-top: 0;
-    }
-
-    .project-section {
-      padding: 8rem 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      position: relative;
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .project-section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 5rem;
-      position: relative;
-    }
-
-    .section-number {
-      font-size: 8rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.1) 0%, rgba(0, 200, 255, 0.05) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      position: absolute;
-      top: -2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: -1;
-    }
-
-    .section-title {
-      font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #0096ff 0%, #00c8ff 50%, #0096ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .section-subtitle {
-      font-size: 1.2rem;
-      color: #888;
-      text-transform: uppercase;
-      letter-spacing: 0.3em;
-    }
-
-    /* ========== CONTENT CARDS ========== */
-    .content-card {
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.08) 0%, rgba(0, 200, 255, 0.04) 100%);
-      padding: 4rem;
-      border-radius: 30px;
-      border: 2px solid rgba(0, 150, 255, 0.3);
-      position: relative;
-      overflow: hidden;
-      margin: 3rem 0;
-      transition: all 0.5s ease;
-    }
-
-    .content-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(0, 150, 255, 0.1) 0%, transparent 70%);
-      animation: rotate 30s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes rotate {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .content-card:hover {
-      border-color: #0096ff;
-      box-shadow: 0 20px 60px rgba(0, 150, 255, 0.4);
-      transform: translateY(-10px);
-    }
-
-    .content-card p {
-      font-size: 1.2rem;
-      line-height: 2;
-      color: #ccc;
-      margin-bottom: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .content-card p:last-child { margin-bottom: 0; }
-    .content-card strong { color: #00c8ff; }
-
-    /* ========== FEATURE BLOCKS ========== */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2.5rem;
-      margin: 4rem 0;
-    }
-
-    .feature-block {
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.1) 0%, rgba(0, 200, 255, 0.05) 100%);
-      padding: 3rem;
-      border-radius: 25px;
-      border: 2px solid rgba(0, 150, 255, 0.3);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .feature-block::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(0, 150, 255, 0.2), transparent);
-      transition: left 0.6s ease;
-      pointer-events: none;
-    }
-
-    .feature-block:hover::before { left: 100%; }
-    .feature-block:hover {
-      transform: translateY(-15px) scale(1.02);
-      border-color: #0096ff;
-      box-shadow: 0 20px 60px rgba(0, 150, 255, 0.4);
-    }
-
-    .feature-icon {
-      font-size: 4rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      filter: drop-shadow(0 0 20px rgba(0, 150, 255, 0.6));
-    }
-
-    .feature-title {
-      font-size: 1.8rem;
-      color: #0096ff;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .feature-description {
-      color: #aaa;
-      line-height: 1.8;
-      font-size: 1.1rem;
-    }
-
-    /* ========== TABLE STYLING ========== */
-    .experiment-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 3rem 0;
-      background: rgba(0, 150, 255, 0.05);
-      border-radius: 15px;
-      overflow: hidden;
-      border: 2px solid rgba(0, 150, 255, 0.3);
-    }
-
-    .experiment-table thead {
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.2) 0%, rgba(0, 200, 255, 0.1) 100%);
-    }
-
-    .experiment-table th,
-    .experiment-table td {
-      padding: 1.5rem;
-      text-align: left;
-      border-bottom: 1px solid rgba(0, 150, 255, 0.2);
-    }
-
-    .experiment-table th {
-      color: #00c8ff;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 1rem;
-    }
-
-    .experiment-table td {
-      color: #ccc;
-      font-size: 1.1rem;
-    }
-
-    .experiment-table tbody tr:hover {
-      background: rgba(0, 150, 255, 0.1);
-    }
-
-    /* ========== CHALLENGE CARDS ========== */
-    .challenge-list {
-      list-style: none;
-      padding: 0;
-      margin: 3rem 0;
-    }
-
-    .challenge-item {
-      background: linear-gradient(135deg, rgba(255, 150, 0, 0.1) 0%, rgba(255, 100, 0, 0.05) 100%);
-      padding: 2rem 2rem 2rem 4rem;
-      margin: 1.5rem 0;
-      border-radius: 15px;
-      border-left: 5px solid #ff9600;
-      position: relative;
-      transition: all 0.3s ease;
-      color: #ccc;
-      font-size: 1.1rem;
-      line-height: 1.7;
-    }
-
-    .challenge-item::before {
-      content: '⚠️';
-      position: absolute;
-      left: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1.5rem;
-    }
-
-    .challenge-item:hover {
-      transform: translateX(10px);
-      box-shadow: 0 10px 30px rgba(255, 150, 0, 0.3);
-    }
-
-    /* ========== IMAGE GALLERY ========== */
-    .image-placeholder {
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.1) 0%, rgba(0, 200, 255, 0.05) 100%);
-      border: 3px dashed rgba(0, 150, 255, 0.3);
-      border-radius: 20px;
-      padding: 4rem;
-      text-align: center;
-      margin: 3rem 0;
-      color: #0096ff;
-      font-size: 1.3rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .image-placeholder:hover {
-      border-color: #0096ff;
-      box-shadow: 0 10px 30px rgba(0, 150, 255, 0.3);
-    }
-
-    /* ========== FOOTER ========== */
-    #footer {
-      background: linear-gradient(135deg, rgba(0, 150, 255, 0.1) 0%, rgba(0, 200, 255, 0.05) 100%);
-      border-top: 2px solid rgba(0, 150, 255, 0.3);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    #footer .inner {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    #footer h2 {
-      color: #0096ff;
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 2rem;
-    }
-
-    #footer .contact {
-      list-style: none;
-      padding: 0;
-      margin: 2rem 0;
-    }
-
-    #footer .contact li { padding: 1rem 0; }
-
-    #footer .contact a {
-      color: #00c8ff;
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #footer .contact a:hover {
-      color: #0096ff;
-      text-shadow: 0 0 20px rgba(0, 150, 255, 0.8);
-    }
-
-    #footer .copyright {
-      text-align: center;
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(0, 150, 255, 0.3);
-      color: #888;
-    }
-
-    #footer .copyright li {
-      display: inline-block;
-      margin: 0 1rem;
-      font-size: 0.9rem;
-    }
-
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 768px) {
-      #header { padding: 0 1.5rem; }
-      .hero-title { font-size: 3rem; }
-      .hero-emoji { font-size: 4rem; }
-      .section-title { font-size: 2.5rem; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .project-section { padding: 4rem 1.5rem; }
-    }
-  </style>
-</head>
-
-<body class="is-preload">
-
-  <!-- Water Background -->
-  <div class="water-bg"></div>
-
-  <!-- Bubbles -->
-  <div class="bubbles-container" id="bubbles"></div>
-
-  <div id="page-wrapper">
-
-     <!-- Header -->
-  <header id="header">
-    <h1><a href="../projects.html">PROJECTS</a></h1>
-    <nav>
-      <a href="#menu">Menu</a>
-    </nav>
-  </header>
-
-  <!-- Menu -->
-  <nav id="menu">
-    <div class="inner">
-      <h2>Menu</h2>
-      <ul class="links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="bio.html">Bio</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <a href="#" class="close">Close</a>
-    </div>
-  </nav>
-
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="hero-emoji">🦆</div>
-        <h1 class="hero-title">Turtleduck</h1>
-        <p class="hero-subtitle">Ashton's Journey</p>
-        <p class="hero-description">
-          An electromechanical adventure exploring conductivity, buoyancy,
-          and the beautiful chaos of real-world engineering
-        </p>
-      </div>
-    </section>
-
-    <!-- Main Content -->
-    <div id="main-content">
-
-      <!-- Overview Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">01</span>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turtleduck · Water circuit | Mouhameth Ba</title>
+<meta name="description" content="Can ionized water close a circuit and run a motor? Testing Ashton the Turtleduck brought conductivity, buoyancy and mechanical load into the same experiment.">
+<link rel="canonical" href="https://mouhamethba.com/projects/turtleduck.html">
+<meta property="og:title" content="Turtleduck · Water circuit | Mouhameth Ba">
+<meta property="og:image" content="https://mouhamethba.com/images/turtle%203D%20pic.png">
+<meta property="og:description" content="Can ionized water close a circuit and run a motor? Testing Ashton the Turtleduck brought conductivity, buoyancy and mechanical load into the same experiment.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#eac16e;--cream:#fff4d8;--line:#456453;--panel:#10352b}
+body{margin:0;background:#07241e;color:#dce7d5;font:1.04rem/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--gold);text-underline-offset:.26em}
+a:hover{color:white}
+:focus-visible{outline:3px solid #94e0bc;outline-offset:4px}
+.casebar,.casefoot,.study{width:min(76rem,92%);margin:auto}
+.casebar,.casefoot,.casebar nav,.caseactions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.casebar,.casefoot{padding:1.4rem 0}
+.casebar{border-bottom:1px solid var(--line)}
+.casebar a,.casefoot a{text-decoration:none;font-weight:650}
+.casebar a{color:var(--cream)}
+.casebar nav{font-size:.95rem;gap:clamp(.65rem,2vw,2rem)}
+.casebar a:hover,.casebar [aria-current]{color:var(--gold);text-decoration:underline}
+.casebar>a{font-size:1.25rem;letter-spacing:-.04em}
+.casebar>a:before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.65em;border:2px solid var(--gold);transform:rotate(45deg)}
+.casefoot{border-top:1px solid var(--line);padding-block:3rem}
+.casefoot span{color:var(--cream)}
+.skipcase{position:absolute;top:-10rem;background:#07241e;padding:1rem;z-index:9}
+.skipcase:focus{top:0}
+.study .lead{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(2rem,6vw,6rem) 0;background:radial-gradient(ellipse at 78% 45%,#21533d,transparent 56%)}
+.study h1,.study h2,.study h3{color:var(--cream);line-height:1.1;letter-spacing:-.04em;text-wrap:balance;margin:.45em 0}
+.study h1{font-size:clamp(2.5rem,5.8vw,5.4rem)}
+.study h1 span{color:var(--gold);display:block}
+.study h2{font-size:clamp(1.9rem,3.6vw,3.3rem)}
+.study h3{font-size:1.45rem;margin-top:1.5em}
+.kicker,.chapter:before,.tlp,.timeline-phase,.lead figcaption{font:700 .8rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--gold)}
+.study .lead p{font-size:1.14rem;max-width:51ch}
+.study figure{margin:0}
+.study img,.study video{display:block;max-width:100%;max-height:36rem;object-fit:contain;border-radius:1rem;margin:1.2rem auto}
+.study .lead :is(video,img){background:#051c17;width:100%;height:clamp(19rem,34vw,29rem);margin:0 0 .8rem;border:1px solid var(--line)}
+.study .lead .cover{object-fit:cover}
+.caseactions{justify-content:flex-start;margin-top:2rem}
+.action,.study summary{cursor:pointer;font-weight:700}
+.action{display:inline-block;color:#07241e;background:var(--gold);padding:.75rem 1.3rem;text-decoration:none;border-radius:2rem}
+.action:hover{color:#07241e;background:var(--cream)}
+.study .contents{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:1.2rem 0;font-size:.92rem}
+.study .contents a{text-decoration:none;color:var(--cream)}
+.study .contents a:hover{color:var(--gold);text-decoration:underline}
+.study{counter-reset:chap}
+.chapter{counter-increment:chap;border-top:1px solid var(--line);padding:clamp(2rem,5vw,4rem) 0;scroll-margin-top:1rem}
+.chapter:before{content:"/ " counter(chap,decimal-leading-zero)}
+.study p,.study li{max-width:82ch}
+.study strong,.study summary,.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{color:var(--gold)}
+.study li{margin-bottom:.8rem}
+.feature-grid,.hardware-grid,.tech-stack,.modgrid,.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem}
+.feature-block,.hardware-card,.tech-card,.modcard,.mbox,.study details,.study .calc,.pnode,.result-card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2vw,1.7rem);margin-block:.55rem;min-width:0}
+.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{display:block;font-size:1.2rem;font-weight:bold}
+.study .mval{font-size:2rem}
+.tli,.timeline-item,.challenge-item,.lesson{border-left:2px solid var(--gold);padding:.5rem 1.3rem;margin:1.5rem 0}
+.study pre,.study .terminal-body,.scrollbox{overflow:auto;max-width:100%;background:#041b16;border-radius:.75rem;margin:1rem 0}
+.study pre,.study .terminal-body{padding:1rem;font: .92rem/1.65 monospace}
+.study table{border-collapse:collapse;width:100%;min-width:32rem}
+.study th,.study td{text-align:left;padding:.95rem;border-bottom:1px solid var(--line)}
+.study th{background:var(--panel);color:var(--gold)}
+.study iframe{width:100%;height:65vh;border:none}
+.calc input{display:block;width:100%;accent-color:var(--gold);margin:1.5rem 0}
+.calc output{color:var(--gold);font-size:1.4rem}
+.parr{transform:rotate(90deg);width:1rem;margin:auto}
+@media(max-width:760px){.study .lead{grid-template-columns:1fr;gap:2rem}.casebar nav{width:100%;justify-content:space-between;font-size:clamp(.75rem,3.4vw,.94rem);gap:.25rem}.study .lead :is(video,img){height:auto;max-height:24rem}.casefoot{align-items:start;flex-direction:column}.study ul{padding-left:1.25rem}}
+</style></head>
+<body>
+<a class="skipcase" href="#main">Skip to case study</a>
+<div role="banner" class="casebar"><a href="../index.html">Mouhameth Ba</a><nav aria-label="Portfolio"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../projects.html" aria-current="true">Projects</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a></nav></div>
+<main id="main" class="study">
+<div class="lead">
+<div><a class="kicker" href="../projects.html">Projects</a> / <span class="kicker">Electromechanical design</span>
+<h1>Turtleduck <span>Water circuit</span></h1>
+<p>Can ionized water close a circuit and run a motor? Testing Ashton the Turtleduck brought conductivity, buoyancy and mechanical load into the same experiment.</p>
+<div class="caseactions"><a class="action" href="#part-5">Test results ↓</a><a href="#part-1">Explore the design</a></div></div>
+<figure><img fetchpriority="high" src="../images/turtle%203D%20pic.png" alt="Turtleduck CAD model" class=""><figcaption>Fig. 01 / Turtleduck CAD model</figcaption></figure>
+</div>
+<nav class="contents" aria-label="Case study sections"><a href="#part-1">Project Overview</a>
+<a href="#part-2">Mission & Goals</a>
+<a href="#part-3">Mechanical & Electrical Design</a>
+<a href="#part-4">Circuit Logic & Theory</a>
+<a href="#part-5">Testing & Results</a>
+<a href="#part-6">Engineering Challenges</a>
+<a href="#part-7">Lessons Learned</a>
+<a href="#part-8">Future Improvements</a>
+<a href="#part-9">CAD model</a></nav>
+<section class="chapter" id="part-1"><div class="section-header">
+          
           <h2 class="section-title">Project Overview</h2>
-          <p class="section-subtitle">When Theory Meets Water</p>
+          
         </div>
 
         <div class="content-card">
@@ -653,20 +108,16 @@
             This project combines conductivity, buoyancy, waterproofing, and energy conversion into a single system
             that had to <strong>physically work</strong> — not just look correct in calculations.
           </p>
-        </div>
-      </section>
-
-      <!-- Objective Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">02</span>
-          <h2 class="section-title">Mission & Goals</h2>
-          <p class="section-subtitle">What We Set Out to Build</p>
+        </div></section>
+<section class="chapter" id="part-2"><div class="section-header">
+          
+          <h2 class="section-title">Mission &amp; Goals</h2>
+          
         </div>
 
         <div class="feature-grid">
           <div class="feature-block">
-            <span class="feature-icon">💡</span>
+            
             <h3 class="feature-title">Core Objective</h3>
             <p class="feature-description">
               Design and build a floating electromechanical device that activates when placed in ionized water,
@@ -675,7 +126,7 @@
           </div>
 
           <div class="feature-block">
-            <span class="feature-icon">📊</span>
+            
             <h3 class="feature-title">Performance Analysis</h3>
             <p class="feature-description">
               Measure electrical and mechanical performance, identify energy losses,
@@ -684,22 +135,18 @@
           </div>
 
           <div class="feature-block">
-            <span class="feature-icon">🔧</span>
+            
             <h3 class="feature-title">Engineering Reality</h3>
             <p class="feature-description">
               Beyond making the system function, learn how interdisciplinary challenges
               interact in ways that textbooks don't prepare you for.
             </p>
           </div>
-        </div>
-      </section>
-
-      <!-- Design Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">03</span>
-          <h2 class="section-title">Mechanical & Electrical Design</h2>
-          <p class="section-subtitle">Building a Floating System</p>
+        </div></section>
+<section class="chapter" id="part-3"><div class="section-header">
+          
+          <h2 class="section-title">Mechanical &amp; Electrical Design</h2>
+          
         </div>
 
         <div class="content-card">
@@ -713,19 +160,11 @@
             leading to unreliable electrical behavior. To solve this, the electrodes were redesigned using aluminum,
             which significantly reduced oxidation and improved consistency during testing.
           </p>
-        </div>
-
-        <div class="image-placeholder">
-          📸 Mechanical design images will be added here
-        </div>
-      </section>
-
-      <!-- Circuit Logic Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">04</span>
-          <h2 class="section-title">Circuit Logic & Theory</h2>
-          <p class="section-subtitle">Making Water Conductive</p>
+        </div></section>
+<section class="chapter" id="part-4"><div class="section-header">
+          
+          <h2 class="section-title">Circuit Logic &amp; Theory</h2>
+          
         </div>
 
         <div class="content-card">
@@ -738,19 +177,11 @@
             Small changes in salt concentration had noticeable effects on current flow and motor behavior,
             reinforcing the sensitivity of real electrical systems to environmental conditions.
           </p>
-        </div>
-
-        <div class="image-placeholder">
-          ⚡ Circuit diagram and schematic spot
-        </div>
-      </section>
-
-      <!-- Testing Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">05</span>
-          <h2 class="section-title">Testing & Results</h2>
-          <p class="section-subtitle">Measuring Real Performance</p>
+        </div></section>
+<section class="chapter" id="part-5"><div class="section-header">
+          
+          <h2 class="section-title">Testing &amp; Results</h2>
+          
         </div>
 
         <div class="content-card">
@@ -765,11 +196,11 @@
           </p>
         </div>
 
-        <h3 style="text-align: center; color: #0096ff; font-size: 2rem; margin: 3rem 0 2rem;">
+        <h3>
           Experimental Energy Breakdown
         </h3>
 
-        <table class="experiment-table">
+        <div class="scrollbox" tabindex="0" role="region" aria-label="Testing &amp; Results table"><table class="experiment-table">
           <thead>
             <tr>
               <th>Stage</th>
@@ -804,20 +235,13 @@
               <td>Electrical → Mechanical</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
-        <p style="text-align: center; color: #888; font-style: italic; margin-top: 2rem;">
-          Exact numerical values and calculations are documented in the project report
-          and will be added here for future reference.
-        </p>
-      </section>
-
-      <!-- Challenges Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">06</span>
+        </section>
+<section class="chapter" id="part-6"><div class="section-header">
+          
           <h2 class="section-title">Engineering Challenges</h2>
-          <p class="section-subtitle">Real Problems, Real Solutions</p>
+          
         </div>
 
         <ul class="challenge-list">
@@ -826,20 +250,16 @@
           <li class="challenge-item">Electrical measurements varied due to changing water conductivity</li>
           <li class="challenge-item">Repeating experiments consistently proved difficult</li>
           <li class="challenge-item">A simple-looking system revealed strong interdisciplinary dependencies</li>
-        </ul>
-      </section>
-
-      <!-- Lessons Learned -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">07</span>
+        </ul></section>
+<section class="chapter" id="part-7"><div class="section-header">
+          
           <h2 class="section-title">Lessons Learned</h2>
-          <p class="section-subtitle">Takeaways from the Turtleduck</p>
+          
         </div>
 
         <div class="feature-grid">
           <div class="feature-block">
-            <span class="feature-icon">🎓</span>
+            
             <h3 class="feature-title">Interdisciplinary Reality</h3>
             <p class="feature-description">
               Engineering problems rarely belong to a single discipline.
@@ -849,8 +269,8 @@
           </div>
 
           <div class="feature-block">
-            <span class="feature-icon">🔨</span>
-            <h3 class="feature-title">Troubleshooting > Theory</h3>
+            
+            <h3 class="feature-title">Troubleshooting &gt; Theory</h3>
             <p class="feature-description">
               Real systems expose weaknesses in assumptions, and troubleshooting often matters
               more than initial calculations. Iteration and adaptation are core engineering skills.
@@ -858,22 +278,18 @@
           </div>
 
           <div class="feature-block">
-            <span class="feature-icon">💡</span>
+            
             <h3 class="feature-title">Simplicity is Hard</h3>
             <p class="feature-description">
               What looks simple on paper can be remarkably complex in execution.
               The best solutions come from understanding failures and building resilience into the design.
             </p>
           </div>
-        </div>
-      </section>
-
-      <!-- Future Work -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">08</span>
+        </div></section>
+<section class="chapter" id="part-8"><div class="section-header">
+          
           <h2 class="section-title">Future Improvements</h2>
-          <p class="section-subtitle">Next Generation Turtleduck</p>
+          
         </div>
 
         <div class="content-card">
@@ -885,90 +301,8 @@
             Refining the mechanical transmission and reducing friction would also improve efficiency and repeatability.
             Additionally, exploring alternative electrode materials and coatings could further enhance conductivity stability.
           </p>
-        </div>
-      </section>
-
-      <!-- Media Section -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">09</span>
-          <h2 class="section-title">Media & Documentation</h2>
-          <p class="section-subtitle">Visual Evidence</p>
-        </div>
-
-        <div class="image-placeholder">
-          📹 Videos, photos, and additional documentation will be added here
-        </div>
-      </section>
-
-    </div><!-- #main-content -->
-
-    <!-- Footer -->
-    <section id="footer">
-      <div class="inner">
-        <h2 class="major">Get in touch</h2>
-        <ul class="contact">
-          <li class="icon solid fa-envelope">
-            <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-          </li>
-          <li class="icon brands fa-linkedin">
-            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">LinkedIn</a>
-          </li>
-        </ul>
-        <ul class="copyright">
-          <li>&copy; Mouhameth Ba. All rights reserved.</li>
-          <li>Dina metti, waaye dinagnu ci Geneu</li>
-        </ul>
-      </div>
-    </section>
-
-  </div><!-- #page-wrapper -->
-
-  <!-- Scripts -->
-  <script src="../assets/js/jquery.min.js"></script>
-  <script src="../assets/js/jquery.scrollex.min.js"></script>
-  <script src="../assets/js/browser.min.js"></script>
-  <script src="../assets/js/breakpoints.min.js"></script>
-  <script src="../assets/js/util.js"></script>
-  <script src="../assets/js/main.js"></script>
-  <!-- FIX 5: custom menu JS injected after main.js -->
-  <script src="/assets/js/custom-menu.js"></script>
-
-  <script>
-    // Create floating bubbles
-    function createBubbles() {
-      const container = document.getElementById('bubbles');
-      for (let i = 0; i < 20; i++) {
-        const bubble = document.createElement('div');
-        bubble.className = 'bubble';
-        bubble.style.left = Math.random() * 100 + '%';
-        bubble.style.width = (20 + Math.random() * 40) + 'px';
-        bubble.style.height = bubble.style.width;
-        bubble.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
-        bubble.style.animationDelay = Math.random() * 15 + 's';
-        bubble.style.animationDuration = (10 + Math.random() * 10) + 's';
-        container.appendChild(bubble);
-      }
-    }
-
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.project-section').forEach(section => {
-      observer.observe(section);
-    });
-
-    // Header shrink on scroll
-    window.addEventListener('scroll', () => {
-      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 100);
-    });
-
-    document.addEventListener('DOMContentLoaded', createBubbles);
-  </script>
-
-</body>
-</html>
+        </div></section>
+<section class="chapter" id="part-9"><h2>CAD model</h2><a class="action" download="" href="../3D%20Modules/Turtle_Duck.stl">Download Turtleduck (.stl)</a></section>
+</main>
+<div role="contentinfo" class="casefoot"><a href="../projects.html">← All projects</a><span lang="wo">Dina metti, waaye dinagnu ci Geneu</span><a href="../contact.html#quick-message">Contact Mouhameth</a><a href="kingbot.html">Next project · Boe-Bot King →</a></div>
+</body></html>

@@ -1,275 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-  <title> AFROBOT: Autonomous Drive Pet | Mouhameth Ba </title>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <link rel="stylesheet" href="../assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-
-  <style>
-    /* ===== AFROBOT custom styles ===== */
-
-    #hero-video {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      object-fit: cover;
-      z-index: -1;
-    }
-
-    #hero-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: -1;
-    }
-
-    #content {
-      margin-top: 100vh;
-      background: #0f0f0f;
-    }
-
-    section { padding: 4rem 0; }
-
-    pre {
-      background: #111;
-      padding: 1.5rem;
-      overflow-x: auto;
-    }
-
-    .chart-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.9);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-    }
-
-    .chart-modal.hidden {
-  display: none;
-}
-
-    .chart-container {
-      position: relative;
-      width: 90%;
-      height: 90vh;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .chart-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: #111;
-      color: white;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-
-    /* Make images side by side */
-    .image {
-      display: flex;
-      gap: 1rem;
-      align-items: normal;
-      justify-content: center;
-    }
-
-    .image img {
-      max-width: 45%;
-      height: auto;
-    }
-
-    /* Exception for single images */
-    .image.block {
-      display: block;
-    }
-
-    .image.block img {
-      max-width: 100%;
-    }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .result-card {
-      background: rgba(255,255,255,0.03);
-      padding: 1.5rem;
-      border-left: 4px solid #5bc0de;
-      border-radius: 6px;
-    }
-
-    .video-container video {
-      width: 100%;
-      border-radius: 6px;
-      background: #000;
-    }
-
-    .lesson {
-      color: #bbb;
-      font-style: italic;
-      margin-bottom: 2rem;
-    }
-
-     .chart-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
-
-.chart-modal.hidden {
-  display: none;
-}
-
-.chart-container {
-  position: relative;
-  width: 90%;
-  height: 90vh;
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.chart-container iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.close-btn {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: #111;
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 6px;
-}
-  </style>
-</head>
-<body class="is-preload">
-
-  <!-- HERO VIDEO -->
-  <video id="hero-video" autoplay muted loop playsinline poster="images/afrobot-poster.jpg">
-    <source src="../videos/AFROBOTVID.mp4" type="video/mp4" />
-  </video>
-  <div id="hero-overlay"></div>
-
-
-  <!-- Header -->
-  <header id="header">
-    <h1><a href="../projects.html">Projects</a></h1>
-    <nav><a href="#menu">Menu</a></nav>
-  </header>
-
-  <!-- Menu -->
-  <nav id="menu">
-    <ul class="links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../bio.html">Bio</a></li>
-      <li><a href="../projects.html">Projects</a></li>
-      <li><a href="../experience.html">Experience</a></li>
-      <li><a href="../contact.html">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Main Content -->
-  <div id="content">
-
-    <!-- ABSTRACT -->
-    <section class="wrapper">
-      <div class="inner">
-        <h2>AFROBOT: Autonomous Drive Pet</h2>
-        <p>
-          <strong> AFROBOT is more than a class project, it’s the system I spent the most time thinking about, breaking, rebuilding, and refining. </strong>
-
-            <p>
-              Designed as an autonomous drive “pet,” AFROBOT follows a dark-green object using a Pixy2 vision sensor while continuously protecting itself from obstacles through infrared distance sensing. 
-          Under the hood, it combines analog signal conditioning, PWM motor control, and a subsumption-based behavior architecture that allows safety behaviors to override goal-driven motion in real time.
-            </p>
-        <p>
-            What makes this project special to me is not just that it worked, it’s how much time went into making it work. 
-          I spent months thinking through the architecture, behavior priorities, and circuit design long before final assembly, and even more time debugging real-world failures like wiring issues and damaged sensors near the deadline.
-           </p> 
-           
-          <p>
-            AFROBOT successfully demonstrated stable cruising, reliable obstacle detection at approximately 11 cm, and smooth object tracking up to one meter. 
-          Despite late-stage rebuilds and component replacements, the final system operated reliably and met all performance requirements.
-          </p>
-
-          <p>
-          This project also became the heart of this portfolio website. 
-          I revisited AFROBOT while designing this site, using it as a benchmark for how I want to present my engineering work: 
-          clearly, honestly, and with enough depth to show the thinking behind every decision.
-          </p>
-          
-            <strong><u>The sections below walk through the system design, methods, challenges, and lessons learned from building AFROBOT.</u></strong>
-        </p>
-      </div>
-    </section>
-
-    <!-- SYSTEM OVERVIEW -->
-    <section class="wrapper alt">
-        <div class="inner">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFROBOT · Vision tracking | Mouhameth Ba</title>
+<meta name="description" content="A Pixy2 camera tracks a dark-green target. When an obstacle gets too close, infrared sensing gives the escape behavior priority over tracking.">
+<link rel="canonical" href="https://mouhamethba.com/projects/AFROBOT.html">
+<meta property="og:title" content="AFROBOT · Vision tracking | Mouhameth Ba">
+<meta property="og:image" content="https://mouhamethba.com/images/front.jpeg">
+<meta property="og:description" content="A Pixy2 camera tracks a dark-green target. When an obstacle gets too close, infrared sensing gives the escape behavior priority over tracking.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#eac16e;--cream:#fff4d8;--line:#456453;--panel:#10352b}
+body{margin:0;background:#07241e;color:#dce7d5;font:1.04rem/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--gold);text-underline-offset:.26em}
+a:hover{color:white}
+:focus-visible{outline:3px solid #94e0bc;outline-offset:4px}
+.casebar,.casefoot,.study{width:min(76rem,92%);margin:auto}
+.casebar,.casefoot,.casebar nav,.caseactions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.casebar,.casefoot{padding:1.4rem 0}
+.casebar{border-bottom:1px solid var(--line)}
+.casebar a,.casefoot a{text-decoration:none;font-weight:650}
+.casebar a{color:var(--cream)}
+.casebar nav{font-size:.95rem;gap:clamp(.65rem,2vw,2rem)}
+.casebar a:hover,.casebar [aria-current]{color:var(--gold);text-decoration:underline}
+.casebar>a{font-size:1.25rem;letter-spacing:-.04em}
+.casebar>a:before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.65em;border:2px solid var(--gold);transform:rotate(45deg)}
+.casefoot{border-top:1px solid var(--line);padding-block:3rem}
+.casefoot span{color:var(--cream)}
+.skipcase{position:absolute;top:-10rem;background:#07241e;padding:1rem;z-index:9}
+.skipcase:focus{top:0}
+.study .lead{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(2rem,6vw,6rem) 0;background:radial-gradient(ellipse at 78% 45%,#21533d,transparent 56%)}
+.study h1,.study h2,.study h3{color:var(--cream);line-height:1.1;letter-spacing:-.04em;text-wrap:balance;margin:.45em 0}
+.study h1{font-size:clamp(2.5rem,5.8vw,5.4rem)}
+.study h1 span{color:var(--gold);display:block}
+.study h2{font-size:clamp(1.9rem,3.6vw,3.3rem)}
+.study h3{font-size:1.45rem;margin-top:1.5em}
+.kicker,.chapter:before,.tlp,.timeline-phase,.lead figcaption{font:700 .8rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--gold)}
+.study .lead p{font-size:1.14rem;max-width:51ch}
+.study figure{margin:0}
+.study img,.study video{display:block;max-width:100%;max-height:36rem;object-fit:contain;border-radius:1rem;margin:1.2rem auto}
+.study .lead :is(video,img){background:#051c17;width:100%;height:clamp(19rem,34vw,29rem);margin:0 0 .8rem;border:1px solid var(--line)}
+.study .lead .cover{object-fit:cover}
+.caseactions{justify-content:flex-start;margin-top:2rem}
+.action,.study summary{cursor:pointer;font-weight:700}
+.action{display:inline-block;color:#07241e;background:var(--gold);padding:.75rem 1.3rem;text-decoration:none;border-radius:2rem}
+.action:hover{color:#07241e;background:var(--cream)}
+.study .contents{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:1.2rem 0;font-size:.92rem}
+.study .contents a{text-decoration:none;color:var(--cream)}
+.study .contents a:hover{color:var(--gold);text-decoration:underline}
+.study{counter-reset:chap}
+.chapter{counter-increment:chap;border-top:1px solid var(--line);padding:clamp(2rem,5vw,4rem) 0;scroll-margin-top:1rem}
+.chapter:before{content:"/ " counter(chap,decimal-leading-zero)}
+.study p,.study li{max-width:82ch}
+.study strong,.study summary,.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{color:var(--gold)}
+.study li{margin-bottom:.8rem}
+.feature-grid,.hardware-grid,.tech-stack,.modgrid,.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem}
+.feature-block,.hardware-card,.tech-card,.modcard,.mbox,.study details,.study .calc,.pnode,.result-card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2vw,1.7rem);margin-block:.55rem;min-width:0}
+.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{display:block;font-size:1.2rem;font-weight:bold}
+.study .mval{font-size:2rem}
+.tli,.timeline-item,.challenge-item,.lesson{border-left:2px solid var(--gold);padding:.5rem 1.3rem;margin:1.5rem 0}
+.study pre,.study .terminal-body,.scrollbox{overflow:auto;max-width:100%;background:#041b16;border-radius:.75rem;margin:1rem 0}
+.study pre,.study .terminal-body{padding:1rem;font: .92rem/1.65 monospace}
+.study table{border-collapse:collapse;width:100%;min-width:32rem}
+.study th,.study td{text-align:left;padding:.95rem;border-bottom:1px solid var(--line)}
+.study th{background:var(--panel);color:var(--gold)}
+.study iframe{width:100%;height:65vh;border:none}
+.calc input{display:block;width:100%;accent-color:var(--gold);margin:1.5rem 0}
+.calc output{color:var(--gold);font-size:1.4rem}
+.parr{transform:rotate(90deg);width:1rem;margin:auto}
+@media(max-width:760px){.study .lead{grid-template-columns:1fr;gap:2rem}.casebar nav{width:100%;justify-content:space-between;font-size:clamp(.75rem,3.4vw,.94rem);gap:.25rem}.study .lead :is(video,img){height:auto;max-height:24rem}.casefoot{align-items:start;flex-direction:column}.study ul{padding-left:1.25rem}}
+</style></head>
+<body>
+<a class="skipcase" href="#main">Skip to case study</a>
+<div role="banner" class="casebar"><a href="../index.html">Mouhameth Ba</a><nav aria-label="Portfolio"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../projects.html" aria-current="true">Projects</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a></nav></div>
+<main id="main" class="study">
+<div class="lead">
+<div><a class="kicker" href="../projects.html">Projects</a> / <span class="kicker">Mobile robotics</span>
+<h1>AFROBOT <span>Vision tracking</span></h1>
+<p>A Pixy2 camera tracks a dark-green target. When an obstacle gets too close, infrared sensing gives the escape behavior priority over tracking.</p>
+<div class="caseactions"><a class="action" href="#part-5">Test results ↓</a><a href="#part-1">Explore the design</a></div></div>
+<figure><video controls playsinline preload="none" poster="../images/front.jpeg" src="../videos/AFROBOTVID.mp4" aria-label="AFROBOT in motion"></video><figcaption>Fig. 01 / AFROBOT prototype</figcaption></figure>
+</div>
+<nav class="contents" aria-label="Case study sections"><a href="#part-1">System Overview</a>
+<a href="#part-2">Methods</a>
+<a href="#part-3">Subsumption Architecture</a>
+<a href="#part-4">Control Code</a>
+<a href="#part-5">Results & Performance</a>
+<a href="#part-6">Engineering Challenges</a>
+<a href="#part-7">Future Work</a>
+<a href="#part-8">Conclusion</a></nav>
+<section class="chapter" id="part-1"><div class="inner">
           <h2>System Overview</h2>
-          <ul>
-            <p> AFROBOT was designed as a tightly integrated electromechanical system where sensing, control, and actuation continuously 
+          <p> AFROBOT was designed as a tightly integrated electromechanical system where sensing, control, and actuation continuously 
               interact rather than operating in isolation. 
-              Every subsystem was chosen and tuned based on how it affected overall behavior and reliability.</p>
+              Every subsystem was chosen and tuned based on how it affected overall behavior and reliability.</p><ul>
             
             <li><strong>Power:</strong> A 7.2V NiMH battery regulated to 5V supplies both logic and motor control while maintaining electrical stability under load.</li>
-            <li><strong>Sensing:</strong> SSharp infrared distance sensors provide proximity feedback for obstacle avoidance, while a Pixy2 vision sensor outputs analog position data for object tracking.</li>
+            <li><strong>Sensing:</strong> Sharp infrared distance sensors provide proximity feedback for obstacle avoidance, while a Pixy2 vision sensor outputs analog position data for object tracking.</li>
             <li><strong>Control:</strong> An Adafruit Metro Mini microcontroller runs a non-blocking control loop that evaluates all behaviors continuously.</li>
             <li><strong>Actuation:</strong> Dual DC motors driven through an H-bridge execute speed and direction commands derived from behavior arbitration.</li>
             <li><strong>Behavior:</strong> Discrete components such as resistors, capacitors, and LM324 op-amps are used for signal conditioning, filtering, and amplification to ensure reliable sensor inputs.</li>
           </ul>
 
           <u>The block diagram below illustrates how power, sensing, control, and actuation are connected into a single autonomous system.</u>
-          <div class="image block"> <img src="../images/circuit block.png" alt="SYSTEM BLOCK DIAGRAM" /></div>
-        </div>
-    </section>
-    
-
-    <!-- METHODS -->
-    <section class="wrapper">
-      <div class="inner">
-        <h2> <strong>Methods</strong></h2>
+          <div class="image block"> <img src="../images/circuit block.png" alt="SYSTEM BLOCK DIAGRAM" loading="lazy"></div>
+        </div></section>
+<section class="chapter" id="part-2"><div class="inner">
+        <h2>Methods</h2>
 
        <p>
-        <h3> I- IR Sensor & Amplifier Circuit</h3>
+        </p><h3> I- IR Sensor &amp; Amplifier Circuit</h3>
          
-        <P>
+        <p>
          The infrared distance sensors output a nonlinear voltage that varies with distance, which makes them unreliable if connected directly to the microcontroller. 
          To address this, non-inverting LM324 op-amp circuits were used to amplify and stabilize the signals.
-         </P>
+         </p>
 
           <p>
           Each sensor outputs approximately 0.03 V to 3.1 V depending on distance. The amplifier gain was tuned so that obstacles 
@@ -277,27 +123,27 @@
         </p>
 
         <div><u> IR SENSOR schematic: </u></div>
-        <div class="image"><img src="../images/IR sensor ciruit.png" alt="IR Sensor" />
+        <div class="image"><img src="../images/IR sensor ciruit.png" alt="IR Sensor" loading="lazy">
         </div>
 
 
         <p>
-          <h3> II- Pixy2 Tracking Circuit</h3>
+          </p><h3> II- Pixy2 Tracking Circuit</h3>
           
           The Pixy2 camera provides analog voltages representing the horizontal position of a tracked object. 
           A differential amplifier converts this positional difference into steering corrections rather than absolute motor commands
-          <li> Object left → left motor slows, right motor speeds up</li>
+          <ul><li> Object left → left motor slows, right motor speeds up</li>
           <li>Object right → right motor slows, left motor speeds up </li>
-          <li> Object centered → both motors run at equal speed </li>
+          <li> Object centered → both motors run at equal speed </li></ul>
 
           This approach produces smooth, proportional steering instead of abrupt corrections, which improved tracking stability during motion.
-          </p>
+          <p></p>
          <div><u> Pixy Camera schematic: </u></div>
-        <div class="image"> <img src="../images/pixy camera circuit.png" alt="pixy camera" />
+        <div class="image"> <img src="../images/pixy camera circuit.png" alt="pixy camera" loading="lazy">
         </div> 
 
         <p>
-        <h3> III- Motor Control & PWM</h3> 
+        </p><h3> III- Motor Control &amp; PWM</h3> 
           <p>DC motors were driven through an H-bridge using PWM signals generated by the microcontroller. 
           During testing, mechanical differences between motors caused noticeable drift, even under identical PWM commands.
             </p>
@@ -308,53 +154,30 @@
        
         <div><u> H-bridge DC motor Configuration: </u></div>
         <div class="image"> 
-          <img src="../images/DC-MOTOR CONTROL CONFIG.png" alt="DC-MOTOR" />
-          <!-- Add your second image here -->
-          <img src="../images/IMG_6794 (1).jpeg" alt="Second Image" />
+          <img src="../images/DC-MOTOR CONTROL CONFIG.png" alt="DC-MOTOR" loading="lazy">
+          
+          <img src="../images/IMG_6794 (1).jpeg" alt="AFROBOT hardware assembly" loading="lazy">
         </div> 
-       </div> 
-    </section>
-
-
-    <!-- SUBSUMPTION ARCHITECTURE -->
-    <section class="wrapper alt">
-        <div class="inner">
-          <h2><strong>Subsumption Architecture</strong></h2>
-            <P>
+       </div></section>
+<section class="chapter" id="part-3"><div class="inner">
+          <h2>Subsumption Architecture</h2>
+            <p>
               AFROBOT is controlled using a layered subsumption architecture in which multiple behaviors are evaluated continuously and executed based on priority rather than explicit state transitions. 
               Each control loop independently processes sensor inputs and proposes motor commands, while higher-priority behaviors can override lower-priority outputs in real time. 
               Reflexive safety behaviors such as emergency avoidance subsume goal-directed behaviors like object tracking and cruising, ensuring robust and responsive operation.
               The entire system is implemented using a non-blocking loop structure, allowing deterministic behavior arbitration and rapid response to environmental changes.
-              </P>
+              </p>
               <ol>
             <li><strong>Emergency:</strong> Highest priority – immediate safety</li>
             <li><strong>Escape:</strong> priority – obstacle avoidance</li>
             <li><strong>Track:</strong> Medium priority – follow green object</li>
             <li><strong>Cruise:</strong> Lowest priority – forward motion</li>
           </ol>
-          <button id="open-chart" class="button primary">
-                View Subsumption Architecture Logic
-              </button>
-        <div id="chart-modal" class="chart-modal hidden">
-      <div class="chart-container">
-      <button id="close-chart" class="close-btn">✕</button>
-
-              <!-- ✅ REUSING chart.html -->
-              <iframe 
-                src="projects/Chart.html"
-                title="Subsumption Architecture Chart"
-                frameborder="0"
-                loading="lazy">
-              </iframe>
-            </div>
-          </div>
+          
+        
         </div>
-    </section>
-
-    <!-- CODE -->
-    <!-- CONTROL CODE -->
-<section class="wrapper">
-  <div class="inner">
+    <details><summary>View control flowchart</summary><a href="projects/Chart.html">Open full diagram</a><iframe loading="lazy" title="Control flowchart" src="projects/Chart.html"></iframe></details></section>
+<section class="chapter" id="part-4"><div class="inner">
 
     <h2>Control Code</h2>
 
@@ -366,9 +189,9 @@
     </p>
 
 
-    <!-- ================= SENSOR ACQUISITION ================= -->
+    
     <details>
-      <summary><strong>Sensor Acquisition & Preprocessing</strong></summary>
+      <summary><strong>Sensor Acquisition &amp; Preprocessing</strong></summary>
 
       <p>
         Analog and digital sensors are sampled every loop iteration. Pixy2
@@ -376,7 +199,7 @@
         the IR sensors provide proximity feedback for obstacle detection.
       </p>
 
-        <pre><code>
+        <pre tabindex="0"><code>
                     /// --- Sensor reads ---
                     int adcPixyL = analogRead(PIXY_LEFT_A);
                     int adcPixyR = analogRead(PIXY_RIGHT_A);
@@ -394,10 +217,10 @@
       </code></pre>
     </details>
 
-    <!-- ================= EMERGENCY LAYER ================= -->
+    
       <details>
         <summary><strong>Emergency Behavior</strong>
-    <span style="opacity:0.6;">(Layer 4 — Safety Override)</span>
+    <span>(Layer 4 — Safety Override)</span>
   </summary>
 
         <p>
@@ -406,15 +229,15 @@
           to rapidly disengage from the hazard.
         </p>
 
-          <pre><code>
+          <pre tabindex="0"><code>
                     // --- Emergency detection ---
                     if (!inEmergency) {
-                      if (adcIRL >= IR_EMERGENCY_ADC && adcIRR >= IR_EMERGENCY_ADC) {
+                      if (adcIRL &gt;= IR_EMERGENCY_ADC &amp;&amp; adcIRR &gt;= IR_EMERGENCY_ADC) {
                         inEmergency = true;
                         emergencyStartTS = millis();
                       }
                     } else {
-                      if ((millis() - emergencyStartTS) >= EMERGENCY_DURATION_MS) {
+                      if ((millis() - emergencyStartTS) &gt;= EMERGENCY_DURATION_MS) {
                         inEmergency = false;
                       }
                     }
@@ -426,11 +249,11 @@
           </code></pre>
      </details>
 
-    <!-- ================= ESCAPE LAYER ================= -->
+    
     <details>
        <summary>
     <strong>Escape Behavior</strong>
-    <span style="opacity:0.6;">(Layer 3 — Obstacle Avoidance)</span>
+    <span>(Layer 3 — Obstacle Avoidance)</span>
   </summary>
       <p>
         The escape behavior activates when either infrared sensor exceeds the
@@ -438,15 +261,15 @@
         obstacles, with a forced clockwise turn when both sensors are triggered.
       </p>
 
-      <pre><code>
-                    bool leftEscape  = (adcIRL >= IR_ESCAPE_ADC);
-                    bool rightEscape = (adcIRR >= IR_ESCAPE_ADC);
+      <pre tabindex="0"><code>
+                    bool leftEscape  = (adcIRL &gt;= IR_ESCAPE_ADC);
+                    bool rightEscape = (adcIRR &gt;= IR_ESCAPE_ADC);
 
                     float nIRL = irNormalized(adcIRL);
                     float nIRR = irNormalized(adcIRR);
 
                     // Both sides blocked → force clockwise turn
-                    if (leftEscape && rightEscape) {
+                    if (leftEscape &amp;&amp; rightEscape) {
                       leftPWM  = clampPWM(BASE_SPEED + MAX_DELTA_ESCAPE);
                       rightPWM = clampPWM(BASE_SPEED - MAX_DELTA_ESCAPE);
                     } else {
@@ -459,11 +282,11 @@
       </code></pre>
     </details>
 
-    <!-- ================= TRACK LAYER ================= -->
+    
     <details>
        <summary>
     <strong>Track Behavior</strong>
-    <span style="opacity:0.6;">(Layer 2 — Object Tracking)</span>
+    <span>(Layer 2 — Object Tracking)</span>
   </summary>
       <p>
         When an object is detected by the Pixy camera, symmetric speed control
@@ -471,7 +294,7 @@
         balanced around a base velocity to ensure smooth motion.
       </p>
 
-      <pre><code>
+      <pre tabindex="0"><code>
                   float pixyTurnNormalized(float vL, float vR) {
                     float diff = vR - vL;
                     float norm = diff / (2.0 * PIXY_HALF_SPAN);
@@ -487,67 +310,62 @@
       </code></pre>
     </details>
 
-    <!-- ================= CRUISE LAYER ================= -->
+    
     <details>
       <summary>
     <strong>Cruise Behavior</strong>
-    <span style="opacity:0.6;">(Layer 1 — Default Motion)</span>
+    <span>(Layer 1 — Default Motion)</span>
   </summary>
       <p>
         Cruise mode is the default behavior when no higher-priority conditions
         are active. Both motors are driven forward at a constant base speed.
       </p>
 
-      <pre><code>
+      <pre tabindex="0"><code>
                   leftPWM  = BASE_SPEED;
                   rightPWM = BASE_SPEED;
       </code></pre>
     </details>
 
-    <!-- ================= OUTPUT & LEDs ================= -->
+    
     <details>
-      <summary><strong>Motor Output & Mode Indicators</strong></summary>
+      <summary><strong>Motor Output &amp; Mode Indicators</strong></summary>
       <p>
         Final motor commands are applied through PWM outputs, and operating
         modes are communicated using a two-bit LED encoding scheme.
       </p>
 
-      <pre><code>
+      <pre tabindex="0"><code>
                 void setMotorPWMs(int leftPWM, int rightPWM) {
                   analogWrite(PWM_LEFT_D, leftPWM);
                   analogWrite(PWM_RIGHT_D, rightPWM);
                 }
 
                 void setModeLEDs(Behavior b) {
-                  digitalWrite(LED_MODE0_D, b & 0x01);
-                  digitalWrite(LED_MODE1_D, b & 0x02);
+                  digitalWrite(LED_MODE0_D, b &amp; 0x01);
+                  digitalWrite(LED_MODE1_D, b &amp; 0x02);
                 }
 
       </code></pre>
     </details>
 
-    <p style="margin-top:2rem; font-size:0.9rem; color:#aaa;">
+    <p>
       Full source code is available on GitHub. This section highlights the
       architectural logic and behavior arbitration strategy.
     </p>
 
-  </div>
-</section>
-
-
-    <!-- RESULTS -->
-<section class="wrapper alt">
-  <div class="inner">
+  </div></section>
+<section class="chapter" id="part-5"><div class="inner">
 
     <header class="major">
-      <h2>Results & Performance</h2>
+      <h2>Results &amp; Performance</h2>
       <p>
         AFROBOT was evaluated through a combination of bench testing and real-world navigation trials. 
         Performance was measured not only by whether behaviors activated, but by how reliably and smoothly they transitioned during motion.
       </p>
     </header>
 
-    <!-- RESULT CARDS -->
+    
     <div class="results-grid">
 
       <div class="result-card">
@@ -556,7 +374,7 @@
           Reliable IR-based detection with consistent avoidance behavior
           at approximately <strong>11 cm</strong>.
         </p>
-        <table class="experiment-table">
+        <div class="scrollbox" tabindex="0" role="region" aria-label="Results &amp; Performance table"><table class="experiment-table">
           <thead>
             <tr>
               <th>Distance</th>
@@ -565,7 +383,7 @@
           </thead>
           <tbody>
             <tr>
-              <td> >25-30 cm </td>
+              <td> &gt;25-30 cm </td>
               <td> ~ 0.03 V</td>
               </tr>
               <tr>
@@ -581,39 +399,39 @@
               <td>~4.2 V</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
           <p> The voltage increased nonlinearly, but the 11 cm point was consistent for triggering escape behavior. </p>
       </div>
 
       <div class="result-card">
         <h3>Object Tracking</h3>
         <p>
-          <ul><li>Smooth Pixy-based tracking of a dark-green target
+          </p><ul><li>Smooth Pixy-based tracking of a dark-green target
           up to a distance of <strong>1 meter</strong>.</li></ul>
           <ul><li>Motor corrections were smooth and effective.</li></ul>
           <ul><li>Analog output was stable with minimal noise .</li></ul>
           <ul><li>Object remained centered within the field of view
           during motion.</li></ul>
-        </p>
+        <p></p>
       </div>
 
       <div class="result-card">
         <h3>Cruise Stability</h3>
         <p>
-          <ul><li>Stable forward motion achieved after PWM tuning
+          </p><ul><li>Stable forward motion achieved after PWM tuning
           and compensation for mechanical imbalance.</li></ul>
           <ul><li>Straight-line travel maintained over distances of
           several meters.</li></ul>
           <ul><li>Tracking behavior maintained the object centered most of the time. </li></ul>
           <ul><li>Escape behavior triggered consistently. </li></ul>
           <ul><li>All three behaviors worked simultaneously thanks to subsumption processing </li></ul>
-        </p>
+        <p></p>
       </div>
 
     </div>
 
-    <!-- VIDEO DEMONSTRATION -->
-    <hr />
+    
+    <hr>
 
     <h3>Video Demonstration</h3>
     <p>
@@ -621,46 +439,43 @@
       cruise, tracking, and escape behaviors in real time.
     </p>
     <div class="video-container">
-      <!-- TODO: Replace src with final demo video -->
-      <video controls muted playsinline>
-        <source src="../videos/AfrobotDemo.mp4" type="video/mp4" />
+      
+      <video controls="" muted="" playsinline="" preload="none">
+        <source src="../videos/AfrobotDemo.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>
-  </div>
-</section>
-
-    <section class="wrapper">
-  <div class="inner">
-    <h2><u>Engineering Challenges</u></h2>
+  </div></section>
+<section class="chapter" id="part-6"><div class="inner">
+    <h2>Engineering Challenges</h2>
     <p>
       The development of AfroBot presented several real-world engineering challenges that required troubleshooting, redesign, and iterative testing. 
     These issues ultimately strengthened the reliability of the final system and demonstrated the importance of resilience in this project. 
     </p>
-    <h3> Wiring Failures & Full System Rebuild </h3>
+    <h3> Wiring Failures &amp; Full System Rebuild </h3>
     <p>
       Early testing revealed Late in the project, 
       the primary control board experienced intermittent power loss caused by loose jumper connections and overused breadboard contacts. 
       Symptoms included:
-      <li>Motors cutting out unexpectedly </li>
+      </p><ul><li>Motors cutting out unexpectedly </li>
       <li>IR readings fluctuating or dropping to zero</li>
-      <li>Arduino resets when motors started</li>
+      <li>Arduino resets when motors started</li></ul>
       Because debugging was unreliable due to inconsistent contact, I decided to ultimately rebuilt the entire wiring harness on a new protoboard with fresh soldering 2 days before the due date. 
-    </p>
+    <p></p>
     <p>
       The system was rewired with shorter signal paths, improved strain relief,
       and cleaner separation between analog and digital subsystems.
       This significantly improved:
-      <li>Signal stability</li>
+      </p><ul><li>Signal stability</li>
       <li>Power distribution reliability</li>
       <li>Noise immunity</li>
-      <li>Physical durability during robot motion</li>
+      <li>Physical durability during robot motion</li></ul>
       The rebuild, done only <strong>two days before the final deadline</strong>, required rapid relearning of the wiring layout but resulted in a more robust overall design. 
-    </p>
+    <p></p>
         <p class="lesson"><strong>Lesson learned:</strong> 
           Physical robustness is a core part of autonomous system reliability, and slow relearning of the wiring layout is a necessary trade-off for improved system stability.</p>
 
-    <h3>IR Sensor Damage & Signal Protection</h3>
+    <h3>IR Sensor Damage &amp; Signal Protection</h3>
     <p>
       Multiple infrared distance sensors failed during prototyping due to wiring
       mistakes and insufficient electrical protection.
@@ -671,7 +486,7 @@
     </p>
     <p class="lesson"><strong>Lesson learned:</strong> Sensors are fragile dependencies and must be electrically protected.</p>
 
-    <h3>Motor Drift & Mechanical Asymmetry</h3>
+    <h3>Motor Drift &amp; Mechanical Asymmetry</h3>
     <p>
       Despite identical PWM commands, the robot exhibited directional drift during
       straight-line motion due to mechanical differences between DC motors.
@@ -692,13 +507,8 @@
     </p>
     <p class="lesson"><strong>Lesson learned:</strong> Explicit behavior arbitration improves predictability and safety.</p>
 
-  </div>
-</section>
-
-
-    <!-- FUTURE WORK -->
-    <section class="wrapper alt">
-  <div class="inner">
+  </div></section>
+<section class="chapter" id="part-7"><div class="inner">
     <h2>Future Work</h2>
 
     <p>
@@ -724,12 +534,8 @@
         Add wheel encoders to enable closed-loop motor control and more accurate navigation.
       </li>
     </ul>
-  </div>
-</section>
-
-    <!-- CONCLUSION -->
-    <section class="wrapper">
-      <div class="inner">
+  </div></section>
+<section class="chapter" id="part-8"><div class="inner">
         <h2>Conclusion</h2>
        <p>
           AFROBOT demonstrates the successful integration of sensing, analog signal conditioning, and behavior-based control into a cohesive autonomous system.
@@ -738,75 +544,7 @@ By leveraging a subsumption architecture, the robot achieves responsive, reliabl
 
 More than anything, AFROBOT represents how I approach engineering: build, test, fail, fix, and iterate until the system works not just once, but reliably.
         </p>
-      </div>
-    </section>
-    
-
-  </div>
-
- <!-- Footer -->
-  <section id="footer">
-    <div class="inner">
-      <h2 class="major">Get in touch</h2>
-      <ul class="contact">
-        <li class="icon solid fa-envelope">
-          <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-        </li>
-        <li class="icon brands fa-linkedin">
-          <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">
-            LinkedIn
-          </a>
-        </li>
-      </ul>
-      <ul class="copyright">
-        <li>&copy; Mouhameth Ba. All rights reserved.</li>
-        <li> Dina metti, waaye dinagnu am ndam</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Scripts -->
-  <script src="../assets/js/jquery.min.js"></script>
-<script src="../assets/js/browser.min.js"></script>
-<script src="../assets/js/breakpoints.min.js"></script>
-<script src="../assets/js/util.js"></script>
-<script src="../assets/js/main.js"></script>
-
-  <script>
-    const openChart = document.getElementById("open-chart");
-    const closeChart = document.getElementById("close-chart");
-    const chartModal = document.getElementById("chart-modal");
-
-    if (openChart && closeChart && chartModal) {
-      openChart.addEventListener("click", () => {
-        chartModal.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
-        document.getElementById('header').style.display = 'none'; // Hide header
-      });
-
-      closeChart.addEventListener("click", () => {
-        chartModal.classList.add("hidden");
-        document.body.style.overflow = "";
-        document.getElementById('header').style.display = 'block'; // Show header
-      });
-    }
-
-    const heroVideo = document.getElementById("hero-video");
-    if (heroVideo) {
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > window.innerHeight * 0.6) {
-          heroVideo.pause();
-        } else {
-          heroVideo.play();
-        }
-      });
-    }
-  </script>
- 
-</body>
-</html>
-
-
-
-
-
+      </div></section>
+</main>
+<div role="contentinfo" class="casefoot"><a href="../projects.html">← All projects</a><span lang="wo">Dina metti, waaye dinagnu ci Geneu</span><a href="../contact.html#quick-message">Contact Mouhameth</a><a href="LidarGauge.html">Next project · LiDAR →</a></div>
+</body></html>

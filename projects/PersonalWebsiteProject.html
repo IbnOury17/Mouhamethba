@@ -1,837 +1,100 @@
-<!DOCTYPE HTML>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  
-  <title>Website Project | Mouhameth Ba</title>
-<meta name="description" content="From Senegal to industrial robotics in the US. My journey in mechatronics engineering, automation systems, and hands-on problem solving.">
-  
-		
-  <meta name="keywords" content="robotics engineer, mechatronics, automation, portfolio, Arduino, PLC, industrial robotics, autonomous systems, computer vision, embedded systems, AFROBOT, Mouhameth Ba, Senegal engineer">
-  <meta name="author" content="Mouhameth Ba">
-  <meta name="robots" content="index, follow">
-  
-  <meta property="og:title" content="Mouhameth Ba - Robotics Engineer Portfolio">
-  <meta property="og:description" content="Engineering portfolio showcasing autonomous robotics projects, subsumption architecture, and real-world industrial automation experience.">
-  <meta property="og:image" content="https://mouhamethba/images/gradmouhametba.jpg">
-  <meta property="og:url" content="https://mouhamethba">
-  <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mouhameth Ba - Robotics Engineer">
-  <meta name="twitter:description" content="Autonomous robotics projects and engineering portfolio">
-  <meta name="twitter:image" content="https://mouhamethba/images/gradmouhametba.jpg">
-  
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #000;
-      overflow-x: hidden;
-    }
-
-    /* ========== MATRIX RAIN BACKGROUND ========== */
-    .matrix-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .matrix-column {
-      position: absolute;
-      top: -100%;
-      font-family: 'Courier New', monospace;
-      font-size: 20px;
-      color: #00ff41;
-      text-shadow: 0 0 8px #00ff41;
-      white-space: nowrap;
-      animation: matrixFall linear infinite;
-      opacity: 0.3;
-    }
-
-    @keyframes matrixFall {
-      0% {
-        top: -100%;
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.3;
-      }
-      90% {
-        opacity: 0.3;
-      }
-      100% {
-        top: 100%;
-        opacity: 0;
-      }
-    }
-
-    /* ========== HEADER ========== */
-    #header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 80px;
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.1) 0%, rgba(0, 200, 50, 0.05) 100%);
-      backdrop-filter: blur(20px);
-      border-bottom: 2px solid rgba(0, 255, 65, 0.3);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 3rem;
-      transition: all 0.3s ease;
-    }
-
-    #header.scrolled {
-      height: 60px;
-      background: rgba(0, 0, 0, 0.95);
-      box-shadow: 0 10px 40px rgba(0, 255, 65, 0.3);
-    }
-
-    #header h1 a {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header h1 a:hover {
-      filter: drop-shadow(0 0 20px rgba(0, 255, 65, 0.8));
-    }
-
-    #header nav a {
-      color: #00ff41;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      padding: 0.8rem 2rem;
-      border: 2px solid rgba(0, 255, 65, 0.3);
-      border-radius: 50px;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #header nav a:hover {
-      background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
-      color: #000;
-      border-color: transparent;
-      box-shadow: 0 5px 20px rgba(0, 255, 65, 0.5);
-    }
-
-    /* ========== TOP BANNER ========== */
-    .meta-banner {
-      position: fixed;
-      top: 80px;
-      left: 0;
-      right: 0;
-      background: linear-gradient(90deg, rgba(0, 255, 65, 0.2) 0%, rgba(0, 200, 50, 0.2) 100%);
-      border-bottom: 1px solid rgba(0, 255, 65, 0.3);
-      padding: 1rem 2rem;
-      z-index: 9998;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-    }
-
-    .banner-text {
-      color: #00ff41;
-      font-weight: 700;
-      text-align: center;
-      font-size: 1.1rem;
-      animation: slideText 30s linear infinite;
-      white-space: nowrap;
-    }
-
-    @keyframes slideText {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* ========== HERO SECTION ========== */
-    .hero-section {
-      position: relative;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-top: 80px;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 2rem;
-      max-width: 1200px;
-    }
-
-    .hero-icon {
-      font-size: 8rem;
-      margin-bottom: 2rem;
-      animation: float 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 40px rgba(0, 255, 65, 0.6));
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-20px) scale(1.05); }
-    }
-
-    .hero-title {
-      font-size: 5rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #00ff41 0%, #00cc33 50%, #00ff41 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 3s linear infinite;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 40px rgba(0, 255, 65, 0.8));
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .hero-subtitle {
-      font-size: 1.8rem;
-      color: #00ff41;
-      font-weight: 300;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeInUp 1s ease 0.5s forwards;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-description {
-      font-size: 1.3rem;
-      color: #ccc;
-      max-width: 900px;
-      margin: 0 auto 3rem;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeInUp 1s ease 1s forwards;
-    }
-
-    /* ========== MAIN CONTENT ========== */
-    #main-content {
-      position: relative;
-      background: linear-gradient(180deg, #000 0%, #0a0a0a 50%, #000 100%);
-      z-index: 2;
-      padding-top: 60px;
-    }
-
-    .project-section {
-      padding: 8rem 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      position: relative;
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .project-section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 5rem;
-      position: relative;
-    }
-
-    .section-number {
-      font-size: 8rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.1) 0%, rgba(0, 200, 50, 0.05) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      position: absolute;
-      top: -2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: -1;
-    }
-
-    .section-title {
-      font-size: 3.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #00ff41 0%, #00cc33 50%, #00ff41 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .section-subtitle {
-      font-size: 1.2rem;
-      color: #888;
-      text-transform: uppercase;
-      letter-spacing: 0.3em;
-    }
-
-    /* ========== CONTENT CARDS ========== */
-    .content-card {
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.08) 0%, rgba(0, 200, 50, 0.04) 100%);
-      padding: 4rem;
-      border-radius: 30px;
-      border: 2px solid rgba(0, 255, 65, 0.3);
-      position: relative;
-      overflow: hidden;
-      margin: 3rem 0;
-      transition: all 0.5s ease;
-    }
-
-    .content-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(0, 255, 65, 0.1) 0%, transparent 70%);
-      animation: rotate 30s linear infinite;
-    }
-
-    @keyframes rotate {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .content-card:hover {
-      border-color: #00ff41;
-      box-shadow: 0 20px 60px rgba(0, 255, 65, 0.4);
-      transform: translateY(-10px);
-    }
-
-    .content-card p {
-      font-size: 1.2rem;
-      line-height: 2;
-      color: #ccc;
-      margin-bottom: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .content-card strong {
-      color: #00ff41;
-    }
-
-    .content-card em {
-      color: #00cc33;
-      font-style: italic;
-    }
-
-    /* ========== ENGINEERING MODE TOGGLE ========== */
-    .engineering-mode {
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.15) 0%, rgba(0, 200, 50, 0.08) 100%);
-      border: 2px solid rgba(0, 255, 65, 0.4);
-      border-radius: 25px;
-      padding: 3rem;
-      margin: 4rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .engineering-mode::before {
-      content: '⚙️';
-      position: absolute;
-      top: 2rem;
-      right: 2rem;
-      font-size: 4rem;
-      opacity: 0.1;
-    }
-
-    .engineering-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 2px solid rgba(0, 255, 65, 0.2);
-    }
-
-    .engineering-toggle h3 {
-      color: #00ff41;
-      font-size: 1.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin: 0;
-    }
-
-    .toggle-switch {
-      position: relative;
-      width: 70px;
-      height: 35px;
-    }
-
-    .toggle-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: #333;
-      border-radius: 35px;
-      transition: 0.4s;
-      border: 2px solid rgba(0, 255, 65, 0.3);
-    }
-
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 25px;
-      width: 25px;
-      left: 4px;
-      bottom: 3px;
-      background-color: #666;
-      border-radius: 50%;
-      transition: 0.4s;
-    }
-
-    input:checked + .slider {
-      background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
-      box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(35px);
-      background-color: #000;
-      box-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
-    }
-
-    .engineering-content {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .engineering-content.active {
-      max-height: 2000px;
-      opacity: 1;
-    }
-
-    .engineering-content p {
-      color: #ccc;
-      line-height: 1.8;
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .engineering-content ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .engineering-content li {
-      padding: 1rem 0 1rem 2rem;
-      position: relative;
-      color: #aaa;
-      font-size: 1.1rem;
-      line-height: 1.7;
-    }
-
-    .engineering-content li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: #00ff41;
-      font-weight: bold;
-      font-size: 1.5rem;
-    }
-
-    /* ========== TECH STACK GRID ========== */
-    .tech-stack {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin: 4rem 0;
-    }
-
-    .tech-card {
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.1) 0%, rgba(0, 200, 50, 0.05) 100%);
-      padding: 2.5rem;
-      border-radius: 20px;
-      border: 2px solid rgba(0, 255, 65, 0.3);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .tech-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.2), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .tech-card:hover::before {
-      left: 100%;
-    }
-
-    .tech-card:hover {
-      transform: translateY(-15px) scale(1.02);
-      border-color: #00ff41;
-      box-shadow: 0 20px 60px rgba(0, 255, 65, 0.4);
-    }
-
-    .tech-icon {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-      filter: drop-shadow(0 0 15px rgba(0, 255, 65, 0.6));
-    }
-
-    .tech-title {
-      font-size: 1.5rem;
-      color: #00ff41;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .tech-description {
-      color: #aaa;
-      line-height: 1.8;
-      font-size: 1rem;
-    }
-
-    /* ========== CODE BLOCK TERMINAL ========== */
-    .code-terminal {
-      background: #0a0a0a;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid rgba(0, 255, 65, 0.3);
-      margin: 3rem 0;
-      box-shadow: 0 20px 60px rgba(0, 255, 65, 0.2);
-    }
-
-    .terminal-header {
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.2) 0%, rgba(0, 200, 50, 0.1) 100%);
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      border-bottom: 1px solid rgba(0, 255, 65, 0.3);
-    }
-
-    .terminal-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #ff5f56;
-    }
-
-    .terminal-dot:nth-child(2) { background: #ffbd2e; }
-    .terminal-dot:nth-child(3) { background: #27c93f; }
-
-    .terminal-title {
-      margin-left: 1rem;
-      color: #00ff41;
-      font-weight: 700;
-      font-family: 'Courier New', monospace;
-      font-size: 1.1rem;
-    }
-
-    .terminal-body {
-      padding: 2rem;
-      font-family: 'Courier New', monospace;
-      font-size: 1rem;
-      line-height: 1.8;
-      color: #00ff41;
-      max-height: 500px;
-      overflow-y: auto;
-    }
-
-    .terminal-body::-webkit-scrollbar {
-      width: 10px;
-    }
-
-    .terminal-body::-webkit-scrollbar-track {
-      background: #0a0a0a;
-    }
-
-    .terminal-body::-webkit-scrollbar-thumb {
-      background: #00ff41;
-      border-radius: 5px;
-    }
-
-    .code-comment {
-      color: #666;
-      font-style: italic;
-    }
-
-    .code-keyword {
-      color: #ff79c6;
-      font-weight: bold;
-    }
-
-    .code-string {
-      color: #f1fa8c;
-    }
-
-    /* ========== TIMELINE ========== */
-    .dev-timeline {
-      position: relative;
-      padding: 3rem 0;
-      margin: 4rem 0;
-    }
-
-    .timeline-item {
-      display: flex;
-      gap: 3rem;
-      margin-bottom: 4rem;
-      position: relative;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: 40px;
-      top: 80px;
-      bottom: -80px;
-      width: 3px;
-      background: linear-gradient(to bottom, #00ff41, #00cc33);
-    }
-
-    .timeline-item:last-child::before {
-      display: none;
-    }
-
-    .timeline-dot {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      flex-shrink: 0;
-      border: 5px solid rgba(0, 0, 0, 0.5);
-      box-shadow: 0 5px 25px rgba(0, 255, 65, 0.5);
-      z-index: 1;
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .timeline-item:hover .timeline-dot {
-      transform: scale(1.15) rotate(5deg);
-      box-shadow: 0 10px 40px rgba(0, 255, 65, 0.8);
-    }
-
-    .timeline-content {
-      flex: 1;
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.08) 0%, rgba(0, 200, 50, 0.04) 100%);
-      padding: 2.5rem;
-      border-radius: 20px;
-      border-left: 4px solid #00ff41;
-      transition: all 0.3s ease;
-    }
-
-    .timeline-content:hover {
-      transform: translateX(10px);
-      box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
-    }
-
-    .timeline-phase {
-      color: #00ff41;
-      font-weight: 800;
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .timeline-content h4 {
-      color: #00cc33;
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      font-weight: 700;
-    }
-
-    .timeline-content p {
-      color: #ccc;
-      line-height: 1.8;
-      font-size: 1.1rem;
-    }
-
-    /* ========== FOOTER ========== */
-    #footer {
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.1) 0%, rgba(0, 200, 50, 0.05) 100%);
-      border-top: 2px solid rgba(0, 255, 65, 0.3);
-      padding: 4rem 2rem 2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    #footer h2 {
-      color: #00ff41;
-      font-size: 2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 2rem;
-    }
-
-    #footer .contact a {
-      color: #00ff41;
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-      text-decoration: none;
-    }
-
-    #footer .contact a:hover {
-      color: #00cc33;
-      text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
-    }
-
-    #footer .copyright {
-      text-align: center;
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(0, 255, 65, 0.3);
-      color: #888;
-    }
-
-    /* ========== IMAGE STYLING ========== */
-    .image-showcase {
-      margin: 4rem 0;
-      border-radius: 25px;
-      overflow: hidden;
-      border: 3px solid #00ff41;
-      box-shadow: 0 0 60px rgba(0, 255, 65, 0.4);
-    }
-
-    .image-showcase img {
-      width: 100%;
-      display: block;
-    }
-
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 768px) {
-      #header { padding: 0 1.5rem; }
-      .hero-title { font-size: 3rem; }
-      .hero-icon { font-size: 4rem; }
-      .section-title { font-size: 2.5rem; }
-      .tech-stack { grid-template-columns: 1fr; }
-      .project-section { padding: 4rem 1.5rem; }
-      .timeline-item { flex-direction: column; gap: 1.5rem; }
-      .timeline-dot { width: 60px; height: 60px; font-size: 2rem; }
-    }
-  </style>
-</head>
-
-<body class="is-preload">
-
-  <!-- Matrix Background -->
-  <div class="matrix-bg" id="matrix"></div>
-
-  <div id="page-wrapper">
-
-    <!-- Header -->
-    <header id="header">
-      <h1><a href="../projects.html">Projects</a></h1>
-      <nav><a href="#menu">Menu</a></nav>
-    </header>
-
-    <!-- Menu -->
-    <nav id="menu">
-      <div class="inner">
-        <h2>Menu</h2>
-        <ul class="links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../bio.html">Bio</a></li>
-          <li><a href="../projects.html">Projects</a></li>
-          <li><a href="../experience.html">Experience</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
-        <a href="#" class="close">Close</a>
-      </div>
-    </nav>
-
-    <!-- Meta Banner -->
-    <div class="meta-banner" id="metaBanner">
-      <div class="banner-text">
-        <strong>🎯 META PROJECT:</strong> This website is itself an engineered system designed to communicate engineering work
-      </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <div class="hero-icon">💻</div>
-        <h1 class="hero-title">Portfolio Website</h1>
-        <p class="hero-subtitle">A Meta Engineering Project</p>
-        <p class="hero-description">
-          Treating communication as an engineering problem—this site is designed, structured, 
-          and optimized to convey technical work with clarity, honesty, and purpose
-        </p>
-      </div>
-    </section>
-
-    <!-- Main Content -->
-    <div id="main-content">
-
-      <!-- Overview -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">01</span>
-          <h2 class="section-title">The Meta Challenge</h2>
-          <p class="section-subtitle">Engineering Communication Itself</p>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering · Portfolio | Mouhameth Ba</title>
+<meta name="description" content="How can a recruiter assess a build in a minute and still inspect the details? A project index leads to case studies with test data, technical diagrams and working demonstrations.">
+<link rel="canonical" href="https://mouhamethba.com/projects/PersonalWebsiteProject.html">
+<meta property="og:title" content="Engineering · Portfolio | Mouhameth Ba">
+<meta property="og:image" content="https://mouhamethba.com/images/TreeRoot.jpg">
+<meta property="og:description" content="How can a recruiter assess a build in a minute and still inspect the details? A project index leads to case studies with test data, technical diagrams and working demonstrations.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#eac16e;--cream:#fff4d8;--line:#456453;--panel:#10352b}
+body{margin:0;background:#07241e;color:#dce7d5;font:1.04rem/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--gold);text-underline-offset:.26em}
+a:hover{color:white}
+:focus-visible{outline:3px solid #94e0bc;outline-offset:4px}
+.casebar,.casefoot,.study{width:min(76rem,92%);margin:auto}
+.casebar,.casefoot,.casebar nav,.caseactions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.casebar,.casefoot{padding:1.4rem 0}
+.casebar{border-bottom:1px solid var(--line)}
+.casebar a,.casefoot a{text-decoration:none;font-weight:650}
+.casebar a{color:var(--cream)}
+.casebar nav{font-size:.95rem;gap:clamp(.65rem,2vw,2rem)}
+.casebar a:hover,.casebar [aria-current]{color:var(--gold);text-decoration:underline}
+.casebar>a{font-size:1.25rem;letter-spacing:-.04em}
+.casebar>a:before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.65em;border:2px solid var(--gold);transform:rotate(45deg)}
+.casefoot{border-top:1px solid var(--line);padding-block:3rem}
+.casefoot span{color:var(--cream)}
+.skipcase{position:absolute;top:-10rem;background:#07241e;padding:1rem;z-index:9}
+.skipcase:focus{top:0}
+.study .lead{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(2rem,6vw,6rem) 0;background:radial-gradient(ellipse at 78% 45%,#21533d,transparent 56%)}
+.study h1,.study h2,.study h3{color:var(--cream);line-height:1.1;letter-spacing:-.04em;text-wrap:balance;margin:.45em 0}
+.study h1{font-size:clamp(2.5rem,5.8vw,5.4rem)}
+.study h1 span{color:var(--gold);display:block}
+.study h2{font-size:clamp(1.9rem,3.6vw,3.3rem)}
+.study h3{font-size:1.45rem;margin-top:1.5em}
+.kicker,.chapter:before,.tlp,.timeline-phase,.lead figcaption{font:700 .8rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--gold)}
+.study .lead p{font-size:1.14rem;max-width:51ch}
+.study figure{margin:0}
+.study img,.study video{display:block;max-width:100%;max-height:36rem;object-fit:contain;border-radius:1rem;margin:1.2rem auto}
+.study .lead :is(video,img){background:#051c17;width:100%;height:clamp(19rem,34vw,29rem);margin:0 0 .8rem;border:1px solid var(--line)}
+.study .lead .cover{object-fit:cover}
+.caseactions{justify-content:flex-start;margin-top:2rem}
+.action,.study summary{cursor:pointer;font-weight:700}
+.action{display:inline-block;color:#07241e;background:var(--gold);padding:.75rem 1.3rem;text-decoration:none;border-radius:2rem}
+.action:hover{color:#07241e;background:var(--cream)}
+.study .contents{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:1.2rem 0;font-size:.92rem}
+.study .contents a{text-decoration:none;color:var(--cream)}
+.study .contents a:hover{color:var(--gold);text-decoration:underline}
+.study{counter-reset:chap}
+.chapter{counter-increment:chap;border-top:1px solid var(--line);padding:clamp(2rem,5vw,4rem) 0;scroll-margin-top:1rem}
+.chapter:before{content:"/ " counter(chap,decimal-leading-zero)}
+.study p,.study li{max-width:82ch}
+.study strong,.study summary,.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{color:var(--gold)}
+.study li{margin-bottom:.8rem}
+.feature-grid,.hardware-grid,.tech-stack,.modgrid,.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem}
+.feature-block,.hardware-card,.tech-card,.modcard,.mbox,.study details,.study .calc,.pnode,.result-card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2vw,1.7rem);margin-block:.55rem;min-width:0}
+.feature-title,.hardware-title,.tech-title,.mn,.tlt,.mval{display:block;font-size:1.2rem;font-weight:bold}
+.study .mval{font-size:2rem}
+.tli,.timeline-item,.challenge-item,.lesson{border-left:2px solid var(--gold);padding:.5rem 1.3rem;margin:1.5rem 0}
+.study pre,.study .terminal-body,.scrollbox{overflow:auto;max-width:100%;background:#041b16;border-radius:.75rem;margin:1rem 0}
+.study pre,.study .terminal-body{padding:1rem;font: .92rem/1.65 monospace}
+.study table{border-collapse:collapse;width:100%;min-width:32rem}
+.study th,.study td{text-align:left;padding:.95rem;border-bottom:1px solid var(--line)}
+.study th{background:var(--panel);color:var(--gold)}
+.study iframe{width:100%;height:65vh;border:none}
+.calc input{display:block;width:100%;accent-color:var(--gold);margin:1.5rem 0}
+.calc output{color:var(--gold);font-size:1.4rem}
+.parr{transform:rotate(90deg);width:1rem;margin:auto}
+@media(max-width:760px){.study .lead{grid-template-columns:1fr;gap:2rem}.casebar nav{width:100%;justify-content:space-between;font-size:clamp(.75rem,3.4vw,.94rem);gap:.25rem}.study .lead :is(video,img){height:auto;max-height:24rem}.casefoot{align-items:start;flex-direction:column}.study ul{padding-left:1.25rem}}
+</style></head>
+<body>
+<a class="skipcase" href="#main">Skip to case study</a>
+<div role="banner" class="casebar"><a href="../index.html">Mouhameth Ba</a><nav aria-label="Portfolio"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../projects.html" aria-current="true">Projects</a><a href="../experience.html">Experience</a><a href="../contact.html">Contact</a></nav></div>
+<main id="main" class="study">
+<div class="lead">
+<div><a class="kicker" href="../projects.html">Projects</a> / <span class="kicker">Web development</span>
+<h1>Engineering <span>Portfolio</span></h1>
+<p>How can a recruiter assess a build in a minute and still inspect the details? A project index leads to case studies with test data, technical diagrams and working demonstrations.</p>
+<div class="caseactions"><a class="action" href="#part-3">Engineering view ↓</a><a href="#part-1">Explore the design</a></div></div>
+<figure><img fetchpriority="high" src="../images/TreeRoot.jpg" alt="Portfolio artwork" class="cover"><figcaption>Fig. 01 / Portfolio artwork</figcaption></figure>
+</div>
+<nav class="contents" aria-label="Case study sections"><a href="#part-1">Design brief</a>
+<a href="#part-2">Design Origin & Intent</a>
+<a href="#part-3">Engineering Mode</a>
+<a href="#part-4">System Architecture</a>
+<a href="#part-5">Development Process</a>
+<a href="#part-6">Technology Stack</a>
+<a href="#part-7">Design Philosophy</a>
+<a href="#part-8">Real Constraints</a>
+<a href="#part-9">Future Evolution</a></nav>
+<section class="chapter" id="part-1"><div class="section-header">
+          
+          <h2 class="section-title">Design brief</h2>
+          
         </div>
 
         <div class="content-card">
@@ -849,15 +112,11 @@
             By applying structure, constraints, and iteration to how projects are presented, 
             the website becomes an <strong>extension of the engineering work</strong> rather than just a container for it.
           </p>
-        </div>
-      </section>
-
-      <!-- Design Origin -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">02</span>
-          <h2 class="section-title">Design Origin & Intent</h2>
-          <p class="section-subtitle">Six Months Before a Single Line of Code</p>
+        </div></section>
+<section class="chapter" id="part-2"><div class="section-header">
+          
+          <h2 class="section-title">Design Origin &amp; Intent</h2>
+          
         </div>
 
         <div class="content-card">
@@ -876,29 +135,18 @@
           </p>
         </div>
 
-        <div class="image-showcase">
-          <img src="../images/portfolio-system.png" alt="Portfolio Website System Architecture" />
-        </div>
-      </section>
-
-      <!-- Engineering Mode -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">03</span>
+        
+      <div class="tech-stack"><a class="tech-card" href="../projects.html">01 / Filter projects</a><a class="tech-card" href="robotic-hand.html">02 / Inspect a case study</a><a class="tech-card" href="../contact.html">03 / Start a conversation</a></div></section>
+<section class="chapter" id="part-3"><div class="section-header">
+          
           <h2 class="section-title">Engineering Mode</h2>
-          <p class="section-subtitle">System-Level Analysis</p>
+          
         </div>
 
         <div class="engineering-mode">
-          <div class="engineering-toggle">
-            <h3>Toggle Engineering View</h3>
-            <label class="toggle-switch">
-              <input type="checkbox" id="engToggle">
-              <span class="slider"></span>
-            </label>
-          </div>
+          
 
-          <div id="engineeringContent" class="engineering-content">
+          <details><summary>Explore the engineering decisions</summary>
             <p>
               When viewed through an engineering lens, the portfolio functions as a 
               <strong>structured information system</strong> optimized for fast comprehension and accurate evaluation.
@@ -913,25 +161,21 @@
               <li><strong>Success Metric:</strong> Reviewer can accurately assess technical depth within 90 seconds per project</li>
             </ul>
 
-            <p style="margin-top: 2rem; color: #00ff41; font-weight: 600;">
+            <p>
               This optional layer allows engineers to analyze the website as a system, 
               while keeping the default experience simple and accessible to non-technical reviewers.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- System Architecture -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">04</span>
+          </details>
+        </div></section>
+<section class="chapter" id="part-4"><div class="section-header">
+          
           <h2 class="section-title">System Architecture</h2>
-          <p class="section-subtitle">Modular Information Design</p>
+          
         </div>
 
         <div class="tech-stack">
           <div class="tech-card">
-            <span class="tech-icon">🏠</span>
+            
             <h3 class="tech-title">Home</h3>
             <p class="tech-description">
               High-level signal and identity. First impression optimization. 
@@ -940,7 +184,7 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">🤖</span>
+            
             <h3 class="tech-title">Projects</h3>
             <p class="tech-description">
               Engineering decisions, behavior architectures, and measurable results. 
@@ -949,7 +193,7 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">👤</span>
+            
             <h3 class="tech-title">Bio</h3>
             <p class="tech-description">
               Context and technical trajectory. Personal story that explains 
@@ -958,7 +202,7 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">💼</span>
+            
             <h3 class="tech-title">Experience</h3>
             <p class="tech-description">
               Real-world exposure, industrial constraints, and practical problem-solving. 
@@ -967,22 +211,18 @@
           </div>
         </div>
 
-        <div class="content-card" style="margin-top: 4rem;">
+        <div class="content-card">
           <p>
             This modular separation prevents <strong>information overload</strong> while allowing deeper exploration when needed. 
             Each page serves a defined function and communicates a specific layer of technical depth. 
             The structure is designed to scale—as technical work grows in complexity, new content can be added 
             without redesigning the entire system.
           </p>
-        </div>
-      </section>
-
-      <!-- Development Timeline -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">05</span>
+        </div></section>
+<section class="chapter" id="part-5"><div class="section-header">
+          
           <h2 class="section-title">Development Process</h2>
-          <p class="section-subtitle">From Concept to Deployment</p>
+          
         </div>
 
         <div class="dev-timeline">
@@ -990,7 +230,7 @@
             <div class="timeline-dot">💭</div>
             <div class="timeline-content">
               <div class="timeline-phase">Phase 1</div>
-              <h4>Conceptual Design (6 Months)</h4>
+              <h3>Conceptual Design (6 Months)</h3>
               <p>
                 For nearly six months, the structure and intent were developed mentally before any coding began. 
                 Questions like "What does a recruiter need to understand first?" and "How much technical depth is too much?" 
@@ -1004,7 +244,7 @@
             <div class="timeline-dot">📐</div>
             <div class="timeline-content">
               <div class="timeline-phase">Phase 2</div>
-              <h4>Structural Planning</h4>
+              <h3>Structural Planning</h3>
               <p>
                 Before implementation, the site was broken down into functional pages, each serving a specific role. 
                 Landing pages provide high-level signal, project pages handle detailed explanations, 
@@ -1018,7 +258,7 @@
             <div class="timeline-dot">⚙️</div>
             <div class="timeline-content">
               <div class="timeline-phase">Phase 3</div>
-              <h4>Technology Selection</h4>
+              <h3>Technology Selection</h3>
               <p>
                 The website was intentionally built using lightweight and transparent tools to maintain full control 
                 over structure and behavior. HTML5 provides semantic structure, CSS handles layout and visual hierarchy, 
@@ -1032,7 +272,7 @@
             <div class="timeline-dot">🔨</div>
             <div class="timeline-content">
               <div class="timeline-phase">Phase 4</div>
-              <h4>Implementation & Iteration</h4>
+              <h3>Implementation &amp; Iteration</h3>
               <p>
                 Development followed an iterative approach—build a section, test comprehension, refine structure, repeat. 
                 Early versions were too technical. Later versions were too vague. The final design balances clarity 
@@ -1045,7 +285,7 @@
             <div class="timeline-dot">🚀</div>
             <div class="timeline-content">
               <div class="timeline-phase">Phase 5</div>
-              <h4>Deployment & Evolution</h4>
+              <h3>Deployment &amp; Evolution</h3>
               <p>
                 The site launched with core content in place, but it's designed to evolve. As projects increase in complexity, 
                 the structure allows for deeper documentation without redesigning the system. Future additions include 
@@ -1053,15 +293,11 @@
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Tech Stack -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">06</span>
+        </div></section>
+<section class="chapter" id="part-6"><div class="section-header">
+          
           <h2 class="section-title">Technology Stack</h2>
-          <p class="section-subtitle">Tools & Implementation</p>
+          
         </div>
 
         <div class="code-terminal">
@@ -1072,7 +308,7 @@
             <span class="terminal-title">tech_stack.config</span>
           </div>
           <div class="terminal-body">
-            <pre><code><span class="code-comment">// Core Technologies</span>
+            <pre tabindex="0"><code><span class="code-comment">// Core Technologies</span>
 <span class="code-keyword">const</span> techStack = {
   <span class="code-string">"structure"</span>: <span class="code-string">"HTML5"</span>,        <span class="code-comment">// Semantic markup</span>
   <span class="code-string">"styling"</span>: <span class="code-string">"CSS3"</span>,          <span class="code-comment">// Visual hierarchy</span>
@@ -1097,9 +333,9 @@
           </div>
         </div>
 
-        <div class="tech-stack" style="margin-top: 4rem;">
+        <div class="tech-stack">
           <div class="tech-card">
-            <span class="tech-icon">📝</span>
+            
             <h3 class="tech-title">HTML5</h3>
             <p class="tech-description">
               Semantic structure ensures content is accessible, indexable, and maintainable. 
@@ -1108,7 +344,7 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">🎨</span>
+            
             <h3 class="tech-title">CSS3</h3>
             <p class="tech-description">
               Custom styling creates visual hierarchy without distracting from content. 
@@ -1117,7 +353,7 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">⚡</span>
+            
             <h3 class="tech-title">JavaScript</h3>
             <p class="tech-description">
               Minimal, purposeful interactions enhance usability without adding complexity. 
@@ -1126,22 +362,18 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">🔄</span>
-            <h3 class="tech-title">Git & GitHub</h3>
+            
+            <h3 class="tech-title">Git &amp; GitHub</h3>
             <p class="tech-description">
               Version control tracks every iteration and decision. GitHub Pages provides 
               free, reliable hosting with built-in deployment.
             </p>
           </div>
-        </div>
-      </section>
-
-      <!-- Design Philosophy -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">07</span>
+        </div></section>
+<section class="chapter" id="part-7"><div class="section-header">
+          
           <h2 class="section-title">Design Philosophy</h2>
-          <p class="section-subtitle">Principles Over Trends</p>
+          
         </div>
 
         <div class="content-card">
@@ -1160,29 +392,25 @@
             and iterative refinement—are applied here at a higher level. Engineering communication is itself 
             an engineering challenge.
           </p>
-        </div>
-      </section>
-
-      <!-- Constraints & Tradeoffs -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">08</span>
+        </div></section>
+<section class="chapter" id="part-8"><div class="section-header">
+          
           <h2 class="section-title">Real Constraints</h2>
-          <p class="section-subtitle">Designed Under Pressure</p>
+          
         </div>
 
         <div class="tech-stack">
           <div class="tech-card">
-            <span class="tech-icon">⏱️</span>
+            
             <h3 class="tech-title">Time Constraint</h3>
             <p class="tech-description">
-              Recruiters may spend less than 2 minutes on a portfolio. 
+              Recruiters often need to assess a project quickly. 
               Every element must justify its existence—no decoration for decoration's sake.
             </p>
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">🔍</span>
+            
             <h3 class="tech-title">Skepticism</h3>
             <p class="tech-description">
               Engineers are skeptical of vague claims and marketing language. 
@@ -1191,7 +419,7 @@
           </div>
 
           <div class="tech-card">
-            <span class="tech-icon">🎯</span>
+            
             <h3 class="tech-title">Clarity</h3>
             <p class="tech-description">
               Visual noise reduces technical credibility. Clean design signals 
@@ -1200,22 +428,18 @@
           </div>
         </div>
 
-        <div class="content-card" style="margin-top: 4rem;">
+        <div class="content-card">
           <p>
             The design intentionally sacrifices animation-heavy visuals and marketing language 
             in favor of <strong>clarity, structure, and traceable logic</strong>. These constraints aren't limitations—they're 
             design decisions that reflect how real engineering systems are built: with purpose, under pressure, 
             optimizing for what actually matters.
           </p>
-        </div>
-      </section>
-
-      <!-- Future Evolution -->
-      <section class="project-section">
-        <div class="section-header">
-          <span class="section-number">09</span>
+        </div></section>
+<section class="chapter" id="part-9"><div class="section-header">
+          
           <h2 class="section-title">Future Evolution</h2>
-          <p class="section-subtitle">Designed to Scale</p>
+          
         </div>
 
         <div class="content-card">
@@ -1223,126 +447,28 @@
             This website is designed to evolve alongside future engineering work. As projects increase in complexity, 
             the structure allows for deeper documentation without redesigning the system. Planned additions include:
           </p>
-          <ul style="list-style: none; padding: 2rem 0 0 0;">
-            <li style="padding: 1rem 0 1rem 2rem; position: relative; color: #aaa; font-size: 1.1rem;">
-              <span style="position: absolute; left: 0; color: #00ff41; font-weight: bold; font-size: 1.5rem;">▹</span>
+          <ul>
+            <li>
+              <span>▹</span>
               Additional technical deep dives for complex systems
             </li>
-            <li style="padding: 1rem 0 1rem 2rem; position: relative; color: #aaa; font-size: 1.1rem;">
-              <span style="position: absolute; left: 0; color: #00ff41; font-weight: bold; font-size: 1.5rem;">▹</span>
+            <li>
+              <span>▹</span>
               More interactive system diagrams and visualizations
             </li>
-            <li style="padding: 1rem 0 1rem 2rem; position: relative; color: #aaa; font-size: 1.1rem;">
-              <span style="position: absolute; left: 0; color: #00ff41; font-weight: bold; font-size: 1.5rem;">▹</span>
+            <li>
+              <span>▹</span>
               Expanded project documentation as work progresses
             </li>
-            <li style="padding: 1rem 0 1rem 2rem; position: relative; color: #aaa; font-size: 1.1rem;">
-              <span style="position: absolute; left: 0; color: #00ff41; font-weight: bold; font-size: 1.5rem;">▹</span>
+            <li>
+              <span>▹</span>
               Potentially integrated demos and live system interactions
             </li>
           </ul>
-          <p style="margin-top: 2rem; color: #00ff41; font-weight: 600; font-size: 1.2rem;">
+          <p>
             The platform adapts to complexity rather than fighting it—just like good engineering should.
           </p>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- Footer -->
-    <section id="footer">
-      <div class="inner">
-        <h2 class="major">Get in touch</h2>
-        <ul class="contact">
-          <li class="icon solid fa-envelope">
-            <a href="mailto:ibnoury17@gmail.com">ibnoury17@gmail.com</a>
-          </li>
-          <li class="icon brands fa-linkedin">
-            <a href="https://www.linkedin.com/in/mouhameth-ba-588b82207/" target="_blank">LinkedIn</a>
-          </li>
-        </ul>
-        <ul class="copyright">
-          <li>&copy; Mouhameth Ba. All rights reserved.</li>
-          <li>Dina metti, waaye dinagnu am ndam</li>
-        </ul>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Scripts -->
-  <script src="../assets/js/jquery.min.js"></script>
-  <script src="../assets/js/jquery.scrollex.min.js"></script>
-  <script src="../assets/js/browser.min.js"></script>
-  <script src="../assets/js/breakpoints.min.js"></script>
-  <script src="../assets/js/util.js"></script>
-  <script src="../assets/js/main.js"></script>
-
-  <script>
-    // Matrix Rain Effect
-    function createMatrixRain() {
-      const matrix = document.getElementById('matrix');
-      const columns = Math.floor(window.innerWidth / 20);
-      
-      for (let i = 0; i < columns; i++) {
-        const column = document.createElement('div');
-        column.className = 'matrix-column';
-        column.style.left = (i * 20) + 'px';
-        column.style.animationDuration = (5 + Math.random() * 10) + 's';
-        column.style.animationDelay = Math.random() * 5 + 's';
-        
-        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-        let text = '';
-        for (let j = 0; j < 30; j++) {
-          text += chars[Math.floor(Math.random() * chars.length)] + '<br>';
-        }
-        column.innerHTML = text;
-        matrix.appendChild(column);
-      }
-    }
-
-    // Engineering Mode Toggle
-    const toggle = document.getElementById('engToggle');
-    const content = document.getElementById('engineeringContent');
-
-    toggle.addEventListener('change', () => {
-      content.classList.toggle('active');
-    });
-
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.project-section').forEach(section => {
-      observer.observe(section);
-    });
-
-    // Header scroll effect
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      const banner = document.getElementById('metaBanner');
-      
-      if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-        if (window.scrollY > 500) {
-          banner.style.display = 'none';
-        }
-      } else {
-        header.classList.remove('scrolled');
-        banner.style.display = 'block';
-      }
-    });
-
-    // Initialize
-    document.addEventListener('DOMContentLoaded', () => {
-      createMatrixRain();
-    });
-  </script>
-
-</body>
-</html>
+        </div></section>
+</main>
+<div role="contentinfo" class="casefoot"><a href="../projects.html">← All projects</a><span lang="wo">Dina metti, waaye dinagnu ci Geneu</span><a href="../contact.html#quick-message">Contact Mouhameth</a><a href="robotic-hand.html">Next project · Robotic hand →</a></div>
+</body></html>
