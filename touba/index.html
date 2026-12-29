@@ -576,6 +576,20 @@ main #about,main #visit,.welcomePage .communityMedia{display:none!important}
 #stories .welcomeTop p,#stories .welcomeGiving>div:first-child p,#stories .welcomeCards a{color:#fff9eb!important}
 #stories .welcomeGiving>div:first-child h2{color:#f5cf81!important}
 .welcomePage #about,.welcomePage #visit{scroll-margin-top:300vh}
+.dahiraPurpose{margin:clamp(28px,4vw,58px) 0 26px}
+.purposePair,.valuesPanel>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.purposePair{padding:0 3%;gap:8%;margin-bottom:36px}
+#stories .dahiraPurpose h2{font:500 clamp(2rem,3.5vw,3.1rem)/1.1 'EB Garamond';color:#063e34;margin:0 0 12px}
+#stories .dahiraPurpose p{margin:0;color:#234b41;line-height:1.65}
+.purposePair h2:before{content:"";display:block;width:54px;height:3px;background:linear-gradient(90deg,#b17c27,#eac777);margin-bottom:18px}
+.valuesPanel{background:#f9efd3;border:1px solid #debf7f;border-radius:20px;padding:clamp(22px,3vw,38px)}
+.valuesPanel>div{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px}
+#stories .valuesPanel h3{font:500 1.55rem 'EB Garamond';color:#063e34;margin:0 0 6px}
+.valuesPanel h3:before{content:'✧';color:#976715;margin-right:8px;font-size:1.1rem}
+#stories .valuesPanel p{font-size:.94rem}
+@media(max-width:900px){.valuesPanel>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.purposePair{grid-template-columns:1fr;gap:24px;margin-bottom:24px}}
+@media(max-width:480px){.valuesPanel>div{grid-template-columns:1fr;gap:16px}}
 </style>
 </style>
 </style><header><a class="brand" href="#"><span class="mark"><img src="media/9.png" alt="Khadimur Rassul Islamic Center of Michigan"></span><div>Keur Serigne Touba<small>DETROIT</small></div></a>
@@ -1517,6 +1531,18 @@ function welcomeRoute(){
  const lead=visit?t('Welcome to Keur Serigne Touba. Come for prayer, listen to Khassidas, or meet the Detroit Dahira.','Bienvenue à Keur Serigne Touba. Venez prier, écouter les khassaïdes ou rencontrer le dahira de Detroit.','Dalal ak jàmm ci Keur Serigne Touba. Ñëwal julli, déglu xasaayid yi te xam daayira bi.'):t('Discover the people, gatherings and recitations of Keur Serigne Touba in Detroit.','Découvrez les membres, les rencontres et les récitations de Keur Serigne Touba à Detroit.','Xamal waa Keur Serigne Touba ci Detroit, seen ndaje ak seen xasaayid.')
  shell.innerHTML='<div class="welcomeTop"><div><small>KEUR SERIGNE TOUBA　✦　DETROIT</small><h1>'+intro+'</h1><p>'+lead+'</p></div><img alt="" src="'+photoFiles[visit?'3-0':'4-13']+'"></div>'
  if(about){
+ const purpose=document.createElement('div')
+ purpose.className='dahiraPurpose'
+ const mission=t('At Keur Serigne Touba, we gather to worship Allah, study the Qur’an, and follow the teachings of Cheikh Ahmadou Bamba. We put those teachings into practice by serving one another and our neighbors in Detroit.','À Keur Serigne Touba, nous nous réunissons pour adorer Allah, étudier le Coran et suivre les enseignements de Cheikh Ahmadou Bamba. Nous les mettons en pratique en nous entraidant et en servant nos voisins à Detroit.','Ci Keur Serigne Touba, danuy daje ngir jaamu Yàlla, jàng Alxuraan te topp njàngalem Seriñ Tuubaa. Danuy jëfe njàngale yooyu ci dimbalante ak liggéeyal sunuy dëkkandoo ci Detroit.')
+ const vision=t('We envision a Detroit where every generation of Mourides feels at home. Children learn Khassidas alongside their elders, newcomers find a place in the Dahira, and our ties to Touba grow stronger.','Nous rêvons d’un Detroit où chaque génération de mourides se sent chez elle. Les enfants apprennent les khassaïdes auprès de leurs aînés, les nouveaux venus trouvent leur place dans le dahira et nos liens avec Touba se renforcent.','Sunu yéene mooy ñépp ci Detroit, mag ak ndaw, yëg ne ñu ngi seen kër. Xale yi di jàng xasaayid ci sunuy mag, ñi bees di am seen bérab ci daayira bi, te sunu diggante ak Tuubaa di gën a dëgër.')
+ const values=[
+ [t('Faith','Foi','Ngëm'),t('We make time for prayer and remembrance of Allah.','Nous consacrons du temps à la prière et au rappel d’Allah.','Danuy jox julli ak fàttaliku Yàlla seen waxtu.')],
+ [t('Learning','Transmission','Njàng'),t('We share what we learn across generations.','Nous partageons nos savoirs entre générations.','Mag ak ndaw dañuy séddoo li ñu jàng.')],
+ [t('Service','Service','Liggéey'),t('We prepare meals, care for our center, and lend a hand where needed.','Nous préparons les repas, entretenons le centre et aidons ceux qui en ont besoin.','Danuy togg, toppatoo sunu kër te dimbali ñi ko soxla.')],
+ [t('Hospitality','Hospitalité','Terànga'),t('We greet each guest and help first-time visitors feel at home.','Nous accueillons chaque visiteur et aidons les nouveaux venus à se sentir chez eux.','Danuy dalal gan gu nekk te tax ñi bees yëg ne ñu ngi seen kër.')]
+ ]
+ purpose.innerHTML='<div class="purposePair"><div><h2>'+t('Our mission','Notre mission','Sunu sas')+'</h2><p>'+mission+'</p></div><div><h2>'+t('Our vision','Notre vision','Sunu yéene')+'</h2><p>'+vision+'</p></div></div><div class="valuesPanel"><h2>'+t('Our values','Nos valeurs','Li nu gëm')+'</h2><div>'+values.map(([name,copy])=>'<div><h3>'+name+'</h3><p>'+copy+'</p></div>').join('')+'</div></div>'
+ shell.append(purpose)
  const cards=overview.querySelector('.communityMedia')
  const holder=document.createElement('div')
  holder.className='welcomeCards'
