@@ -1163,9 +1163,9 @@ function viewSpeaker(i){
  q('#swapPic').onclick=()=>viewSpeaker(1-i)
 }
 function hub(){
- q('#communityHub').innerHTML='<div class="label">'+t('Take part','Participer','Bokk')+'</div><div class="hubRow"><button class="btn" id="helpD">'+t('Volunteer','Devenir bénévole','Joxe ndimbal')+'</button><a href="'+mailD('Detroit · WhatsApp invitation')+'">'+t('Request a WhatsApp invite','Invitation WhatsApp','Bokk ci WhatsApp')+' ↗</a><a href="'+mailD('Detroit · Livestream link')+'">'+t('Request broadcast link','Demander le direct','Laaj lëkkalekaayu direct')+' ↗</a><a href="https://toubamichigan.yourwebsitespace.com/video.html">'+t('Video archive','Vidéos','Wideo yi')+' ↗</a></div>'
+ q('#communityHub').innerHTML='<div class="label">'+t('Take part','Participer','Bokk')+'</div><div class="hubRow"><button class="btn" id="helpD">'+t('Volunteer for an event','Aider lors d’un événement','Jàppale ci ndaje')+'</button><a href="'+mailD('Detroit · WhatsApp invitation')+'">'+t('Request a WhatsApp invite','Invitation WhatsApp','Bokk ci WhatsApp')+' ↗</a><a href="'+mailD('Detroit · Livestream link')+'">'+t('Request broadcast link','Demander le direct','Laaj lëkkalekaayu direct')+' ↗</a><a href="https://toubamichigan.yourwebsitespace.com/video.html">'+t('Video archive','Vidéos','Wideo yi')+' ↗</a></div>'
  q('#helpD').onclick=()=>{
- show('<form id="volunteer"><h2>'+t('Volunteer in Detroit','Bénévolat à Detroit','Joxe ndimbal')+'</h2><label>'+t('Name','Nom','Tur')+'<input required maxlength="70" name="who"></label><label>'+t('How would you like to help?','Comment aider ?','Lan ngay def?')+'<input required name="how" maxlength="220"></label><label>'+t('Availability','Disponibilités','Waxtu')+'<input required name="when" maxlength="120"></label><p>'+t('Send the draft in your email app to reach the Dahira.','Envoyez le courriel pour joindre la Dahira.','Yónneel bataaxal bi ci daayira bi.')+'</p><button class="btn">'+t('Prepare email','Préparer le courriel','Waajal bataaxal')+'</button></form>')
+ show('<form id="volunteer"><h2>'+t('Event volunteering','Bénévolat événementiel','Jàppale ci ndaje')+'</h2><label>'+t('Name','Nom','Tur')+'<input required maxlength="70" name="who"></label><label>'+t("Event","Événement","Ndaje")+'<input name="gathering" required maxlength="100"></label><label>'+t('How would you like to help?','Comment aider ?','Lan ngay def?')+'<input required name="how" maxlength="220"></label><label>'+t('Availability','Disponibilités','Waxtu')+'<input required name="when" maxlength="120"></label><p>'+t('Send the draft in your email app to reach the Dahira.','Envoyez le courriel pour joindre la Dahira.','Yónneel bataaxal bi ci daayira bi.')+'</p><button class="btn">'+t('Prepare email','Préparer le courriel','Waajal bataaxal')+'</button></form>')
  q('#volunteer').onsubmit=e=>{e.preventDefault();location.href=mailD('Detroit · Volunteer',[...new FormData(e.target).values()].join('\n'))}
  }
  q('#communityHub').insertAdjacentHTML('beforeend','')
@@ -1371,7 +1371,7 @@ galleryRoute()
  if(pending||document.hidden||modal.open)return
  pending=true
  try{
- const res=await fetch('./gallery.json',{cache:'no-store'})
+ let res;if(location.hostname==='mouhamethba.com')try{res=await fetch('https://raw.githubusercontent.com/IbnOury17/Mouhamethba/main/touba/gallery.json',{cache:'no-store',signal:AbortSignal.timeout(5000)})}catch{};if(!res?.ok)res=await fetch('./gallery.json',{cache:'no-store'})
  if(!res.ok)return
  const data=await res.json(),stamp=JSON.stringify(data)
  if(stamp===last||modal.open)return
@@ -1572,7 +1572,79 @@ welcomeRoute()
 window.addEventListener('load',()=>{
  if(['#about','#visit'].includes(location.hash))requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))
 })
-</script><!--Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+</script><!--dahira-start--><style>.teamK,.timelineK,.learnK{margin:42px auto;color:#053e34}.teamK small,.eventK small{font:700 .72rem/1.4 'DM Sans';letter-spacing:.13em;text-transform:uppercase;color:#875719}.rosterK{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px;margin:24px 0}.rosterK article{margin:0!important;padding:24px 18px!important;border-radius:19px;background:#fffaf0;border:1px solid #dfca99;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .35s}.rosterK span{display:grid;place-items:center;width:96px;height:112px;border-radius:52px 52px 9px 9px;background:linear-gradient(135deg,#146851,#022f29);color:#f7da97;font:30px 'EB Garamond';outline:1px solid #dab96d;outline-offset:-6px;margin:0 auto 21px}.teamK h3,.eventK h3{font:600 1.6rem/1.08 'EB Garamond';margin:10px 0 20px;color:inherit}.rosterK h3{flex:1}.rosterK article div{width:100%;display:flex;justify-content:space-between;border-top:1px solid #e1d7be;padding:8px 0;font-size:.85rem}.joinK,.eventK,.newsK{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:#053e34;color:#fff9e9;padding:30px;border-radius:20px}.joinK{justify-content:space-between}.joinK .btn,.eventK .btn{background:#f5d58d;color:#053e34}.joinK h3{margin:0 0 5px!important;color:#fff9e9!important}.newsK{border-radius:0;padding:10px;gap:8px}.newsK button,.newsK a{background:none;border:0;color:#ffe3a5;padding:9px;font-weight:600}.newsK a{width:min(60%,540px);text-align:center;overflow-wrap:anywhere}.eventK{width:min(92%,1100px);margin:30px auto;text-align:center;background:radial-gradient(ellipse at top,#13634f,#022f28)}.eventK h3{font-size:2.6rem;margin-bottom:8px}.eventK small,.eventK time{color:#ffe1a2}.eventK time{display:block;font:600 1.35rem 'DM Sans';font-variant-numeric:tabular-nums;margin:16px}.eventK img,.featureK{max-width:100%;max-height:420px;object-fit:contain;border-radius:14px}.timelineK button,.learnK details{display:block;width:100%;background:#fff9ea;color:#053e34;border:0;border-bottom:1px solid #d6bb7e;padding:18px;text-align:left;font:600 1rem 'DM Sans'}.timelineK strong{display:block;color:#915d17;font-size:.83rem;margin-bottom:5px}.learnK p{color:#053e34;line-height:1.7}.learnK summary{cursor:pointer}.learnK a{color:#80520f}.timelineK button:hover{background:#f5dea5}article[id^=part]{scroll-margin-top:110px}.bulletinK{display:inline-block;margin:18px 0}.progressK progress{width:100%;accent-color:#075641}
+@media(prefers-reduced-motion:no-preference){.rosterK article:hover{transform:translateY(-5px)}#doors .rosette{animation:kTurn 140s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes kTurn{to{rotate:360deg}}#doors .opening .welcome{animation:kEntry .74s both}@keyframes kEntry{from{opacity:.15;scale:.88}to{opacity:1;scale:1}}nav.open{animation:kSlide .28s ease-out}@keyframes kSlide{from{opacity:0;translate:0 -10px}}}
+@media(max-width:540px){.rosterK{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rosterK article{padding:15px 8px!important}.rosterK small{letter-spacing:.05em;font-size:.63rem}.rosterK h3{font-size:1.24rem;overflow-wrap:anywhere}.newsK{gap:0}.newsK a{font-size:.84rem}.joinK{padding:20px}}
+</style><script>;(function(){
+const people=[['MT','Mame Thierno','Dieuwrine'],['M','Moussa','President|Président|Njiit'],['AMF','Adjaratou Maame Fatou','Women’s President|Présidente des femmes|Njiitu jigéen ñi'],['AC','Ablaye Cissokho','Secretary|Secrétaire|Sekreter']]
+const el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls})
+const label='Volunteer for an event|Aider lors d’un événement|Jàppale ci ndaje'
+const strip=el('div','newsK'),panel=el('div','eventK'),learn=el('div','learnK')
+q('#prayers').before(strip);q('#events').after(panel);q('#deck').after(learn)
+let data={},pos=0,items=[],deadline
+function rotate(i){
+ pos=(i+items.length)%items.length
+ strip.querySelector('a').textContent=items[pos][0]+'  ↗'
+ strip.querySelector('a').href=items[pos][1]
+}
+function clock(){
+ const out=panel.querySelector('time')
+ if(!out)return
+ let sec=Math.ceil((deadline-Date.now())/1000)
+ if(sec<=0)return renderEvent()
+ out.textContent=Math.floor(sec/86400)+' '+local('days|jours|fan')+' · '+[Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60].map(x=>String(x).padStart(2,'0')).join(':')
+}
+function renderEvent(){
+ const now=new Date(),day=new Date(now.toLocaleString('en-US',{timeZone:'America/Detroit'}))
+ day.setDate(day.getDate()+(5-day.getDay()+7)%7+(day.getDay()===5&&day.getHours()>=14?7:0))
+ const date=[day.getFullYear(),String(day.getMonth()+1).padStart(2,'0'),String(day.getDate()).padStart(2,'0')].join('-')
+ const noon=new Date(date+'T18:00:00Z')
+ const friday=+noon+(14-Number(noon.toLocaleString('en-US',{timeZone:'America/Detroit',hour:'numeric',hourCycle:'h23'})))*3600000
+ const custom=data.title&&Date.parse(data.date)>Date.now()
+ deadline=custom?Date.parse(data.date):friday
+ let title=custom?data.title:'Jumu’ah'
+ panel.innerHTML='<div><small>DETROIT · MI</small><h3></h3><span></span><time></time><button class="btn">'+local(label)+'</button></div>'
+ panel.querySelector('h3').textContent=title
+ panel.querySelector('span').textContent=new Date(deadline).toLocaleString(['en-US','fr-FR','wo-SN'][l],{timeZone:'America/Detroit',dateStyle:'full',timeStyle:'short'})
+ panel.querySelector('button').onclick=()=>{q('#helpD').click();q('#volunteer [name=gathering]').value=title}
+ if(custom&&data.flyer?.startsWith('data:image/')){let im=new Image();im.src=data.flyer;im.alt=title;panel.append(im)}
+ items=[[local('Explore our community|Découvrir le dahira|Xam sunu daayira'),'#about'],[title+' · Detroit','#events'],[local('Listen to Khassidas|Écouter les khassaïdes|Déglu xasaayid'),'#listen']]
+ if(data.notice)items.unshift([data.notice,'#events'])
+ strip.innerHTML='<button aria-label="Previous">‹</button><a></a><button aria-label="Next">›</button><button aria-label="Pause" aria-pressed="false">Ⅱ</button>'
+ let [prev,next,pause]=strip.querySelectorAll('button')
+ prev.onclick=()=>rotate(pos-1);next.onclick=()=>rotate(pos+1)
+ pause.onclick=()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-pressed',paused)}
+ if(paused)pause.onclick(),pause.onclick()
+ rotate(0);clock()
+}
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+setInterval(()=>{if(!paused&&!document.hidden&&!strip.matches(':hover,:focus-within'))rotate(pos+1)},8500)
+setInterval(clock,1000)
+function render(){
+ renderEvent()
+ const page=q('.welcomePage .welcomeCards')
+ if(page&&!q('.teamK')){
+ const team=el('div','teamK')
+ team.innerHTML='<small>KEUR SERIGNE TOUBA · DETROIT</small><h2>'+local('Leadership & committees|Direction et commissions|Njiit yi ak kurél yi')+'</h2><div class="rosterK">'+people.map(([initials,name,role])=>'<article><span aria-hidden="true">'+initials+'</span><small>'+local(role)+'</small><h3>'+name+'</h3><div>'+local('Phone|Téléphone|Telefon')+' <b>—</b></div><div>Email <b>—</b></div></article>').join('')+'</div><div class="joinK"><div><h3>'+local('Membership|Adhésion|Bokk ci daayira bi')+'</h3>'+local('Registration form coming soon.|Formulaire d’adhésion à venir.|Formileer bi dina ñëw.')+'</div><button class="btn">'+local(label)+'</button></div>'
+ page.before(team);team.querySelector('button').onclick=()=>q('#helpD').click()
+ if(data.photo?.startsWith('data:image/')){let im=new Image();im.src=data.photo;im.alt=data.caption||'';team.after(im);im.className='featureK'}
+ }
+ const first=q('#part0')
+ if(first&&location.hash==='#history-bamba'&&!q('.timelineK')){
+ const row=el('div','timelineK')
+ row.innerHTML='<h2>'+local('A life of devotion|Une vie de dévotion|Dundu jaamu Yàlla')+'</h2>'+bio.map((b,i)=>'<button data-i="'+i+'"><strong>'+b[0]+'</strong>'+local(b[1])+' ↘</button>').join('')
+ first.before(row)
+ row.querySelectorAll('button').forEach(b=>b.onclick=()=>{let a=q('#part'+b.dataset.i);a.tabIndex=-1;a.focus({preventScroll:true});a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
+ }
+ learn.innerHTML='<details><summary>'+local('New to the Mouride path?|Découvrir la voie mouride|Xam yoonu murit')+'</summary><p>'+local(stories[1][4][0][2])+'</p><a href="#history-bamba">'+local('Life and teachings|Vie et enseignements|Dund ak njàngale')+' ↗</a></details><details><summary>'+local('Reading the Khassidas|Lire les khassaïdes|Jàng xasaayid')+'</summary><p>'+local(stories[1][4][2][2])+'</p><a href="#listen">'+local('Listening room|Espace d’écoute|Déglukaay')+' ↗</a></details><details><summary>18 Safar · Grand Magal</summary><p>'+local(stories[0][4][2][2])+'</p><a href="#history-touba">Touba ↗</a></details>'
+ if(!q('.bulletinK')){let a=el('a','bulletinK');a.href='mailto:FKRM2021@outlook.com?subject=Detroit%20newsletter%20signup&body=Please%20add%20me%20to%20the%20Dahira%20email%20list.';q('#communityHub').append(a)}
+ q('.bulletinK').textContent=local('Request email updates ↗|Recevoir les nouvelles par courriel ↗|Laaj xibaar ci email ↗')
+ if(data.goal>0&&data.total>=0&&!q('.progressK')){const p=el('div','progressK');p.textContent='$'+data.total+' / $'+data.goal;const meter=el('progress','');meter.max=data.goal;meter.value=data.total;p.append(meter);q('#give h2').after(p)}
+}
+render();window.addEventListener('hashchange',render);langD.addEventListener('change',render)
+if(location.protocol.startsWith('http'))fetch('./community.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v; q('.teamK')?.remove();render()}).catch(()=>{})
+})()
+</script><!--dahira-end--><!--Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
