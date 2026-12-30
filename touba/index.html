@@ -1418,6 +1418,7 @@ const occasions=[
 ]
 const eventPosts=['DborVcXmn8t','DboZ1mcmlKl','DYQFNjSGkhE','DYLAndmFpty','DYNl3DtFjxj']
 const byline=n=>n<3?'Mouridou-lahii':'Juzbu Images'
+let managedAlbums=[];
 function collections(){
  const other=(slug,title,date,ids)=>[slug,title,ids,[],date,ids[0],ids.map(id=>memories.find(m=>m[0]===id))]
  const albums=[
@@ -1435,7 +1436,7 @@ function collections(){
  if(match){match[2].unshift(row[0]);match[6].unshift(row);match[4]=row[2];match[5]=row[0]}
  else albums.push(other('photo-'+row[1],row[3],row[2],[row[0]]))
  }
- return albums.sort((a,b)=>b[4].localeCompare(a[4]))
+ return [...managedAlbums,...albums].sort((a,b)=>b[4].localeCompare(a[4]))
 }
 function eventRoute(){
  const albums=collections(),full=location.hash==='#gallery'
@@ -1580,7 +1581,7 @@ const people=[['MT','Mame Thierno','Dieuwrine'],['M','Moussa','President|Présid
 const el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls})
 const label='Volunteer for an event|Aider lors d’un événement|Jàppale ci ndaje'
 const strip=el('div','newsK'),panel=el('div','eventK'),learn=el('div','learnK')
-q('#prayers').before(strip);q('#events').after(panel);q('#deck').after(learn)
+strip.id='bulletins';panel.id='featured';strip.style.scrollMarginTop=panel.style.scrollMarginTop='110px';q('#prayers').before(strip);q('#events').after(panel);q('#deck').after(learn)
 let data={},pos=0,items=[],deadline
 function rotate(i){
  pos=(i+items.length)%items.length
@@ -1607,7 +1608,7 @@ function renderEvent(){
  panel.querySelector('h3').textContent=title
  panel.querySelector('span').textContent=new Date(deadline).toLocaleString(['en-US','fr-FR','wo-SN'][l],{timeZone:'America/Detroit',dateStyle:'full',timeStyle:'short'})
  panel.querySelector('button').onclick=()=>{q('#helpD').click();q('#volunteer [name=gathering]').value=title}
- if(custom&&data.flyer?.startsWith('data:image/')){let im=new Image();im.src=data.flyer;im.alt=title;panel.append(im)}
+ if((custom||!data.date)&&data.flyer?.startsWith('data:image/')){let im=new Image();im.src=data.flyer;im.alt=title;panel.append(im)}
  items=[[local('Explore our community|Découvrir le dahira|Xam sunu daayira'),'#about'],[title+' · Detroit','#events'],[local('Listen to Khassidas|Écouter les khassaïdes|Déglu xasaayid'),'#listen']]
  if(data.notice)items.unshift([data.notice,'#events'])
  strip.innerHTML='<button aria-label="Previous">‹</button><a></a><button aria-label="Next">›</button><button aria-label="Pause" aria-pressed="false">Ⅱ</button>'
@@ -1642,7 +1643,14 @@ function render(){
  if(data.goal>0&&data.total>=0&&!q('.progressK')){const p=el('div','progressK');p.textContent='$'+data.total+' / $'+data.goal;const meter=el('progress','');meter.max=data.goal;meter.value=data.total;p.append(meter);q('#give h2').after(p)}
 }
 render();window.addEventListener('hashchange',render);langD.addEventListener('change',render)
-if(location.protocol.startsWith('http'))fetch('./community.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v; q('.teamK')?.remove();render()}).catch(()=>{})
+if(location.protocol.startsWith('http'))fetch('./community.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ managedAlbums=(v.albums||[]).filter(a=>a.pics.length&&/^[a-z0-9-]+$/.test(a.id)).map(a=>{
+ const title=esc(a.name),keys=a.pics.map((pic,i)=>{let k='kst-'+a.id+'-'+i;photoFiles[k]=pic;return k})
+ return ['album-'+a.id,title,keys,[],a.day,keys[0],keys.map((k,i)=>[k,null,a.day,title+' · '+(i+1)+' / '+keys.length,null,'p'])]
+ })
+ if(managedAlbums.length)eventRoute()
+ q('.teamK')?.remove();render();if(['#featured','#bulletins'].includes(location.hash))q(location.hash).scrollIntoView()}).catch(()=>{})
 })()
 </script><!--dahira-end--><!--Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
 
