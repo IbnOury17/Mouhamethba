@@ -1673,7 +1673,7 @@ if(location.protocol.startsWith('http'))(async()=>{
  const v=await r.json()
  if(!Array.isArray(v.albums)||!v.albums.every(a=>typeof a.id==='string'&&typeof a.day==='string'&&Array.isArray(a.pics)&&a.pics.every(pic=>typeof pic==='string'&&/^data:image\/(webp|jpeg|png);base64,[a-zA-Z0-9+/]+=*$/.test(pic))))throw Error()
  return v
- }catch{return fallback()}
+ }catch{try{const mirror=await fetch("https://raw.githubusercontent.com/IbnOury17/Mouhamethba/main/touba/community.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});if(mirror.ok)return await mirror.json()}catch{}return fallback()}
 })().then(v=>{data=v
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  managedAlbums=(v.albums||[]).filter(a=>a.pics.length&&/^[a-z0-9-]+$/.test(a.id)).map(a=>{
