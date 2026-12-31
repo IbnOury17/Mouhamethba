@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Community studio • Keur Serigne Touba</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#073e33;font:15px/1.5 system-ui}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#043e34;color:ivory;padding:20px 5%}strong{font:24px Georgia}small{font:700 11px system-ui;letter-spacing:.15em;text-transform:uppercase;color:#a37021}header small{color:#efce86;display:block;margin-top:4px}button,.btn{background:#064b3e;color:white;border:0;border-radius:28px;padding:12px 20px;font:600 14px system-ui;cursor:pointer;display:inline-block}button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:wait}header button{background:#f4d38d;color:#073e33}.ghost{background:transparent;border:1px solid #bbcabc;color:inherit}header .ghost{border-color:#80a79b}main{width:90%;max-width:1480px;margin:36px auto;display:grid;grid-template-columns:minmax(360px, .92fr) minmax(0,1.2fr);gap:30px}article,aside,dialog{background:#fffefa;border:1px solid #e4dfcd;border-radius:22px;padding:25px;color:inherit}aside{position:sticky;top:15px;align-self:start;background:#ede9db;padding:16px}iframe{width:100%;height:68vh;border:none;border-radius:14px;background:#fff9eb;display:block;margin-top:15px}h1,h2{font:normal 38px/1.1 Georgia;margin:10px 0 20px}h2{font-size:25px}nav{gap:5px;margin-bottom:20px}nav button{background:transparent;color:#38685c;padding:11px}nav .on{background:#dcebe2;color:#053c32}label{display:block;font-weight:600;margin:16px 0 5px}input,textarea,select{display:block;padding:12px;border:1px solid #c7d0c6;background:white;font:inherit;color:inherit;border-radius:9px;width:100%;margin-top:5px}select{width:auto;max-width:100%;margin:0}input[type=file]{padding:20px 10px;border:1px dashed #a08a5e;background:#faf6ea;cursor:pointer}.push{margin-left:auto}.muted,p{color:#556e65;font-size:14px}#status{font-size:13px;color:#ffdfa1}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin:16px 0}.tiles img{width:100%;height:114px;object-fit:cover;border-radius:9px}.tiles button,.del{font-size:12px;padding:7px 9px}.del{background:#fbebe3;color:#8e3322}.block{border-top:1px solid #e5dfd1;margin-top:18px;padding:16px 0}dialog{width:min(430px,92vw)}dialog::backdrop{background:#002e28aa}a{color:inherit}#flash{font-weight:600;overflow-wrap:anywhere}#fly img{width:100%;max-height:260px;object-fit:contain}footer{margin-top:22px}button:focus-visible{outline:3px solid #cf9024}@media(max-width:880px){main{display:block}aside{position:static;margin-top:20px}article{padding:16px}header .push{margin:0}h1{font-size:32px}nav button{padding:9px}header{gap:9px}}
+</style>
+<style>
+[hidden]{display:none!important}body{margin:0;background:#f8f6ee;color:#073e33;font:15px/1.5 system-ui}*{box-sizing:border-box}#gate{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#16634e,#032d25 80%);padding:20px}#gate article{background:#fff9eb;text-align:center;width:min(100%,405px);border:1px solid #ebcd89;border-radius:200px 200px 28px 28px;padding:48px 28px 32px;box-shadow:0 16px 44px #01241f80}#gate img{width:84px;border-radius:50%}#gate h1{font:36px Georgia;margin:12px 0}#gate button,#gate input{display:block;width:100%;padding:14px;border-radius:14px;font:600 16px system-ui;margin-top:10px;border:1px solid #d4c7a7}#gate button{background:#074b3c;color:white;cursor:pointer}#gate small{color:#966620;letter-spacing:.14em;font-size:10px}#gate p{font-size:14px;color:#426359}#gate label{text-align:left;display:block;margin-top:12px}
+@media(max-width:880px){main{margin:18px auto;width:94%}header{padding:14px}header strong{font-size:20px}header button{padding:10px 14px;font-size:13px}header small{font-size:9px}nav{gap:0;justify-content:space-between}nav button{font-size:13px;padding:10px 6px}input,textarea,select{font-size:16px;min-width:0}article{overflow-wrap:anywhere}aside{padding:10px}iframe{height:65svh}#status{width:100%;order:4}h1{font-size:28px}.block{min-width:0}#wide{display:none}}
+</style><div id="gate"><article><img alt="" src="https://mouhamethba.com/touba/mark192.png"><br><small>KEUR SERIGNE TOUBA · DETROIT</small><h1>Community studio</h1><p>Try the phone dashboard with sample photos, an event flyer and an announcement.</p><button id="start">Open live demo →</button><p>Preview only. Photos stay in this tab. Publishing is disabled.</p></article></div><div id="studio" hidden><style>#pub,#save,#demo,#reset,#wide{display:none!important}</style><header><div><strong>Keur Serigne Touba</strong><small>Detroit · Community studio</small></div><span class=push id=status role=status>Loading…</span><button id=save class=ghost>Save draft</button><button id=pub>Publish changes ↗</button></header>
+<main><section><small>Website dashboard</small><h1>Community updates</h1><button class="ghost" id="demo">Try a private demo</button><p id="demoNote" hidden>Try changing a cover or editing the announcement. Tap Update preview to see it below. Reload to clear your changes.</p><nav><button>Photo albums</button><button>Event flyer</button><button>Announcement</button></nav>
+<article><div id=albums></div>
+<div id=event hidden><h2>Featured event</h2><p>The next gathering appears after the calendar. After it ends, the countdown returns to Friday prayer.</p><label>Event name<input id=titleBox maxlength=90></label><label>Detroit date and time<input type=datetime-local id=dateBox></label><label>Upload event flyer<input id=poster type=file accept="image/jpeg,image/png,image/webp"></label><div id=fly></div><button id=clearEvent class=del>Clear event</button></div>
+<div id=ann hidden><h2>Homepage announcement</h2><p>Your message appears first in the rotating banner above prayer times. Leave it empty to remove it.</p><label>Message<textarea rows=5 maxlength=150 id=notice></textarea></label><small id=count></small></div>
+<p id=flash role=alert></p><div class=row><button id=preview>Update preview →</button><span id=weight class=muted></span></div></article>
+<footer class=row><button id=reset class=ghost>Load published version</button><a href="https://mouhamethba.com/touba/" target=_blank>Visit public site ↗</a></footer><p>Demo only. Your changes disappear when you reload.</p></section>
+<aside><div class=row><small>Draft preview</small><select class=push id=page aria-label="Preview section"><option value=gallery>Gallery</option><option value=featured>Event</option><option value=bulletins>Banner</option><option value="">Home</option></select><a target=_blank id=wide>Full size ↗</a></div><iframe title="Website draft"></iframe></aside></main></div>
+<dialog><h2>Publish to mouhamethba.com?</h2><p id=summary></p><p>These changes will be public and stored in GitHub history. Check the images and dates before continuing.</p><button id=cancel class=ghost>Cancel</button> <button id=confirm>Publish now</button></dialog>
+<script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],dialog=document.querySelector('dialog')
+let state,v,tab=0,timer,busy=false,queue=Promise.resolve(),revision=0
+async function post(){return 'Preview only · Nothing published'}
+function save(){
+ clearTimeout(timer)
+ const body=JSON.stringify(state),r=revision
+ $('weight').textContent=(new Blob([body]).size/1e6).toFixed(1)+' / 30 MB'
+ queue=queue.catch(()=>{}).then(()=>post('save',body)).then(msg=>{if(r===revision)$('status').textContent=msg}).catch(e=>{flash(e.message);$('status').textContent='Unsaved';throw e})
+ return queue
+}
+function change(){flash('');revision++;$('status').textContent='Unsaved changes';clearTimeout(timer);timer=setTimeout(()=>save().catch(()=>{}),500)}
+let template,old
+async function view(){
+ template??=fetch('./index.html').then(r=>r.text())
+ const page=$('page').value
+ let html=await template
+ if(old)URL.revokeObjectURL(old)
+ old=URL.createObjectURL(new Blob([JSON.stringify(v)],{type:'application/json'}))
+ html=html.replaceAll("location.protocol.startsWith('http')","true").replace("fetch('./community.json'","fetch('"+old+"'").replace("location.hostname==='mouhamethba.com'","false").replace("navigator.serviceWorker.register","Promise.resolve.bind(Promise)")
+ .replace(/src="media\//g,'src="media/')
+ const frame=document.querySelector('iframe')
+ if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src.split('#')[0])
+ html=html.replace('<meta','<base href="'+new URL('./',location.href).href+'"><meta')
+ html+='<script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.getAttribute("href")?.startsWith("#")){e.preventDefault();location.hash=a.getAttribute("href")}})<'+ '/script>'
+ frame.src=URL.createObjectURL(new Blob([html],{type:'text/html'}))+'#'+page
+}
+async function refresh(){await save();view()} $('preview').onclick=refresh;
+function select(i){tab=i;buttons.forEach((b,j)=>{b.className=i===j?'on':'';$( ['albums','event','ann'][j]).hidden=i!==j});$('page').value=['gallery','featured','bulletins'][i];refresh()}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+function lock(on){busy=on;document.querySelectorAll('main button,header button,input,textarea').forEach(b=>b.disabled=on)}
+async function image(file,fly=false){
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('Choose a JPEG, PNG or WebP image.')
+ const im=await createImageBitmap(file),ratio=Math.min(1,(fly?2100:1500)/Math.max(im.width,im.height)),c=document.createElement('canvas')
+ c.width=Math.round(im.width*ratio);c.height=Math.round(im.height*ratio);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close()
+ return c.toDataURL('image/webp',fly?.93:.84)
+}
+async function upload(input,a){
+ lock(true);let added=[]
+ try{for(let f of input.files){flash('Preparing '+f.name);added.push(await image(f,!a))}
+ if(JSON.stringify(state).length+added.join('').length>29990000)throw Error('These images exceed 30 MB. Select fewer pictures.')
+ if(a)a.pics.push(...added);else if(added.length)v.flyer=added[0]
+ change();draw();await refresh()
+ }catch(e){flash(e.message)}finally{input.value='';lock(false)}
+}
+function draw(){
+ const root=$('albums')
+ root.innerHTML='<h2>Event albums</h2><p>Add photos to the gallery. The three most recent albums appear on the homepage. Existing archive albums stay in place.</p><button id="newAlbum">＋ New album</button>'
+ $('newAlbum').onclick=()=>{v.albums.unshift({id:crypto.randomUUID(),name:'',day:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Detroit'}),pics:[]});change();draw();root.querySelector('input').focus()}
+ v.albums.forEach((a,i)=>{
+ let section=document.createElement('div');section.className='block'
+ section.innerHTML='<div class=row><small>'+a.pics.length+' photos</small><button class="del push">Remove album</button></div><label>Album name<input maxlength=80 placeholder="Event name"></label><label>Event date<input type=date></label><label>Add pictures<input type=file multiple accept="image/jpeg,image/png,image/webp"></label><div class=tiles></div>'
+ const [name,day,files]=section.querySelectorAll('input')
+ name.value=a.name;day.value=a.day;name.oninput=()=>{a.name=name.value;change()};day.oninput=()=>{a.day=day.value;change()};files.onchange=()=>upload(files,a)
+ section.querySelector('button').onclick=()=>{if(a.pics.length&&!confirm('Remove this album from the draft?'))return;v.albums.splice(i,1);change();draw();refresh()}
+ a.pics.forEach((src,j)=>{let tile=document.createElement('div')
+ tile.innerHTML='<img alt=""><button>'+(j?'Set cover':'✓ Cover')+'</button> <button class=del aria-label="Remove photo">×</button>'
+ tile.querySelector('img').src=src
+ let [cover,remove]=tile.querySelectorAll('button')
+ cover.onclick=()=>{a.pics.unshift(...a.pics.splice(j,1));change();draw();refresh()}
+ remove.onclick=()=>{a.pics.splice(j,1);change();draw();refresh()}
+ section.querySelector('.tiles').append(tile)})
+ root.append(section)})
+ $('fly').replaceChildren()
+ if(v.flyer){let pic=new Image(),remove=document.createElement('button');pic.src=v.flyer;remove.textContent='Remove flyer';remove.className='del';remove.onclick=()=>{delete v.flyer;change();draw();refresh()};$('fly').append(pic,remove)}
+ $('titleBox').value=v.title||'';$('dateBox').value=v.localDate||'';$('notice').value=v.notice||'';$('count').textContent=$('notice').value.length+' / 150'
+}
+$('notice').oninput=e=>{v.notice=e.target.value;$('count').textContent=v.notice.length+' / 150';change()}
+$('poster').onchange=e=>upload(e.target)
+$('clearEvent').onclick=()=>{for(let k of ['title','date','localDate','flyer'])delete v[k];change();draw();refresh()}
+$('titleBox').oninput=e=>{v.title=e.target.value;change()}
+$('dateBox').oninput=e=>{
+ v.localDate=e.target.value;v.date=''
+ if(v.localDate){const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),ts=[4,5].map(h=>Date.parse(v.localDate+'Z')+h*3600000).find(d=>fmt.format(d).replace(' ','T')===v.localDate);if(ts)v.date=new Date(ts).toISOString()}
+ change()
+}
+$('save').onclick=save;$('preview').onclick=async()=>{await refresh();document.querySelector('aside').scrollIntoView({behavior:'smooth'})};$('page').onchange=refresh
+$('reset').onclick=async()=>{if(confirm('Replace the local draft with the published version?'))try{clearTimeout(timer);await queue.catch(()=>{});await post('reset','{}');location.reload()}catch(e){flash(e.message)}}
+function mode(){
+ $('demo').textContent=state.demo?'Exit demo':'Try a private demo'
+ $('demoNote').hidden=!state.demo
+ $('reset').hidden=!!state.demo
+ $('pub').hidden=!!state.demo
+}
+$('demo').onclick=async()=>{
+ lock(true)
+ try{
+ await save()
+ if(state.demo){state=state.backup;v=state.content}
+ else{
+ const files=await Promise.all([96,97].map(async id=>{const r=await fetch('./media/'+id+'.jpeg');if(!r.ok)throw Error('Photo unavailable');return new File([await r.blob()],id+'.jpg',{type:'image/jpeg'})}))
+ const pics=await Promise.all(files.map(f=>image(f)))
+ const day=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Detroit'})
+ const next=new Date(Date.now()+7*86400000).toLocaleDateString('sv-SE',{timeZone:'America/Detroit'})
+ state={demo:true,backup:state,content:{notice:'Welcome to Keur Serigne Touba Detroit · Demo',title:'Community gathering · Demo',albums:[{id:'demo',name:'Detroit memories · Demo',day,pics}],flyer:await image(files[0],true)}}
+ v=state.content;$('dateBox').value=next+'T14:00';$('dateBox').oninput({target:$('dateBox')})
+ }
+ draw();mode();select(0);await queue
+ }catch(e){flash(e.message)}finally{lock(false)}
+}
+$('start').onclick=async()=>{
+ $('gate').hidden=true;$('studio').hidden=false
+ state={content:{albums:[]}};v=state.content
+ await $('demo').onclick()
+ if(!state.demo){draw();select(0)}
+}
+
+</script></html>
