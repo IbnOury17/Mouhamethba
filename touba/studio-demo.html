@@ -12,7 +12,7 @@
 <div id=ann hidden><h2>Homepage announcement</h2><p>Your message appears first in the rotating banner above prayer times. Leave it empty to remove it.</p><label>Message<textarea rows=5 maxlength=150 id=notice></textarea></label><small id=count></small></div>
 <p id=flash role=alert></p><div class=row><button id=preview>Update preview →</button><span id=weight class=muted></span></div></article>
 <footer class=row><button id=reset class=ghost>Load published version</button><a href="https://mouhamethba.com/touba/" target=_blank>Visit public site ↗</a></footer><p>Demo only. Your changes disappear when you reload.</p></section>
-<aside><div class=row><small>Draft preview</small><select class=push id=page aria-label="Preview section"><option value=gallery>Gallery</option><option value=featured>Event</option><option value=bulletins>Banner</option><option value="">Home</option></select><a target=_blank id=wide>Full size ↗</a></div><iframe title="Website draft"></iframe></aside></main></div>
+<aside><div class=row><small>Sample layout</small><select class=push id=page aria-label="Preview section"><option value=gallery>Gallery</option><option value=featured>Event</option><option value=bulletins>Banner</option><option value="">Home</option></select><a target=_blank id=wide>Full size ↗</a></div><iframe sandbox title="Website draft"></iframe></aside></main></div>
 <dialog><h2>Publish to mouhamethba.com?</h2><p id=summary></p><p>These changes will be public and stored in GitHub history. Check the images and dates before continuing.</p><button id=cancel class=ghost>Cancel</button> <button id=confirm>Publish now</button></dialog>
 <script>
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],dialog=document.querySelector('dialog')
@@ -26,21 +26,17 @@ function flash(msg){document.getElementById('flash').textContent=msg}function sa
  return queue
 }
 function change(){flash('');revision++;$('status').textContent='Unsaved changes';clearTimeout(timer);timer=setTimeout(()=>save().catch(()=>{}),500)}
-let template,old
-async function view(){
- template??=fetch('./index.html').then(r=>r.text())
- const page=$('page').value
- let html=await template
- if(old)URL.revokeObjectURL(old)
- old=URL.createObjectURL(new Blob([JSON.stringify(v)],{type:'application/json'}))
- html=html.replaceAll("location.protocol.startsWith('http')","true").replace("fetch('./community.json'","fetch('"+old+"'").replace("location.hostname==='mouhamethba.com'","false").replace("navigator.serviceWorker.register","Promise.resolve.bind(Promise)")
- .replace(/src="media\//g,'src="media/')
- const frame=document.querySelector('iframe')
- if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src.split('#')[0])
- html=html.replace('<meta','<base href="'+new URL('./',location.href).href+'"><meta')
- html+='<script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.getAttribute("href")?.startsWith("#")){e.preventDefault();location.hash=a.getAttribute("href")}})<'+ '/script>'
- frame.src=URL.createObjectURL(new Blob([html],{type:'text/html'}))+'#'+page
+function view(){
+ const wrap=document.createElement('div'),page=$('page').value
+ function add(tag,txt,root=wrap){let x=document.createElement(tag);x.textContent=txt;root.append(x);return x}
+ add('style','*{box-sizing:border-box}body{margin:0;background:#fff9eb;color:#063e34;font:15px system-ui}header{font:22px Georgia;padding:18px;text-align:center}strong,section{display:block;background:#064738;color:#ffde9d;padding:22px;text-align:center;overflow-wrap:anywhere}h2{font:29px Georgia;margin:15px 0}article{position:relative;margin:15px;overflow:hidden;border-radius:170px 170px 18px 18px;background:#053f32;color:ivory;text-align:center;padding-bottom:18px}article img{width:100%;height:230px;object-fit:cover}small{color:#ffda87}img{max-width:100%;display:block;margin:12px auto;border-radius:10px}article img{margin:0 0 15px}h3{text-align:center;font:26px Georgia;margin:10px}p{text-align:center;padding:0 10px}article h3{overflow-wrap:anywhere}')
+ add('header','Keur Serigne Touba')
+ if(page==='bulletins'||!page){add('strong',(v.notice||'Explore our community')+' ↗');add('h3','Prayer times');add('p','Jumu’ah · Friday at 2 PM')}
+ if(page==='featured'||!page){let card=add('section','');add('small','DETROIT  ·  MICHIGAN',card);add('h2',v.title||'Jumu’ah',card);add('p',v.date?new Date(v.date).toLocaleString('en-US',{timeZone:'America/Detroit',dateStyle:'full',timeStyle:'short'}):'Friday at 2 PM',card);if(v.flyer)add('img','',card).src=v.flyer}
+ if(page==='gallery'||!page){add('h3','Memories of Touba Michigan');for(let a of [...v.albums].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,page?100:3)){let card=add('article','');if(a.pics[0])add('img','',card).src=a.pics[0];add('small',a.day+'   ·   '+a.pics.length+' photos',card);add('h3',a.name,card)}}
+ document.querySelector('iframe').srcdoc='<!doctype html><meta charset="utf-8">'+wrap.innerHTML
 }
+
 async function refresh(){await save();view()} $('preview').onclick=refresh;
 function select(i){tab=i;buttons.forEach((b,j)=>{b.className=i===j?'on':'';$( ['albums','event','ann'][j]).hidden=i!==j});$('page').value=['gallery','featured','bulletins'][i];refresh()}
 buttons.forEach((b,i)=>b.onclick=()=>select(i))
