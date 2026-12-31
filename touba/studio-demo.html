@@ -6,7 +6,7 @@
 [hidden]{display:none!important}body{margin:0;background:#f8f6ee;color:#073e33;font:15px/1.5 system-ui}*{box-sizing:border-box}#gate{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#16634e,#032d25 80%);padding:20px}#gate article{background:#fff9eb;text-align:center;width:min(100%,405px);border:1px solid #ebcd89;border-radius:200px 200px 28px 28px;padding:48px 28px 32px;box-shadow:0 16px 44px #01241f80}#gate img{width:84px;border-radius:50%}#gate h1{font:36px Georgia;margin:12px 0}#gate button,#gate input{display:block;width:100%;padding:14px;border-radius:14px;font:600 16px system-ui;margin-top:10px;border:1px solid #d4c7a7}#gate button{background:#074b3c;color:white;cursor:pointer}#gate small{color:#966620;letter-spacing:.14em;font-size:10px}#gate p{font-size:14px;color:#426359}#gate label{text-align:left;display:block;margin-top:12px}
 @media(max-width:880px){main{margin:18px auto;width:94%}header{padding:14px}header strong{font-size:20px}header button{padding:10px 14px;font-size:13px}header small{font-size:9px}nav{gap:0;justify-content:space-between}nav button{font-size:13px;padding:10px 6px}input,textarea,select{font-size:16px;min-width:0}article{overflow-wrap:anywhere}aside{padding:10px}iframe{height:65svh}#status{width:100%;order:4}h1{font-size:28px}.block{min-width:0}#wide{display:none}}
 </style><div id="gate"><article><img alt="" src="https://mouhamethba.com/touba/mark192.png"><br><small>KEUR SERIGNE TOUBA · DETROIT</small><h1>Community studio</h1><p>Try the phone dashboard with sample photos, an event flyer and an announcement.</p><button id="start">Open live demo →</button><p>Preview only. Photos stay in this tab. Publishing is disabled.</p></article></div><div id="studio" hidden><style>#pub,#save,#demo,#reset,#wide{display:none!important}</style><header><div><strong>Keur Serigne Touba</strong><small>Detroit · Community studio</small></div><span class=push id=status role=status>Loading…</span><button id=save class=ghost>Save draft</button><button id=pub>Publish changes ↗</button></header>
-<main><section><small>Website dashboard</small><h1>Community updates</h1><button class="ghost" id="demo">Try a private demo</button><p id="demoNote" hidden>Try changing a cover or editing the announcement. Tap Update preview to see it below. Reload to clear your changes.</p><nav><button>Photo albums</button><button>Event flyer</button><button>Announcement</button></nav>
+<style>#management details{border-top:1px solid #d8ba73;padding:14px 0}#management summary{cursor:pointer;color:#064438;font-weight:bold}#management input{display:block;width:100%;padding:12px;margin:6px 0;border:1px solid #c3aa70;border-radius:10px}#management p{overflow-wrap:anywhere}#management button{margin:8px 0}</style><main><section><small>Website dashboard</small><h1>Community updates</h1><button class="ghost" id="demo">Try a private demo</button><p id="demoNote" hidden>Try changing a cover or editing the announcement. Tap Update preview to see it below. Reload to clear your changes.</p><div id="management"></div><nav><button>Photo albums</button><button>Event flyer</button><button>Announcement</button></nav>
 <article><div id=albums></div>
 <div id=event hidden><h2>Featured event</h2><p>The next gathering appears after the calendar. After it ends, the countdown returns to Friday prayer.</p><label>Event name<input id=titleBox maxlength=90></label><label>Detroit date and time<input type=datetime-local id=dateBox></label><label>Upload event flyer<input id=poster type=file accept="image/jpeg,image/png,image/webp"></label><div id=fly></div><button id=clearEvent class=del>Clear event</button></div>
 <div id=ann hidden><h2>Homepage announcement</h2><p>Your message appears first in the rotating banner above prayer times. Leave it empty to remove it.</p><label>Message<textarea rows=5 maxlength=150 id=notice></textarea></label><small id=count></small></div>
@@ -55,7 +55,7 @@ async function upload(input,a){
  change();draw();await refresh()
  }catch(e){flash(e.message)}finally{input.value='';lock(false)}
 }
-function draw(){
+function draw(){management();
  const root=$('albums')
  root.innerHTML='<h2>Event albums</h2><p>Add photos to the gallery. The three most recent albums appear on the homepage. Existing archive albums stay in place.</p><button id="newAlbum">＋ New album</button>'
  $('newAlbum').onclick=()=>{v.albums.unshift({id:crypto.randomUUID(),name:'',day:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Detroit'}),pics:[]});change();draw();root.querySelector('input').focus()}
@@ -115,6 +115,70 @@ $('start').onclick=async()=>{
  state={content:{albums:[]}};v=state.content
  await $('demo').onclick()
  if(!state.demo){draw();select(0)}
+}
+
+const demoK=true;
+let mockRows=[]
+function management(){
+const root=$('management')
+root.replaceChildren()
+function make(parent,tag,txt=''){let x=document.createElement(tag);x.textContent=txt;parent.append(x);return x}
+function box(title){const d=make(root,'details');make(d,'summary',title);return d}
+function field(parent,label,obj,key,type='text',limit=90){
+ const input=make(make(parent,'label',label),'input');input.type=type;input.maxLength=limit;input.value=obj[key]??''
+ input.oninput=()=>{obj[key]=type==='number'?Math.min(+input.max,Math.max(+input.min,Math.round(+input.value))):input.value;if(type==='number'&&input.value)input.value=obj[key];change()}
+ return input
+}
+const settings=v.settings??={leaders:[{},{},{},{}],events:[],adjust:{}}
+make(root,'p',v.albums.length+' albums · '+v.albums.reduce((a,b)=>a+b.pics.length,0)+' photos · '+(settings.events.filter(e=>Date.parse(e.date)>Date.now()).length+Number(Date.parse(v.date)>Date.now()))+' upcoming events')
+let list=box('Upcoming events')
+make(list,'p','Detroit local time. Events leave the homepage rotation at their start time. Use Event flyer for your featured event.')
+for(const e of settings.events){
+ field(list,'Event name',e,'title')
+ let input=field(list,'Detroit date and time',e,'when','datetime-local')
+ input.addEventListener('input',()=>{
+ const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})
+ const ts=[4,5].map(h=>Date.parse(input.value+'Z')+h*3600000).find(t=>Number.isFinite(t)&&fmt.format(t).replace(' ','T')===input.value)
+ e.date=ts?new Date(ts).toISOString():''})
+ make(list,'button','Remove event').onclick=()=>{settings.events.splice(settings.events.indexOf(e),1);change();management();root.querySelector('details').open=true}
+}
+if(settings.events.length<12)make(list,'button','+ Add event').onclick=()=>{settings.events.push({title:'',date:'',when:''});change();management();root.querySelector('details').open=true}
+const prayers=box('Prayer adjustments')
+make(prayers,'p','Detroit only · minutes before (−) or after (+) the calculated time. Friday Jumu’ah stays at 2 PM.')
+for(let k of ['Fajr','Dhuhr','Asr','Maghrib','Isha']){
+ let x=field(prayers,k,settings.adjust,k.toLowerCase(),'number');x.min=-30;x.max=30;x.placeholder='0'}
+const funds=box('Campaign progress')
+make(funds,'p','Leave the goal blank or zero to hide progress. Publish approved amounts only.')
+for(let k of ['goal','total']){let x=field(funds,k==='goal'?'Goal ($)':'Raised ($)',v,k,'number');x.min=0;x.max=100000000}
+const leaders=box('Leadership directory')
+make(leaders,'p','Only add portraits and contact details approved for public display.')
+settings.leaders.forEach((p,i)=>{
+make(leaders,'h3',['Mame Thierno','Moussa','Adjaratou Maame Fatou','Ablaye Cissokho'][i])
+field(leaders,'Public phone',p,'phone','tel',32);field(leaders,'Public email',p,'email','email',120)
+const pic=make(leaders,'img');pic.width=90;pic.hidden=!p.photo;if(p.photo)pic.src=p.photo
+let f=make(leaders,'input');f.type='file';f.accept='image/jpeg,image/png,image/webp';f.onchange=async()=>{if(!f.files[0])return;try{pic.src=p.photo=await image(f.files[0]);pic.hidden=false;change()}catch(e){flash(e.message)}}
+make(leaders,'button','Clear photo').onclick=()=>{delete p.photo;pic.hidden=true;change()}
+})
+const roster=box('Private volunteers')
+make(roster,'p',demoK?'Sample data only. Cleared on reload.':'Record registrations from volunteer emails. This list is separate from public updates.')
+let section=make(roster,'div')
+async function refreshRows(body){
+ try{
+ let rows=mockRows
+ if(!demoK){let res=await fetch('/roster',body?{method:'POST',headers:{'X-Editor':'studio'},body:JSON.stringify(body)}:{});if(!res.ok)throw Error();rows=await res.json()}
+ else if(body){if(body.id)rows.splice(rows.findIndex(x=>x.id===body.id),1);else rows.push({...body,id:crypto.randomUUID()})}
+ if(demoK)mockRows=rows
+ section.replaceChildren()
+ make(section,'p',rows.length+' registrations')
+ for(let row of rows){make(section,'p',[row.event,row.name,row.phone,row.email].join(' · '));make(section,'button','Remove').onclick=()=>{if(confirm('Remove this registration?'))refreshRows({id:row.id})}}
+ const form=make(section,'form')
+ for(let name of ['event','name','phone','email']){const x=make(make(form,'label',name),'input');x.name=name;x.type=name==='email'?'email':name==='phone'?'tel':'text';x.required=true;x.maxLength=120}
+ make(form,'button','Add registration')
+ form.onsubmit=e=>{e.preventDefault();refreshRows(Object.fromEntries(new FormData(form)))}
+ }catch{section.textContent='Unable to load volunteers. Sign in again.'}
+}
+roster.ontoggle=()=>{if(roster.open)refreshRows()}
+make(root,'p','Membership questions pending · Instagram imports require account authorization.')
 }
 
 </script></html>
