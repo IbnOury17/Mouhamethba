@@ -25,10 +25,10 @@ function arch(key,title,url){return '<a href="'+url+'"><figure><img loading="laz
 el('journey').innerHTML='<small>✧ &nbsp; Senegal &nbsp; · &nbsp; Michigan &nbsp; ✧</small><h2>'+L('From Touba to Detroit|De Touba à Détroit|Tukki Touba ba Detroit')+'</h2><div class="crossing">'+arch('media/36.jpeg','Touba','#history-touba')+'<article><small>'+L('Weekly reflection|Méditation de la semaine|Xalaatu ayu-bés bi')+'</small><h3>'+L(b[0])+'</h3><p></p><a href="#history-bamba">Cheikh Ahmadou Bamba &nbsp; ↗</a></article>'+arch(photoFiles['1-0'],'Detroit','#gallery')+'</div>'
 document.querySelector('#journey p').textContent=L(b[1])
 dayKey=dateFmt.format(new Date())
-let d=new Date(),days=0
+let d=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:tz}).format(new Date())+'T17:00Z'),days=0
 d.setUTCHours(17)
 while(days<365&&hijri.format(d)!=='2/18'){days++;d.setUTCDate(d.getUTCDate()+1)}
-el('horizon').innerHTML='<a href="#history-touba"><small>Grand Magal · 18 Safar</small><strong>'+days+' '+L('days · estimated|jours · estimation|fan · ceeslaay')+'</strong></a><a href="#events" id="comingK"><small>Detroit · Michigan</small><strong></strong></a><button id="cycleK" hidden>Ⅱ</button>'
+el('horizon').innerHTML='<a href="#magal"><small>Grand Magal · 18 Safar</small><strong>'+days+' '+L('days · estimated|jours · estimation|fan · ceeslaay')+'</strong></a><a href="#events" id="comingK"><small>Detroit · Michigan</small><strong></strong></a><button id="cycleK" hidden>Ⅱ</button>'
 rotate()
 }
 function rotate(){
