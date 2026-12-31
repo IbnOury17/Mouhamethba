@@ -1,0 +1,17 @@
+name: Check public studio feed
+on:
+  push:
+    paths: ['touba/index.html', '.github/workflows/studio-check.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check D1 and published content only
+        run: |
+          host=https://touba-detroit-studio.ibnoury17.workers.dev
+          curl --max-time 20 -fsS "$host/health" | grep -F 'Studio database connected'
+          curl --max-time 20 -fsS -H 'Origin: https://mouhamethba.com' -D headers "$host/community.json" -o feed.json
+          grep -i '^access-control-allow-origin: https://mouhamethba.com' headers
+          jq -e '.albums | type == "array"' feed.json

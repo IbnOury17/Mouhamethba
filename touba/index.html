@@ -1664,7 +1664,17 @@ function render(){
  if(data.goal>0&&data.total>=0&&!q('.progressK')){const p=el('div','progressK');p.textContent='$'+data.total+' / $'+data.goal;const meter=el('progress','');meter.max=data.goal;meter.value=data.total;p.append(meter);q('#give h2').after(p)}
 }
 render();window.addEventListener('hashchange',render);langD.addEventListener('change',render)
-if(location.protocol.startsWith('http'))fetch('./community.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v
+if(location.protocol.startsWith('http'))(async()=>{
+ const fallback=()=>fetch('./community.json',{cache:'no-store'}).then(r=>r.json())
+ if(!['mouhamethba.com','www.mouhamethba.com'].includes(location.hostname))return fallback()
+ try{
+ const r=await fetch('https://touba-detroit-studio.ibnoury17.workers.dev/community.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)})
+ if(!r.ok)throw Error()
+ const v=await r.json()
+ if(!Array.isArray(v.albums)||!v.albums.every(a=>typeof a.id==='string'&&typeof a.day==='string'&&Array.isArray(a.pics)&&a.pics.every(pic=>typeof pic==='string'&&/^data:image\/(webp|jpeg|png);base64,[a-zA-Z0-9+/]+=*$/.test(pic))))throw Error()
+ return v
+ }catch{return fallback()}
+})().then(v=>{data=v
  const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  managedAlbums=(v.albums||[]).filter(a=>a.pics.length&&/^[a-z0-9-]+$/.test(a.id)).map(a=>{
  const title=esc(a.name),keys=a.pics.map((pic,i)=>{let k='kst-'+a.id+'-'+i;photoFiles[k]=pic;return k})
