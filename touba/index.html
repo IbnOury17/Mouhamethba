@@ -333,7 +333,7 @@ header.lifted .brand img{transform:scale(.91)}
 #communityHub{padding-top:24px;margin-top:24px;border-top:1px solid #ccac69}
 .hubRow{margin-top:14px}
 #volunteer{display:grid;gap:10px;text-align:left;max-width:420px;padding:10px}
-#volunteer input{width:100%;display:block;padding:10px;border:1px solid #937539;border-radius:8px}
+#volunteer{max-height:72dvh;overflow:auto;text-align:left;overflow-wrap:anywhere}#volunteer label{display:block;margin:12px 0;font-weight:600}#volunteer input{font-size:16px;margin-top:5px;width:100%;display:block;padding:10px;border:1px solid #937539;border-radius:8px}
 .photoOpen{padding:0;flex-shrink:0;cursor:zoom-in}
 .locals .photoOpen img{width:clamp(90px,13vw,180px)}
 .archiveView{margin:8px auto}
@@ -1165,8 +1165,29 @@ function viewSpeaker(i){
 function hub(){
  q('#communityHub').innerHTML='<div class="label">'+t('Take part','Participer','Bokk')+'</div><div class="hubRow"><button class="btn" id="helpD">'+t('Volunteer for an event','Aider lors d’un événement','Jàppale ci ndaje')+'</button><a href="'+mailD('Detroit · WhatsApp invitation')+'">'+t('Request a WhatsApp invite','Invitation WhatsApp','Bokk ci WhatsApp')+' ↗</a><a href="'+mailD('Detroit · Livestream link')+'">'+t('Request broadcast link','Demander le direct','Laaj lëkkalekaayu direct')+' ↗</a><a href="https://toubamichigan.yourwebsitespace.com/video.html">'+t('Video archive','Vidéos','Wideo yi')+' ↗</a></div>'
  q('#helpD').onclick=()=>{
- show('<form id="volunteer"><h2>'+t('Event volunteering','Bénévolat événementiel','Jàppale ci ndaje')+'</h2><label>'+t('Name','Nom','Tur')+'<input required maxlength="70" name="who"></label><label>'+t("Event","Événement","Ndaje")+'<input name="gathering" required maxlength="100"></label><label>'+t('How would you like to help?','Comment aider ?','Lan ngay def?')+'<input required name="how" maxlength="220"></label><label>'+t('Availability','Disponibilités','Waxtu')+'<input required name="when" maxlength="120"></label><p>'+t('Send the draft in your email app to reach the Dahira.','Envoyez le courriel pour joindre la Dahira.','Yónneel bataaxal bi ci daayira bi.')+'</p><button class="btn">'+t('Prepare email','Préparer le courriel','Waajal bataaxal')+'</button></form>')
- q('#volunteer').onsubmit=e=>{e.preventDefault();location.href=mailD('Detroit · Volunteer',[...new FormData(e.target).values()].join('\n'))}
+ show('<form id="volunteer"><h2>'+t('Event volunteering','Bénévolat événementiel','Jàppale ci ndaje')+'</h2><p>'+t('All fields are required.','Tous les champs sont obligatoires.','Bindal lépp.')+'</p>'+[
+ ['who',t('Full name','Nom complet','Tur ak sant'),'text','name',70],
+ ['phone',t('Phone number','Numéro de téléphone','Nimero telefon'),'tel','tel',30],
+ ['email',t('Email address','Adresse e-mail','Màkkaanu email'),'email','email',254],
+ ['gathering',t('Event','Événement','Ndaje'),'text','off',100],
+ ['how',t('How would you like to help?','Comment aimeriez-vous aider ?','Lan ngay def?'),'text','off',220],
+ ['when',t('Availability','Disponibilités','Waxtu'),'text','off',120]
+ ].map(([name,label,type,auto,len])=>'<label>'+label+' *<input required type="'+type+'" autocomplete="'+auto+'" maxlength="'+len+'" name="'+name+'"></label>').join('')+'<p>'+t('Send the draft from the email address above. Keep the subject unchanged so the Dahira can identify your request.','Envoyez le message depuis l’adresse indiquée sans modifier l’objet.','Yónneel bataaxal bi ci email bi nga bind te bul soppi turam.')+'</p><button class="btn">'+t('Prepare email','Préparer le courriel','Waajal bataaxal')+'</button><p><a href="tel:+18104796189">+1 (810) 479-6189</a> · <a href="mailto:FKRM2021@outlook.com">FKRM2021@outlook.com</a></p></form>')
+ const form=q('#volunteer')
+ form.oninput=e=>e.target.setCustomValidity('')
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const fields=[...form.querySelectorAll('input')]
+ for(const input of fields){
+ const value=input.value.trim()
+ if(!value)input.setCustomValidity(t('Please complete this field.','Veuillez remplir ce champ.','Bindal fii.'))
+ else if(input.type==='tel'&&(!/^\+?[0-9 ().-]+$/.test(value)||!/^\d{7,15}$/.test(value.replace(/\D/g,''))))input.setCustomValidity(t('Enter a phone number with 7 to 15 digits.','Entrez un numéro de 7 à 15 chiffres.','Bindal 7 ba 15 sifar.'))
+ else if(input.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))input.setCustomValidity(t('Enter a valid email address.','Indiquez une adresse valide.','Bindal email bu baax.'))
+ if(!input.reportValidity())return
+ }
+ const labels=['Name','Phone','Email','Event','Service','Availability']
+ location.href=mailD('KST Detroit | Event volunteer',fields.map((x,i)=>labels[i]+': '+x.value.trim()).join('\r\n'))
+ }
  }
  q('#communityHub').insertAdjacentHTML('beforeend','')
  q('#studio').innerHTML='<a href="'+(location.hash==='#listen'?'#media':'#listen')+'">'+(location.hash==='#listen'?t('Back to the community','Retour','Dellu'):t('Open listening room','Espace d’écoute','Déglu'))+' ↗</a>'
