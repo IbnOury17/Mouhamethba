@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Confirm database
         run: curl --retry 2 --max-time 20 -fsS "$HOST/health" | grep -F 'Studio database connected'
-      - name: Download published content only
+      - name: Download public feed independently of editor sessions
         run: |
           curl --retry 2 --max-time 20 -fsS -H 'Origin: https://mouhamethba.com' -D headers "$HOST/community.json" -o feed.json
       - name: Verify website access and album format
@@ -35,4 +35,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync published Detroit studio content" -- touba/community.json
           git push origin HEAD:main
+
 
