@@ -18,7 +18,7 @@
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],dialog=document.querySelector('dialog')
 let state,v,tab=0,timer,busy=false,queue=Promise.resolve(),revision=0
 async function post(){return 'Preview only · Nothing published'}
-function save(){
+function flash(msg){document.getElementById('flash').textContent=msg}function save(){
  clearTimeout(timer)
  const body=JSON.stringify(state),r=revision
  $('weight').textContent=(new Blob([body]).size/1e6).toFixed(1)+' / 30 MB'
