@@ -16,7 +16,8 @@ jobs:
       - name: Confirm database
         run: curl --retry 2 --max-time 20 -fsS "$HOST/health" | grep -F 'Studio database connected'
       - name: Download published content only
-        run: curl --retry 2 --max-time 20 -fsS -H 'Origin: https://mouhamethba.com' -D headers "$HOST/community.json" -o feed.json
+        run: |
+          curl --retry 2 --max-time 20 -fsS -H 'Origin: https://mouhamethba.com' -D headers "$HOST/community.json" -o feed.json
       - name: Verify website access and album format
         run: |
           grep -i '^access-control-allow-origin: https://mouhamethba.com' headers
@@ -34,3 +35,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync published Detroit studio content" -- touba/community.json
           git push origin HEAD:main
+
