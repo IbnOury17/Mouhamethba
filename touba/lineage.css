@@ -1,0 +1,76 @@
+#lineage{padding:32px max(5%,calc((100vw - 1180px)/2)) 65px;text-align:center}
+#kstExperience #lineage h1{font-size:clamp(2.7rem,5vw,5rem);margin:12px 0}
+#kstExperience .lnHeading p{font-size:1.05rem;max-width:68ch;margin:0 auto 25px;color:#f2ebd8}
+#lineage button{font-family:'DM Sans',sans-serif;cursor:pointer;border:0;background:none;color:inherit}
+#lineage .lnGroups{display:inline-flex;border:1px solid #c9a66380;border-radius:32px;padding:4px;background:#002e28a6;align-items:stretch;max-width:100%}
+#lineage .lnGroups button{padding:11px 24px;font-size:.96rem;font-weight:600;border-radius:30px}
+#lineage .lnGroups [aria-pressed=true]{color:#062f28;background:linear-gradient(110deg,#ffedbd,#e7ba69)}
+#lineage .lnRail{position:relative;display:flex;justify-content:safe center;gap:5px;padding:16px 3px 15px;margin:4px auto 10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c89a51 #093d35;scroll-margin-top:84px}
+#lineage .lnRail button{flex:1 0 86px;max-width:154px;padding:8px 2px;display:grid;justify-items:center;align-content:start;gap:4px;position:relative;min-height:44px}
+#lineage .lnRail button::after{content:'';width:100%;position:absolute;height:1px;background:#cc9f5d80;bottom:0}
+#lineage .lnRail button[aria-pressed=true]{color:#ffe49e}
+#lineage .lnRail button[aria-pressed=true]::after{background:#ffd680;height:3px}
+#lineage .lnRail button:focus-visible{outline-offset:-2px}
+#lineage .lnFaces button{flex-basis:110px}
+#lineage .lnFaces img{width:68px;height:76px;border-radius:48px 48px 7px 7px;object-fit:cover;object-position:50% 20%;border:1px solid #d4b879;filter:saturate(.65);margin-bottom:5px}
+#lineage .lnFaces [aria-pressed=true] img,#lineage .lnFaces button:hover img{filter:none;outline:2px solid #ffdc85;outline-offset:3px}
+#lineage .lnFaces span{font-weight:600;font-size:.84rem}
+#lineage .lnFaces small{font-size:.75rem;letter-spacing:.12em;color:#efcf91}
+.lnPaper{background:linear-gradient(114deg,#f7e8c6,#fffaf0 40%,#fff6dc);border:1px solid #e3bf71;outline:1px solid #b087435e;outline-offset:-9px;color:#073b30;border-radius:18px;padding:18px 5% 25px;box-shadow:0 24px 54px #001a192e;perspective:1600px}
+.lnBar,.lnActions,.lnFollow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lnBar{border-bottom:1px solid #bb995a77;padding-bottom:14px;color:#805218;font-weight:700;font-size:.85rem;letter-spacing:.13em;text-transform:uppercase}
+#lineage .lnBar button{border-radius:50%;width:44px;height:44px;border:1px solid #af893e;flex-shrink:0;font-size:23px;line-height:1;color:#094b3e}
+#lineage .lnBar button:disabled{opacity:.34;cursor:default}
+#lineage .lnBar button:enabled:hover{background:#064638;color:#ffefbd}
+.lnSpread{display:grid;grid-template-columns:32% minmax(0,1fr);gap:7%;text-align:left;align-items:start;margin:38px auto}
+.lnSpread figure,.lnLarge{margin:0;text-align:center;min-width:0}
+#lineage .lnZoom{position:relative;display:block;width:100%;padding:6px;border:1px solid #be9a54;border-radius:12px;background:#f5e8c8;box-shadow:0 15px 32px #56421d22;cursor:zoom-in}
+.lnZoom img{display:block;max-height:425px;width:100%;object-fit:contain;border-radius:8px}
+.lnZoom span{display:grid;place-items:center;position:absolute;right:12px;bottom:12px;width:36px;height:36px;background:#00352ce6;border-radius:50%;color:#ffe4a6}
+.lnSpread figcaption,.lnLarge figcaption{font:italic 1.2rem 'EB Garamond',serif;margin-top:15px}
+.lnLarge img{display:block;max-height:70dvh;max-width:min(82vw,760px);margin:auto;object-fit:contain}
+.lnText .kstKicker{color:#85561b;line-height:1.6}
+#kstExperience .lnText h2{font-size:clamp(2rem,3.3vw,3.7rem);margin:10px 0 16px}
+#kstExperience .lnText h3{font-size:1.8rem;margin:25px 0 8px}
+#kstExperience .lnText p{font-size:clamp(1rem,1.17vw,1.15rem);line-height:1.72;margin:12px 0}
+.lnActions{flex-wrap:wrap;margin-top:18px;font-size:.93rem}
+#lineage .lnCopy{font-size:.9rem;border:1px solid #b99962;border-radius:22px;padding:11px 16px}
+#lineage .lnNext{width:100%;padding:18px 4px 2px;border-top:1px solid #bb995a80;font:600 1.55rem 'EB Garamond',serif}
+#lineage .lnNext small{display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.14em;color:#825118;font:bold .75rem 'DM Sans'}
+.lnFollow{margin-top:30px;flex-wrap:wrap;color:#efcf8f;justify-content:center;gap:14px 35px}
+html.nightK .lnPaper,html.nightK #lineage .lnBar button{background:#0c483d;color:#fff4d9}
+html.nightK #lineage :is(.lnBar,.lnText .kstKicker,.lnNext small){color:#ffda8d}
+@media(prefers-reduced-motion:no-preference){.lnSpread{animation:kstPage .43s ease-out;transform-origin:left}.lnFaces img{transition:filter .3s,transform .3s}.lnFaces button:hover img{transform:translateY(-3px)}}
+@media(max-width:760px){
+#lineage{padding:24px 4% 40px}
+#kstExperience .lnHeading p{font-size:.94rem;line-height:1.5;margin-bottom:18px}
+#lineage .lnGroups{border-radius:23px}
+#lineage .lnGroups button{font-size:.8rem;padding:7px 12px;border-radius:20px;min-height:44px}
+#lineage .lnRail{gap:2px;padding:10px 1px;scrollbar-width:none}
+#lineage .lnRail button{flex-basis:70px}
+#lineage .lnFaces button{flex-basis:88px}
+#lineage .lnFaces img{width:55px;height:61px}
+#lineage .lnFaces span{font-size:.73rem}
+.lnPaper{padding:16px 6% 24px}
+.lnBar{font-size:.68rem;letter-spacing:.08em;gap:7px;line-height:1.6}
+.lnSpread{display:flex;flex-direction:column;gap:24px;margin:24px auto}
+.lnSpread figure{width:min(65%,220px);margin:auto}
+.lnSpread figcaption{display:none}
+.lnZoom img{max-height:245px}
+.lnText .kstKicker{font-size:.7rem}
+.lnText{width:100%;overflow-wrap:anywhere}
+#kstExperience .lnText h2{font-size:2.1rem}
+.lnFollow{font-size:.85rem}
+}
+@media(max-width:960px){
+#lineage .lnRail.lnFaces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 3px;padding:10px 0;overflow:visible}
+#lineage .lnFaces button{max-width:none;min-width:0;padding:6px 0;gap:2px;align-content:space-between}
+#lineage .lnFaces span{font-size:clamp(.64rem,2.95vw,.82rem);line-height:1.15;overflow-wrap:anywhere}
+#lineage .lnFaces small{font-size:.66rem}
+#lineage .lnFaces img{width:49px;height:54px;margin-bottom:4px}
+}
+@media(max-width:760px){
+#lineage .lnPaper{padding-inline:5%}
+#lineage .lnBar{font-size:.65rem;gap:6px;padding-bottom:10px}
+#lineage .lnSpread{margin:18px auto}
+}

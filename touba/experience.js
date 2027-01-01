@@ -28,11 +28,7 @@ function magalPage(){
  [L('Livestream|En direct|Ci saa si'),L('No broadcast is confirmed yet. Revisit the 2026 Detroit celebration on Touba USA TV.|Aucun direct confirmé. Retrouvez le Magal 2026 de Détroit sur Touba USA TV.|Amul ndigal ci siiwal gi. Seetaan Màggalu Detroit 2026 ci Touba USA TV.'),'<a href="https://youtu.be/IPfltLT8sFU" target="_blank" rel="noopener">▶ Detroit 2026</a>']].map(([h,p,a],i)=>'<div><small>0'+(i+1)+' '+star+'</small><h3>'+h+'</h3><p>'+p+'</p>'+a+'</div>').join('')+'</div>'+
  '<a class="kstArchive" href="#grand-magal"><img loading="lazy" src="'+photoFiles['1-0']+'" alt=""><span><small>DETROIT · 2026</small><strong>'+L('The Magal in pictures|Le Magal en images|Nataali Màggal gi')+' ↗</strong></span></a><a class="kstLine" href="#videos">'+L('Explore the video archive|Voir les vidéos|Seetaan widewo yi')+' →</a></div>'
 }
-function timeline(){
- const steps=[[1,0,'1853','media/46.jpeg'],[0,0,'1887','media/0.jpeg'],[1,1,'1895','media/46.jpeg'],[2,0,'1927','media/38.webp'],[3,0,'2001',photoFiles['1-0']]]
- const labels=[L('Cheikh Ahmadou Bamba|Cheikh Ahmadou Bamba|Seriñ Tuubaa'),L('The founding of Touba|La fondation de Touba|Njàlbéenu Tuubaa'),L('Years of exile|Les années d’exil|Gàddaay gi'),L('The first Khalif|Le premier khalife|Xaliifa bu jëkk bi'),L('A dahira in Detroit|Un dahira à Détroit|Daayira ci Detroit')]
- return '<div class="kstBook"><div class="kstKicker">SENEGAL &nbsp; '+star+' &nbsp; MICHIGAN</div><h1>'+discover()+'</h1><p>'+L('Follow the life and teachings of Cheikh Ahmadou Bamba from Mbacké to the community that gathers in Detroit today.|Suivez le parcours et les enseignements de Cheikh Ahmadou Bamba, de Mbacké à notre communauté de Détroit.|Toppal dundu Seriñ Tuubaa ak njàngaleem, dale ko Mbacké ba Detroit.')+'</p><div class="kstYears">'+steps.map((s,i)=>'<button aria-label="'+s[2]+' · '+labels[i]+'" aria-pressed="'+(i===0)+'">'+s[2]+'</button>').join('')+'</div><div class="kstLeaves" aria-live="polite">'+steps.map(([id,j,year,img],i)=>'<div class="kstLeaf" '+(i?'hidden':'')+'>'+cover(img,labels[i])+'<div><div class="kstKicker">'+year+' &nbsp; / &nbsp; 0'+(i+1)+' '+star+' 05</div><h2>'+labels[i]+'</h2><p>'+L(stories[id][4][j][2]).replace('century, Ahmadou Bamba grew','century, Cheikh Ahmadou Bamba grew')+'</p><a href="#history-'+stories[id][0]+'">'+light()+' ↗</a></div></div>').join('')+'</div><div class="kstTurn"><button id="kstPrev" disabled>← '+L('Previous|Précédent|Bi jiitu')+'</button><button id="kstNext">'+L('Next|Suivant|Bi ci topp')+' →</button></div><a class="kstBtn" href="#magal">'+magal()+' ↗</a></div>'
-}
+function timeline(){return '<div id="lineage"></div>'}
 function draw(){
  const isBook=page()==='discover'
  if(!paths.includes(page()))return
@@ -45,15 +41,7 @@ function draw(){
  q('#kstHelp').onclick=()=>{q('#helpD').click();q('#volunteer [name=gathering]').value='Grand Magal · Detroit'}
  return
  }
- let n=0
- const tabs=[...document.querySelectorAll('.kstYears button')],leaves=[...document.querySelectorAll('.kstLeaf')]
- function select(i){
- n=Math.max(0,Math.min(i,4))
- tabs.forEach((b,k)=>{b.setAttribute('aria-pressed',n===k);leaves[k].hidden=n!==k})
- q('#kstPrev').disabled=!n;q('#kstNext').disabled=n===4
- }
- tabs.forEach((b,i)=>{b.onclick=()=>select(i);b.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();select(i+(e.key==='ArrowRight'?1:-1));tabs[n].focus()}}})
- q('#kstPrev').onclick=()=>select(n-1);q('#kstNext').onclick=()=>select(n+1)
+ mountLineage(q("#lineage"))
 }
 function links(){
  if(!q('#communityList a[href="#discover"]'))q('#communityList a').insertAdjacentHTML('afterend','<a href="#discover">'+discover()+'</a><a href="#magal">'+magal()+'</a>')
@@ -70,11 +58,11 @@ function tools(){
  })
  add(L('Share & QR code|Partager et QR code|Séddoo ak QR'),()=>{
  show('<div class="kstDialog"><h2>Keur Serigne Touba</h2><img src="touba-qr.svg" width="228" alt="QR · mouhamethba.com/touba/"><p>'+base+'</p><a href="touba-qr.svg" download>QR ↓</a> · <a href="touba-card.pdf" target="_blank">'+L('Print|Imprimer|Móol')+' ↗</a><button id="kstShare">'+L('Share link|Partager|Séddoo')+'</button></div>')
- q('#kstShare').onclick=async e=>{const b=e.currentTarget;try{if(navigator.share)return await navigator.share({title:document.title,url:base+location.hash});await navigator.clipboard.writeText(base+location.hash);b.textContent='✓ '+L('Copied|Copié|Duppi')}catch(err){if(err.name!=='AbortError')b.textContent=base+location.hash}}
+ q('#kstShare').onclick=async e=>{const b=e.currentTarget;try{if(navigator.share)return await navigator.share({title:document.title,url:base+(location.hash==='#discover'?location.search:'')+location.hash});await navigator.clipboard.writeText(base+(location.hash==='#discover'?location.search:'')+location.hash);b.textContent='✓ '+L('Copied|Copié|Duppi')}catch(err){if(err.name!=='AbortError')b.textContent=base+(location.hash==='#discover'?location.search:'')+location.hash}}
  })
  add(L('Give feedback|Votre avis|Sa xalaat'),()=>{
  show('<form class="kstDialog" id="kstFeedback"><h2>'+L('Your feedback|Votre avis|Sa xalaat')+'</h2><label>'+L('What worked well? What would you change?|Que garder ou améliorer ?|Lan nga bëgg nu soppi ?')+'<textarea maxlength="900" rows="6" required></textarea></label><button>'+L('Open email draft|Ouvrir le courriel|Ubbi email')+' ↗</button><p>FKRM2021@outlook.com</p></form>')
- q('#kstFeedback').onsubmit=e=>{e.preventDefault();location.href='mailto:FKRM2021@outlook.com?subject=Keur%20Serigne%20Touba%20%E2%80%94%20Website%20feedback&body='+encodeURIComponent(document.title+'\n'+base+location.hash+'\n\n'+q('#kstFeedback textarea').value)}
+ q('#kstFeedback').onsubmit=e=>{e.preventDefault();location.href='mailto:FKRM2021@outlook.com?subject=Keur%20Serigne%20Touba%20%E2%80%94%20Website%20feedback&body='+encodeURIComponent(document.title+'\n'+base+(location.hash==='#discover'?location.search:'')+location.hash+'\n\n'+q('#kstFeedback textarea').value)}
  })
 }
 function route(){links();draw();document.querySelectorAll('#quickK a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}

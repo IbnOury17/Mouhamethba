@@ -1,5 +1,5 @@
-const cacheName='touba-detroit-v6'
-const core=['./','./update.js','./update.css','./experience.js','./experience.css','./mark192.png','./mark512.png','./app.webmanifest','./404.html','./touba-qr.svg','./touba-card.pdf','./media/9.png', ...[2,3,4,5,6,7,8].map(i=>'./media/'+i+'.ttf'), ...[0,36,46,62].map(i=>'./media/'+i+'.jpeg'),'./media/38.webp']
+const cacheName='touba-detroit-v7'
+const core=['./','./update.js','./update.css','./lineage.js','./lineage.css','./experience.js','./experience.css','./mark192.png','./mark512.png','./app.webmanifest','./404.html','./touba-qr.svg','./touba-card.pdf','./media/9.png', ...[2,3,4,5,6,7,8].map(i=>'./media/'+i+'.ttf'), ...[0,12,36,46,47,56,62,88,116].map(i=>'./media/'+i+'.jpeg'),...[38,39,40,41,42,43,44,45].map(i=>'./media/'+i+'.webp')]
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await cache.addAll(core)
