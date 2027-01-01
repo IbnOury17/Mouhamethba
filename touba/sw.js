@@ -1,4 +1,4 @@
-const cacheName='touba-detroit-v8'
+const cacheName='touba-detroit-v9'
 const core=['./','./home-polish.js','./home-polish.css','./update.js','./update.css','./lineage.js','./lineage.css','./experience.js','./experience.css','./app.webmanifest','./404.html','./reader.js','./reader.css','./history-of-touba.html','./histoire-de-touba.html','./cosaanu-tuubaa.html']
 const art=['./media/9.png','./mark192.png','./mark512.png','./touba-qr.svg','./touba-card.pdf',...[2,3,4,5,6,7,8].map(i=>'./media/'+i+'.ttf'), ...[0,1,12,13,36,46,47,56,62,88,116].map(i=>'./media/'+i+'.jpeg'),...[38,39,40,41,42,43,44,45].map(i=>'./media/'+i+'.webp')]
 const assetPaths=new Set(art.map(path=>new URL(path,self.registration.scope).pathname))

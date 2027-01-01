@@ -17,9 +17,9 @@ const license=JSON.parse(read.split('q("#imageTerms").onclick=()=>show(')[1].spl
 for (const [i,lang] of languages.entries()){
  const t=(...a)=>a[i]
  const title=t('History of Touba','Histoire de Touba','Cosaanu Tuubaa')
- const lead=t('Before the minarets rose, there was a prayer. How did the place Cheikh Ahmadou Bamba chose in Senegal become a spiritual home for families as far away as Detroit?','Avant les minarets, il y eut une prière. Comment le lieu choisi par Cheikh Ahmadou Bamba au Sénégal est-il devenu un foyer spirituel pour des familles jusqu’à Detroit ?','Bala ñuy tabax minaar yi, ñaan la woon. Naka la bérab bi Seriñ Tuubaa tànn ci Senegaal nekke kërug ngëm ngir njaboot yi ba ci Detroit?')
+ const lead=t('Cheikh Ahmadou Bamba Mbacké, may Allah be pleased with him, founded Touba as a home for the worship of Allah, the study of the Holy Qur’an and the practice of the Sunnah of the Prophet Muhammad ﷺ.','Cheikh Ahmadou Bamba Mbacké, qu’Allah l’agrée, a fondé Touba pour y consacrer sa vie à l’adoration d’Allah, à l’étude du Saint Coran et à la Sunna du Prophète Mouhammad ﷺ.','Seriñ Tuubaa, Yal na ko Yàlla gërëm, dafa samp Tuubaa ngir jaamu Yàlla, jàng Alxuraan ak topp Sunnay Yonent Yàlla Muhammad ﷺ.')
  const tocTitle=t('Chapters','Chapitres','Pàcc yi')
- const start=t('Begin reading','Commencer la lecture','Tàmbali jàng')
+ const start=t('Read the history','Lire l’histoire','Jàng cosaan bi')
  const back=t('Home','Accueil','Kër')
  const related=t('Discover Mouridism','Découvrir le mouridisme','Xam Muridiyya')
  const mosque=t('The Grand Mosque of Touba','La Grande Mosquée de Touba','Jàkka ju mag ji ci Tuubaa')
@@ -63,7 +63,7 @@ ${headLinks}
 <a class="return" href="./">← ${back}</a><a class="discover" href="./#discover">${related} ↗</a>
 <nav class="languages" aria-label="${t('Language','Langue','Làkk')}">${pages.map((p,j)=>'<a lang="'+languages[j]+'" '+(i===j?'aria-current="page" ':'')+'href="'+p+'">'+languages[j].toUpperCase()+'</a>').join('')}</nav>
 </header>
-<main><div class="opening"><div class="words"><div class="eyebrow">${t('Touba, Senegal','Touba, Sénégal','Tuubaa, Senegaal')} &nbsp; ✧ &nbsp; 1887</div>
+<main><div class="opening"><div class="words"><div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="eyebrow">${t('Touba, Senegal','Touba, Sénégal','Tuubaa, Senegaal')} &nbsp; ✧ &nbsp; 1887</div>
 <h1>${title}</h1>
 <p>${lead}</p>
 <a class="begin" href="#founding">${start} <span>↓</span></a>

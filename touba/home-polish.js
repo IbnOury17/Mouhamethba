@@ -23,9 +23,9 @@
       setText(id + ' span', friday)
     }
     setText('#visit > div:first-child > p', t(
-      'First visit? You’re welcome to join us for Friday prayer. For other gatherings, call the Dahira to confirm the time and location.',
-      'Première visite ? Soyez les bienvenus à la prière du vendredi. Pour les autres rencontres, appelez le dahira pour confirmer le lieu et l’heure.',
-      'Sa yoon wu jëkk la? Dalal ak jàmm ci julli àjjuma. Ngir yeneen ndaje yi, wooteel ci daayira bi ngir xam waxtu wi ak bérab bi.'
+      'As-salāmu ʿalaykum. We welcome you and your family to join us for Jumu’ah. For other gatherings, call the Dahira to confirm the time and location.',
+      'As-salāmu ʿalaykum. Nous vous accueillons avec votre famille pour la prière du vendredi. Pour les autres rencontres, appelez le dahira pour confirmer le lieu et l’heure.',
+      'Asalaamu maalekum. Dalal ak jàmm, yaw ak sa njaboot, ci julli àjjuma. Ngir yeneen ndaje yi, wooteel ci daayira bi ngir xam waxtu wi ak bérab bi.'
     ))
     setText('#contact h3', 'Khadimur Rassul Islamic Center of Michigan')
     const names = t(

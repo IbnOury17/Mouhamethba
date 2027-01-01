@@ -1,189 +1,228 @@
-const toubaHistory = [
+module.exports = [
   {
-    date: '1887',
-    title: ['Before the first minaret', 'Avant le premier minaret', 'Bala ñuy tabax minaar bi'],
-    paragraphs: [
+    "date": "1887",
+    "title": [
+      "The founding of the blessed city",
+      "Touba, une cité consacrée à l’adoration d’Allah",
+      "Tuubaa, dëkku xam-xam ak jaamu Yàlla"
+    ],
+    "paragraphs": [
       [
-        'If you have seen Touba from above, you know how easily the eye finds the Grand Mosque. Now imagine that same ground without a single dome. What drew a teacher of the Qur’an to this quiet place in the Baol region of Senegal?',
-        'In the account of Touba’s founding that we follow, it was here in 1887 that Cheikh Ahmadou Bamba Mbacké, may Allah be pleased with him, established a home for worship and learning. Mouride families remember his prayer beneath a tree. The Cheikh himself cleared the place where the mosque would one day stand.',
-        'We call him Serigne Touba. Even when we speak his name far from Senegal, we speak the name of the city he entrusted to the care of his disciples.'
+        "All praise belongs to Allah, Lord of the worlds. May His peace and blessings be upon our master Muhammad ﷺ, his family and his companions.",
+        "In 1887, in the land of Baol in Senegal, our revered guide Cheikh Ahmadou Bamba Mbacké, may Allah be pleased with him, founded Touba. He dedicated this place to the worship of Allah, the teaching of the Holy Qur’an and the practice of the Sunnah of the Messenger of Allah ﷺ.",
+        "Our elders recount how the Cheikh prayed beneath a tree and how, with his own hands, he cleared the ground where the Grand Mosque would one day stand. Long before the first stone was laid, he had offered his supplications for those who would pray there.",
+        "We know him with love and reverence as Serigne Touba. In our homes and in our dahiras, the name of the blessed city is joined to the name of the one who prayed for it."
       ],
       [
-        'Si vous avez déjà vu Touba du ciel, vous savez combien le regard trouve vite la Grande Mosquée. Imaginez la même terre, sans une seule coupole. Qu’est-ce qui a attiré un maître du Coran dans ce lieu paisible du Baol, au Sénégal ?',
-        'Dans le récit de la fondation que nous transmettons, c’est ici qu’en 1887 Cheikh Ahmadou Bamba Mbacké, qu’Allah l’agrée, a établi une demeure consacrée à l’adoration et au savoir. Les familles mourides gardent le souvenir de sa prière sous un arbre. Le Cheikh a lui-même dégagé l’emplacement de la future mosquée.',
-        'Nous l’appelons Serigne Touba. Même loin du Sénégal, en prononçant son nom, nous prononçons celui de la cité qu’il a confiée à ses disciples.'
+        "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux. Louange à Allah, Seigneur des mondes. Que la paix et les bénédictions d’Allah soient sur notre maître Mouhammad ﷺ, sur sa famille et sur ses compagnons.",
+        "Selon le récit que nous ont transmis nos aînés, c’est en 1887, sur une terre du Baol, au Sénégal, que Cheikh Ahmadou Bamba Mbacké, qu’Allah l’agrée, fonda la ville sainte de Touba. Notre vénéré guide, Khadimou Rassoul, le Serviteur du Messager d’Allah ﷺ, y établit une demeure vouée à la prière, à l’étude du Saint Coran et à l’éducation spirituelle des disciples.",
+        "La tradition mouride garde le souvenir de la prière du Cheikh à l’ombre d’un arbre. C’est de ses propres mains qu’il dégagea l’emplacement où s’élèverait la Grande Mosquée. Aujourd’hui encore, lorsque nous l’appelons avec affection et révérence Serigne Touba, le nom de la cité demeure uni à celui de son fondateur."
       ],
       [
-        'Boo xoolée Tuubaa ci kaw, Jàkka ju Mag ji nga ci gën a ràññee. Xalaatal bérab boobu bala ñuy tabax jàkka ji. Lan moo fi indi sàmmu Alxuraan bi, ci àllub Bawal bi ?',
-        'Ci nettali bi nu jot, ci 1887 la Seex Ahmadu Bamba Mbacke, yal na ko Yàlla gërëm, samp Tuubaa ngir njàng ak jaamu Yàlla. Njabootu murid yi di fàttaliku ñaan wi mu ñaan ci suufu garab gi. Moom ci boppam moo dagg àll bi ci bérab bi Jàkka ju Mag ji nekk tey.',
-        'Seriñ Tuubaa lanu koy wooye. Fu nu nekk, bu nu tuddee Seriñ bi, dañuy tudd itam dëkk bi mu dénk taalibe yi.'
+        "Ci turu Yàlla, Yërmaande ji, Jàgglekat ji. Sant yépp ñeel nañu Yàlla, Boroom àddina yi. Yal na Yàlla dolli julli ak jàmm ci sunu Sang Muhammad ﷺ, ci waa këram ak i Sahaabaam.",
+        "Ci li nu sunuy mag nettali, ci atum 1887 la Seex Ahmadu Bamba Mbacke, Xaadimu Rasuul, samp Tuubaa ci diiwaanu Bawal, ci Senegaal. Yal na ko Yàlla gërëm. Xam Yàlla, jaamu Ko ak jàngal nit ñi seen diine moo taxoon mu samp dëkk bi.",
+        "Ci njabootu murid yi, dañuy nettali ñaan wi Seriñ Tuubaa ñaan ca suufu garab ga. Bérab bi Jàkka ju Mag ji nekk tey, Seriñ bi ci boppam moo ko ruuj. Ba tey, fu nu mana nekk ci àddina, bu nu tuddee Seriñ Tuubaa, boole nanu ci turu dëkk bi mu dénk ay taalibeem."
       ]
     ]
   },
   {
-    date: 'Maṭlab al-Fawzayn',
-    title: ['A prayer for those who would come', 'Une prière pour ceux qui viendraient', 'Ñaanal ñi nar a ñëw'],
-    paragraphs: [
+    "date": "Maṭlab al-Fawzayn",
+    "title": [
+      "Serigne Touba’s supplication for his community",
+      "Les invocations de Serigne Touba pour sa cité",
+      "Ñaan wi Seriñ Tuubaa ñaanal dëkk bi"
+    ],
+    "paragraphs": [
       [
-        'To understand the city Serigne Touba hoped to see, we can open one of his Khassidas, Maṭlab al-Fawzayn. Its title speaks of seeking felicity in this life and in the Hereafter. Again and again, the Cheikh turns to Allah in prayer for his home.',
-        'He asks that Touba be a place of knowledge, reverence for Allah and fidelity to the Sunnah of the Prophet Muhammad ﷺ. His supplication reaches beyond those already with him. He asks forgiveness for those who will settle there and for those who will come on a pious visit.',
-        'For a pilgrim reading these verses for the first time, there is something deeply personal in that prayer. Long before we set out on the road, Serigne Touba had remembered the traveler.'
+        "In his Khassida Maṭlab al-Fawzayn, Cheikh Ahmadou Bamba turns to Allah, seeking felicity in this life and in the Hereafter. Among the blessings he seeks for Touba are beneficial knowledge, reverence for Allah and steadfastness in following the Sunnah of the Prophet Muhammad ﷺ.",
+        "The Cheikh remembers in his supplication those who would make Touba their home and those who would come in faithful visitation. He asks Allah to grant them forgiveness. A disciple setting out for Touba today can read these verses and find that, generations before that journey began, Serigne Touba had already prayed for the visitor.",
+        "May Allah grant us the sincerity to seek the knowledge for which the Cheikh prayed and the humility to put it into practice."
       ],
       [
-        'Pour comprendre la cité que souhaitait Serigne Touba, ouvrons l’une de ses khassidas, Maṭlab al-Fawzayn. Son titre évoque la quête du bonheur ici-bas et dans l’au-delà. Au fil des vers, le Cheikh revient dans ses prières auprès d’Allah à sa demeure de Touba.',
-        'Il demande qu’elle soit une cité de savoir, de crainte révérencielle d’Allah et de fidélité à la Sunna du Prophète Mouhammad ﷺ. Sa prière s’étend au-delà du cercle de ses premiers disciples. Il implore le pardon pour ceux qui s’y établiront et pour ceux qui y viendront en visite pieuse.',
-        'Pour le pèlerin qui découvre ces vers, cette prière a quelque chose d’intime. Bien avant que nous prenions la route, Serigne Touba avait pensé au voyageur.'
+        "Dans sa khassida Maṭlab al-Fawzayn, dont le titre évoque la quête de la félicité ici-bas et dans l’au-delà, Serigne Touba adresse à Allah de ferventes invocations en faveur de sa demeure et de ceux qui y viendront.",
+        "Le Cheikh implore son Seigneur de faire de Touba une cité où se transmet le savoir, où les cœurs s’attachent à la piété et où les fidèles suivent la Sunna de notre bien-aimé Prophète Mouhammad ﷺ. Il sollicite le pardon d’Allah pour ceux qui y éliront domicile comme pour ceux qui s’y rendront en visite pieuse.",
+        "Ces vers nous sont particulièrement chers. Bien avant que nos familles ne prennent le chemin de Touba, le Cheikh avait déjà porté les visiteurs de la cité dans ses prières. Puisse Allah nous compter parmi les bénéficiaires de ses invocations."
       ],
       [
-        'Ku bëgg a xam li Seriñ Tuubaa ñaanal dëkk bi, na jàng xasidaam Maṭlab al-Fawzayn. Tur wi dafay tekki wut ndam ci àddina ak àllaaxira. Seriñ bi dafa baree ñaanal këram ci xasida boobu.',
-        'Dafa ñaan Yàlla mu def Tuubaa dëkku xam-xam, ragal Yàlla ak topp Sunnas Yónent bi Muḥammad ﷺ. Ñaan na Yàlla mu baal ñi fay dëkk ak ñi fay ñëw ngir siyaare.',
-        'Bala nuy jël yoonu Tuubaa, Seriñ bi fàttaliku na nu ci ñaanam.'
+        "Ci xasidaam bu tudd Maṭlab al-Fawzayn, Seriñ Tuubaa dafa ñaanal Tuubaa ak waa Tuubaa. Turub xasida bi dafay tekki wut ndam ci àddina ak ci àllaaxira.",
+        "Seriñ bi ñaan na Yàlla mu def Tuubaa dëkk bu ñuy jànge xam-xam, di ko jëfe, di ragal Yàlla te di topp Sunnas sunu Yónent Muhammad ﷺ. Ñaan na Boroomam mu baal ñi fay dëkk ak ñi fay ñëw ngir siyaare.",
+        "Nun itam, su nuy jóge ci sunuy kër di jëm Tuubaa, nanu fàttaliku ne, laata nuy jël yoon wi sax, Seriñ bi boole woon na ñiy siyaare ci ñaanam. Yal na nu Yàlla boole ci ñiy jot ci barkeb ñaan woowu."
       ]
     ]
   },
   {
-    date: '1895–1902',
-    title: ['Why we remember the departure', 'Pourquoi commémorer le départ ?', 'Lu tax ñuy màggal bésub dem ba ?'],
-    paragraphs: [
+    "date": "1895–1902",
+    "title": [
+      "Patience in exile and gratitude to Allah",
+      "L’exil de Khadimou Rassoul et le sens du Magal",
+      "Gàddaay gi ak sàntug Yàlla"
+    ],
+    "paragraphs": [
       [
-        'Every year, the roads to Touba fill with people remembering a day when the Cheikh was taken away from his loved ones. Why celebrate the day of departure when the day of his return would seem the more joyful occasion?',
-        'In 1895 the French colonial authorities sent Cheikh Ahmadou Bamba into exile in Gabon. Seven years separated his departure from his return to Senegal in 1902. In Mouride remembrance, the Cheikh received this ordeal as an opportunity to draw closer to Allah and to serve His Messenger ﷺ.',
-        'That understanding of the exile is at the heart of the Grand Magal. On the eighteenth of Safar, we join in giving thanks to Allah for the spiritual favors the Cheikh received through his trial.'
+        "In 1895, the French colonial authorities sent Cheikh Ahmadou Bamba into exile in Gabon. For seven years, until his return to Senegal in 1902, the Cheikh was separated from his family and disciples.",
+        "In the Mouride tradition, we remember how Serigne Touba received this trial with patience and complete trust in Allah. Even in exile, his devotion to the Messenger of Allah ﷺ remained at the heart of his worship and his writings. The name Khadimou Rassoul means Servant of the Messenger.",
+        "On the eighteenth day of Safar, we commemorate his departure in the Grand Magal of Touba. We give thanks to Allah for the spiritual favors He bestowed upon the Cheikh during those years of trial. This is why the day of departure itself is so dear to the Mouride community."
       ],
       [
-        'Chaque année, les routes de Touba se remplissent de fidèles qui se souviennent du jour où le Cheikh a été éloigné des siens. Pourquoi célébrer le départ, alors que le retour semblerait un jour de joie plus évident ?',
-        'En 1895, les autorités coloniales françaises ont envoyé Cheikh Ahmadou Bamba en exil au Gabon. Sept années ont séparé son départ de son retour au Sénégal en 1902. La mémoire mouride retient que le Cheikh a accueilli cette épreuve comme une occasion de se rapprocher d’Allah et de servir Son Messager ﷺ.',
-        'C’est là le sens du Grand Magal. Le dix-huitième jour du mois de Safar, nous rendons grâce à Allah pour les faveurs spirituelles accordées au Cheikh à travers cette épreuve.'
+        "Le 18 Safar, la communauté mouride commémore le départ en exil de Cheikh Ahmadou Bamba. C’est le jour où il fut séparé des siens que Serigne Touba nous a appris à honorer par l’action de grâce.",
+        "En 1895, les autorités coloniales françaises contraignirent le Cheikh à l’exil au Gabon. Sept années s’écoulèrent avant son retour au Sénégal en 1902. Dans la mémoire de ses disciples, ces années témoignent de sa patience dans l’épreuve, de sa confiance absolue en Allah et de son dévouement au service du Messager d’Allah ﷺ.",
+        "À chaque Grand Magal, nous rendons grâce à Allah pour les faveurs spirituelles qu’Il accorda à Khadimou Rassoul au cours de cette épreuve. Nous Lui demandons de nous accorder, dans les difficultés de nos propres vies, la patience et la constance dans Son adoration."
       ],
       [
-        'At mu nekk nit ñu bare jëm Tuubaa ngir fàttaliku bés ba ñu tàqalee Seriñ bi ak waa këram. Lu tax ñuy màggal bésub dem ba, te bésub ñëwaat ba it bésub mbégte la woon ?',
-        'Ci 1895 la nguuru nasaraan yi yóbbu Seriñ Tuubaa Gaboŋ. Juróom-ñaari at gannaaw loolu, ci 1902, la dellusi Senegaal. Ci li murid yi nettali, Seriñ bi jëfe na nattu boobu ngir gën a jege Yàlla ak liggéeyal Yónentam ﷺ.',
-        'Looloo tax bésub fukki fan ak juróom-ñett ci weeru Safar ñuy daje di sant Yàlla ci yiw yi Mu may Seriñ bi ci gàddaay ga.'
+        "Ci atum 1895 la nguuru Farãas bi doon yilif Senegaal gàddaayloo Seex Ahmadu Bamba Mbacke, yóbbu ko Gaboŋ. Juróom-ñaari at la sore waa këram ak i taalibeem. Ci 1902 la dellusi Senegaal.",
+        "Ci li nu sunuy mag jàngal, Seriñ Tuubaa dafa muñ ci nattu googu, dénkoo ci Yàlla, gën a jege Boroomam te wéy di liggéeyal Yónent bi ﷺ. Yiw yi ko Yàlla may ci gàddaay gi ñoo tax mu sànt Boroomam.",
+        "Loolu moo tax, at mu nekk, bu weeru Safar amee fukki fan ak juróom-ñett, nuy màggal bés ba Seriñ bi demoon gàddaay. Ci Màggalu Tuubaa gu Mag gi, danuy bokk ak moom ci sànt Yàlla ci li Mu ko jagleel."
       ]
     ]
   },
   {
-    date: '1927',
-    title: ['The trust of the first Khalif', 'Le dépôt confié au premier khalife', 'Li ñu dénk xalifa bu jëkk bi'],
-    paragraphs: [
+    "date": "1927",
+    "title": [
+      "The sacred trust of the first Khalif",
+      "Le rappel à Allah du Cheikh et la mission du premier khalife",
+      "Seriñ Mustafaa, xalifa bu jëkk bi"
+    ],
+    "paragraphs": [
       [
-        'In July 1927, Cheikh Ahmadou Bamba returned to Allah in Diourbel. His son Serigne Mouhamadou Moustapha Mbacké arranged for his father to be brought to Touba and laid to rest there, in keeping with his wishes. Today, pilgrims come to his mausoleum for ziyaara, a visit made in reverence and prayer.',
-        'As the first Khalif of the Mourides, Serigne Mouhamadou Moustapha Mbacké sought the counsel of his brothers, his sisters and the Cheikh’s senior disciples. One undertaking would call on the strength of the entire community. It was time to build the mosque for which Serigne Touba had prepared the ground.'
+        "In July 1927, Cheikh Ahmadou Bamba returned to Allah in Diourbel. In accordance with his wishes, his son Serigne Mouhamadou Moustapha Mbacké arranged for his blessed father to be laid to rest in Touba. To this day, disciples come to his mausoleum for ziyaara, a visit made in reverence and prayer.",
+        "As the first Khalif of the Mourides, Serigne Mouhamadou Moustapha Mbacké, may Allah be pleased with him, sought the counsel of his brothers, his sisters and the senior disciples of Serigne Touba. Together they took up the work of building the Grand Mosque.",
+        "The ground the Cheikh had cleared with his own hands was now entrusted to a whole community. Each disciple could offer something of what Allah had given them, whether wealth, skill or the labor of their hands."
       ],
       [
-        'En juillet 1927, Cheikh Ahmadou Bamba a été rappelé à Allah à Diourbel. Son fils Serigne Mouhamadou Moustapha Mbacké a organisé le transfert de sa dépouille à Touba pour l’y inhumer selon ses vœux. Aujourd’hui, les pèlerins viennent à son mausolée pour la ziyaara, visite de recueillement et de prière.',
-        'Premier khalife des mourides, Serigne Mouhamadou Moustapha Mbacké consultait ses frères, ses sœurs et les grands disciples du Cheikh. Une œuvre allait mobiliser les forces de toute la communauté. Le moment était venu de construire la mosquée dont Serigne Touba avait préparé l’emplacement.'
+        "En juillet 1927, à Diourbel, notre vénéré Cheikh Ahmadou Bamba Mbacké fut rappelé à Allah. Conformément à ses vœux, son fils Serigne Mouhamadou Moustapha Mbacké veilla à ce qu’il fût conduit à Touba et inhumé dans la cité qu’il avait fondée. Les fidèles se rendent aujourd’hui à son mausolée pour la ziyaara, visite pieuse consacrée au recueillement et à la prière.",
+        "Devenu premier khalife général des mourides, Serigne Mouhamadou Moustapha Mbacké prit conseil auprès de ses frères, de ses sœurs et des grands disciples du Cheikh. Il rassembla la communauté autour d’une œuvre qui lui tenait à cœur, la construction de la Grande Mosquée de Touba, à l’endroit même que son vénéré père avait préparé."
       ],
       [
-        'Ci weeru sulyee 1927 la Seriñ Tuubaa dellu ca Boroomam ca Njaaréem. Doomam Seriñ Muhamadu Mustafaa Mbacke moo ko yóbbu Tuubaa, ñu denc ko fa ni mu ko bëggoon. Tey nit ñi dañuy ñëw ci bàmmeelam ngir siyaare ak ñaan.',
-        'Seriñ Mustafaa moo jëkk a nekk xalifay murid yi. Dafay diisoo ak ay doomi baayam, góor ak jigéen, ak taalibe yu mag yi. Liggéey bu mag a leen di xaar. Tabax jàkka ji Seriñ bi waajaloon bérabam.'
+        "Ci weeru sulyee 1927 la Seex Ahmadu Bamba Mbacke dellu ca Boroomam ca Njaaréem. Doomam Seriñ Muhamadu Mustafaa Mbacke moo dogal ñu yóbbu ko Tuubaa, denc ko fa, ni ko Seriñ bi bëggoon. Ba tey, taalibe yi dañuy ñëw Tuubaa di ko siyaare, di ñaan Yàlla.",
+        "Seriñ Muhamadu Mustafaa Mbacke moo jëkk a yor xalifay murid yi. Ci liggéey boobu, daan na diisoo ak ay doomi baayam, góor ñi ak jigéen ñi, ak taalibey Seriñ Tuubaa yu mag yi.",
+        "Ci ndigalam la taalibe yi boole doole ngir tabax kër Yàlla ga Seriñ Tuubaa waajaloon bérabam. Yal na Yàlla gërëm Seriñ Mustafaa ak ñépp ñi bokkoon ci liggéey boobu."
       ]
     ]
   },
   {
-    date: '1932',
-    title: ['A railway for a mosque', 'Des rails pour une mosquée', 'Raay ngir tabax jàkka ji'],
-    paragraphs: [
+    "date": "1932",
+    "title": [
+      "Serving Allah through the building of the Mosque",
+      "La première pierre et le service des disciples",
+      "Sas wi taalibe yi sasoo ngir tabax jàkka ji"
+    ],
+    "paragraphs": [
       [
-        'The first great challenge was how to get the building materials to Touba. The colonial administration required a railway from Diourbel to carry the heavy loads. For a community preparing to build a house of worship, that meant taking responsibility for nearly fifty kilometers of track as well.',
-        'Part of the answer lay in the fields. At Taïf and Bayla, the harvests of the agricultural daaras helped finance both the railway and the mosque. A disciple working the soil far from Touba could take part in raising its walls.',
-        'On Friday, March 4, 1932, Serigne Mouhamadou Moustapha Mbacké laid the first stone. More than thirty years would pass before the first Friday prayer in the completed mosque.'
+        "Before the walls of the Grand Mosque could rise, the faithful had to bring the building materials to Touba. The colonial administration required the construction of a railway from Diourbel, a distance of nearly fifty kilometers.",
+        "At Taïf and Bayla, disciples cultivated the fields of the agricultural daaras. The proceeds of their harvests helped finance both the railway and the Mosque. Far from the building site, a disciple tending a field was taking part in the construction of a house of Allah.",
+        "On Friday, March 4, 1932, Serigne Mouhamadou Moustapha Mbacké laid the first stone. More than thirty years of devoted service would pass before the faithful stood together for Jumu’ah in the completed Mosque."
       ],
       [
-        'Comment acheminer les matériaux jusqu’à Touba ? Pour transporter les charges lourdes, l’administration coloniale exigeait une voie ferrée depuis Diourbel. À la communauté qui se préparait à bâtir une maison de prière revenait aussi la charge de poser près de cinquante kilomètres de rails.',
-        'Une partie de la réponse se trouvait dans les champs. À Taïf et à Bayla, les récoltes des daaras agricoles ont contribué au financement du chemin de fer et de la mosquée. Un disciple qui travaillait la terre loin de Touba participait ainsi à l’élévation de ses murs.',
-        'Le vendredi 4 mars 1932, Serigne Mouhamadou Moustapha Mbacké a posé la première pierre. Plus de trente ans allaient s’écouler avant la première prière du vendredi dans la mosquée achevée.'
+        "Pour que les matériaux nécessaires à la construction de la Grande Mosquée puissent parvenir à Touba, l’administration coloniale exigeait l’aménagement d’une voie ferrée depuis Diourbel. Il revenait à la communauté mouride de prendre en charge près de cinquante kilomètres de chemin de fer.",
+        "Sous la conduite de Serigne Mouhamadou Moustapha Mbacké, les disciples mirent leur travail au service de cette œuvre. À Taïf et à Bayla, les récoltes des daaras agricoles contribuèrent au financement de la voie ferrée et de la mosquée. Ainsi, le disciple qui cultivait la terre loin de Touba prenait lui aussi part à l’édification de la maison d’Allah.",
+        "Le vendredi 4 mars 1932, le premier khalife posa la première pierre de la Grande Mosquée. Plus de trente années de labeur et de persévérance devaient encore s’écouler avant que les fidèles n’y accomplissent ensemble la première prière du vendredi."
       ],
       [
-        'Naka lañuy yóbbu jumtukaayi tabax yi ba Tuubaa ? Nguur gi laaj na ñu teg raay dale ko Njaaréem ba Tuubaa ngir yóbbu yi diis. Lu tollu ci juróom-fukki kilomet lañu waroon a def.',
-        'Ci Taayif ak Bayla, li ñu góob ci tooli daara yi moo bokk ci li fey liggéeyu raay bi ak jàkka ji. Taalibe bu doon bey fu sore Tuubaa it bokk na ci tabax jàkka ji.',
-        'Àjjuma 4 màrs 1932 la Seriñ Muhamadu Mustafaa Mbacke teg doj wu jëkk wi. Lu ëpp fanweeri at moo jaar bala ñuy julli àjjuma ca jàkka ja.'
+        "Ngir jumtukaay yu diis yi ñu soxla woon ci tabax jàkka ji mën a àgg Tuubaa, nguur gi laajoon na ñu teg raayu saxaar, dale ko Njaaréem ba Tuubaa. Yoon woowu dafa tollu woon ci lu jege juróom-fukki kilomeetar.",
+        "Ca Taayif ak ca Bayla, li ñu góob ci tooli daara yi dimbali na ci fayug liggéeyu raay bi ak tabaxum jàkka ji. Noonu la taalibe bi doon bey ca toolam, doonte mu sore Tuubaa, bokke ci tabax kër Yàlla gi.",
+        "Bésub àjjuma, 4 màrs 1932, la Seriñ Muhamadu Mustafaa Mbacke teg doj wu jëkk wi. Lu ëpp fanweeri at la liggéey bi yàgg bala ñuy julli àjjuma ju jëkk ji ci jàkka ji."
       ]
     ]
   },
   {
-    date: '1963',
-    title: ['The first Friday prayer', 'La première prière du vendredi', 'Julli àjjuma gu jëkk gi'],
-    paragraphs: [
+    "date": "1963",
+    "title": [
+      "The first Jumu’ah in the Grand Mosque",
+      "La première prière de Jumu’ah à la Grande Mosquée",
+      "Àjjuma ju jëkk ji ci Jàkka ju Mag ji"
+    ],
+    "paragraphs": [
       [
-        'The story of the Grand Mosque can be told through two Fridays. On the first, in 1932, the faithful saw a stone laid. On the second, June 7, 1963, they stood in rows behind Serigne Fallou Mbacké, the second Khalif, who inaugurated the mosque and led its first prayer.',
-        'Serigne Fallou Mbacké had taken up the work in 1945 after his elder brother’s return to Allah. A child born when construction began was now old enough to bring children of their own to the opening.',
-        'The minarets guide the eye from a distance. Inside, the sight of shoulders drawn together in prayer tells us what so many hands had worked to make possible.'
+        "In 1945, after the return to Allah of Serigne Mouhamadou Moustapha Mbacké, his brother Serigne Fallou Mbacké became the second Khalif of the Mourides. May Allah be pleased with them both. Serigne Fallou continued the work his elder brother had begun.",
+        "On Friday, June 7, 1963, Serigne Fallou Mbacké inaugurated the Grand Mosque of Touba and led the faithful in its first Jumu’ah prayer. In the rows behind him stood a community whose families had given their labor, their harvests and their prayers to this undertaking for more than a generation.",
+        "Whenever we stand shoulder to shoulder for Jumu’ah, we remember those who served so that others might worship. May Allah accept their service and reward them abundantly."
       ],
       [
-        'Deux vendredis racontent l’histoire de la Grande Mosquée. Le premier, en 1932, les fidèles ont vu poser une pierre. Le second, le 7 juin 1963, ils se sont alignés derrière Serigne Fallou Mbacké, deuxième khalife, qui a inauguré la mosquée et dirigé la première prière.',
-        'Serigne Fallou Mbacké avait repris le chantier en 1945, après le rappel à Allah de son frère aîné. Un enfant né au début des travaux avait alors l’âge d’amener ses propres enfants à l’inauguration.',
-        'De loin, les minarets attirent le regard. À l’intérieur, les rangs des fidèles, épaule contre épaule, nous disent ce que tant de mains ont œuvré à rendre possible.'
+        "En 1945, après le rappel à Allah de son frère aîné, Serigne Fallou Mbacké devint le deuxième khalife général des mourides. Il poursuivit l’œuvre de Serigne Mouhamadou Moustapha Mbacké et conduisit à son terme le chantier de la Grande Mosquée.",
+        "Le vendredi 7 juin 1963, Serigne Fallou Mbacké inaugura la Grande Mosquée de Touba et y dirigea la première prière de Jumu’ah. Trente et un ans séparaient ce vendredi béni de celui où son frère avait posé la première pierre.",
+        "Lorsque nous nous tenons en rangs pour la prière, épaule contre épaule, nous nous souvenons de tous ceux qui ont consacré à cette mosquée leurs forces et leurs biens. Qu’Allah agrée leurs œuvres et leur accorde une récompense durable."
       ],
       [
-        'Ñaari àjjuma ñoo mana nettali cosaanu Jàkka ju Mag ji. Ca 1932 ñu teg doj wu jëkk wi. Àjjuma 7 suwe 1963, taalibe yi dàkkantal ginnaaw Seriñ Fallu Mbacke, ñaareelu xalifa bi. Moo ubbi jàkka ji te jiite julli gu jëkk gi.',
-        'Seriñ Fallu moo wéyal liggéey bi ci 1945 bi magam delloo ca Boroomam. Ku juddoo woon bi ñuy tàmbali tabax bi, mën na woon a ànd ak ay doomam ci bésub ubbi gi.',
-        'Soo soree, minaar yi ngay gis. Soo duggee, saf yi nit ñi di julli dañuy fàttali liggéeyu ñi tabax jàkka ji.'
+        "Bi Seriñ Muhamadu Mustafaa Mbacke delloo ca Boroomam ci 1945, rakkam Seriñ Fallu Mbacke, ñaareelu xalifay murid yi, moo wéyal liggéeyu jàkka ji. Yal na leen Yàlla gërëm ñoom ñaar.",
+        "Àjjuma lañu tegoon doj wu jëkk wi ca 1932. Àjjuma itam, 7 suwe 1963, la Seriñ Fallu Mbacke ubbi Jàkka ju Mag ji ci Tuubaa. Bés boobu, jullit yi raŋoo ci ginnaawam, mu jiite leen ci julli àjjuma ju jëkk ji.",
+        "Bu nu taxaawee ci saf yi, sunuy mbagg jegeante, nanu ñaanal ñi joxe woon seen alal, seen doole ak seen waxtu ngir nu mën a daje ci kër Yàlla gi, di Ko jaamu."
       ]
     ]
   },
   {
-    date: '18 Safar',
-    title: ['A place at the meal', 'Une place autour du plat', 'Teranga ci Màggal gi'],
-    paragraphs: [
+    "date": "18 Safar",
+    "title": [
+      "The Grand Magal and the blessing of hospitality",
+      "Le berndé, l’hospitalité du Grand Magal",
+      "Bernde ak teranga ci Màggalu Tuubaa"
+    ],
+    "paragraphs": [
       [
-        'What does a city do when pilgrims arrive from across Senegal and beyond? In Touba, one answer begins in the courtyard of a home. A family prepares food for people whose names they may learn only when the guests sit down to eat.',
-        'During the Grand Magal, this generous offering of food is known as berndé. Some disciples recite the Qur’an, others gather to chant the Khassidas of Serigne Touba, and others spend hours cooking and carrying water. One person may take a turn at all three.',
-        'All of these acts can express the same gratitude. For those of us celebrating far away, the simplest way to begin may be to make room for one more person at our meal.'
+        "On 18 Safar, the people of Touba open their homes to pilgrims who have come to give thanks to Allah. A family may prepare a meal for guests whose names they will learn only when they sit together around the dish.",
+        "During the Grand Magal, this generous offering of food is called berndé. In one part of the home, disciples recite the Holy Qur’an and chant the Khassidas of Serigne Touba. In another, hands are busy preparing meals and carrying water to the guests.",
+        "Those of us who observe the Magal far from Touba share in this tradition. When we welcome a stranger to our table, we ask Allah to accept our hospitality as an act of gratitude to Him."
       ],
       [
-        'Que fait une ville quand les pèlerins arrivent de tout le Sénégal et d’ailleurs ? À Touba, une réponse se prépare dans la cour d’une maison. Une famille cuisine pour des personnes dont elle apprendra peut-être les noms au moment de les inviter à partager le repas.',
-        'Au Grand Magal, cette offrande généreuse de nourriture s’appelle le berndé. Les uns récitent le Coran, d’autres se retrouvent pour chanter les khassidas de Serigne Touba, d’autres encore passent des heures à cuisiner et à apporter de l’eau. Une même personne peut faire tout cela dans la journée.',
-        'Ces gestes expriment une même gratitude. Pour nous qui célébrons le Magal au loin, le premier geste peut être de faire une place de plus autour du plat.'
+        "À l’approche du 18 Safar, les familles de Touba ouvrent leurs portes aux pèlerins venus du Sénégal et de bien au-delà. Dans les cours des maisons, on prépare le repas de voyageurs dont on ne connaît parfois le nom qu’au moment de les accueillir.",
+        "Cette généreuse offrande de nourriture, que nous appelons le berndé, est l’une des expressions de notre gratitude envers Allah. Au cours d’une même journée, un disciple peut réciter le Saint Coran, se joindre à ses frères et sœurs pour la récitation des khassidas de Serigne Touba, puis apporter de l’eau et servir le repas aux hôtes.",
+        "À Détroit aussi, nous voulons faire vivre cette hospitalité. Lorsque nous réservons une place autour du plat à la personne qui franchit pour la première fois la porte de notre dahira, nous espérons accomplir ce service avec sincérité, pour la seule satisfaction d’Allah."
       ],
       [
-        'Bu gan yi jógee ci goxi Senegaal yépp ak ci bitim réew ñëw Tuubaa, naka lañu leen di terale ? Ci ëttu kër gi la bernde bi di tàmbalee. Njaboot gi di toggal nit ñu ñu xamul sax seen tur ba kera ñuy bokk lekk.',
-        'Ci Màggal gi, ñii di jàng Alxuraan, ñee di jàng xasaayidi Seriñ Tuubaa, ñeneen ñi di togg ak di root. Nit kenn mën na def lépp ci benn bés.',
-        'Loolu lépp sant Yàlla la. Nun ñi nekk fu sore, nanu tàmbali ci woo keneen mu ñëw bokk ak nun ci ndab li.'
+        "Bu bésub Màggal gi jotee, gan yi dañuy jóge ci goxi Senegaal yépp ak ci bitim réew, di jëm Tuubaa. Waa kër yi ubbi seeni bunt, di waajal bernde ngir teral ñi ñëw siyaare. Am na ku ngay bokkal lekk te bés boobu ngay jëkk a xam turam.",
+        "Ñii di jàng Alxuraan, ñee di jàng xasaayidi Seex Ahmadu Bamba, ñeneen ñi di togg, di root, di teral gan yi. Taalibe bi jàngoon Alxuraan ci suba si mën na nekk ki yor ndox mi, di maye naan ci bëccëg bi.",
+        "Ci sànt Yàlla la lépp bokk. Nun ñi nekk Detroit itam, nanu bokk ci teranga googu, woo sunu dëkkandoo, teral ko, bokk ak moom li nu Yàlla may."
       ]
     ]
   },
   {
-    date: '1977',
-    title: ['The books of Daaray Kaamil', 'Les livres de Daaray Kaamil', 'Téerey Daaray Kaamil'],
-    paragraphs: [
+    "date": "1977",
+    "title": [
+      "Daaray Kaamil and the pursuit of sacred knowledge",
+      "Daaray Kaamil et la transmission du savoir",
+      "Daaray Kaamil ak njàngalem Seriñ Tuubaa"
+    ],
+    "paragraphs": [
       [
-        'There is another way to enter the history of Touba. Follow a book. In Diourbel, Serigne Touba had gathered a collection of works in the hope of establishing a library. In 1977, his son Serigne Abdoul Ahad Mbacké, the third Khalif, gave that aspiration a home in Touba.',
-        'The Cheikhoul Khadim Library, known as Daaray Kaamil, preserves the written heritage of the community. A Khassida that a child first hears among the voices of a dahira can later become a text to study, line by line, with a teacher.',
-        'Today the Cheikh Ahmadoul Khadim educational complex extends that work into university study. The first prayer for Touba as a place of knowledge still speaks to a student opening a book.'
+        "While in Diourbel, Cheikh Ahmadou Bamba gathered books with the intention of establishing a library. In 1977, his son Serigne Abdoul Ahad Mbacké, the third Khalif of the Mourides, fulfilled this aspiration in Touba. May Allah be pleased with him.",
+        "The Cheikhoul Khadim Library, known as Daaray Kaamil, preserves the written heritage of our community. A child who first hears a Khassida in the company of the dahira may later sit before a teacher and study those same verses, line by line.",
+        "Today, the Cheikh Ahmadoul Khadim educational complex extends this work into university study. In the recitation of a young pupil and the diligent study of a scholar, we recognize the enduring place of knowledge in Serigne Touba’s prayer for the city."
       ],
       [
-        'On peut entrer dans l’histoire de Touba en suivant le chemin d’un livre. À Diourbel, Serigne Touba avait réuni de nombreux ouvrages dans l’espoir de créer une bibliothèque. En 1977, son fils Serigne Abdoul Ahad Mbacké, troisième khalife, a donné corps à ce projet à Touba.',
-        'La bibliothèque Cheikhoul Khadim, connue sous le nom de Daaray Kaamil, préserve le patrimoine écrit de la communauté. Une khassida que l’on entend pour la première fois, enfant, au milieu des voix d’un dahira, on peut ensuite l’étudier avec un maître, vers après vers.',
-        'Aujourd’hui, le complexe éducatif Cheikh Ahmadoul Khadim prolonge cette œuvre jusqu’à l’université. La prière de Serigne Touba pour une cité du savoir parle encore à l’étudiant qui ouvre son livre.'
+        "À Diourbel, Serigne Touba avait réuni de nombreux ouvrages en vue de la création d’une bibliothèque. En 1977, son fils Serigne Abdoul Ahad Mbacké, troisième khalife général des mourides, réalisa ce projet à Touba.",
+        "La bibliothèque Cheikhoul Khadim, connue sous le nom de Daaray Kaamil, veille sur le patrimoine écrit de la communauté. Une khassida entendue dans l’enfance parmi les voix du dahira peut, des années plus tard, être étudiée vers après vers auprès d’un maître qui en éclaire le sens.",
+        "Aujourd’hui, le complexe éducatif Cheikh Ahmadoul Khadim prolonge cette œuvre jusqu’à l’université. Dans l’effort de chaque élève qui apprend le Saint Coran et de chaque maître qui le transmet, nous retrouvons l’espérance portée par Serigne Touba dans ses invocations pour une cité du savoir."
       ],
       [
-        'Mën nanu itam jaar ci yoonu téere yi ngir xam cosaanu Tuubaa. Ca Njaaréem, Seriñ Tuubaa dafa dajale woon téere yu bare ngir sos néegu téere. Ci 1977, doomam Seriñ Abdoul Ahad Mbacke, ñetteelu xalifa bi, matal na coobare googu ci Tuubaa.',
-        'Daaray Kaamil, mi ñuy wooye itam Bibliothèque Cheikhoul Khadim, mooy denc téerey daayira ji. Xasida bu xale bi déggoon ci ndajem daayira, mën na ko jàng ëllëg ak ab sëriñ, di topp baat ci baat.',
-        'Tey, ci Complexe Cheikh Ahmadoul Khadim, ndongo yi mën nañu wéyal seen njàng ba ci universite. Ñaan wi Seriñ bi ñaanal Tuubaa ngir mu nekk dëkku xam-xam wéy na.'
+        "Ca Njaaréem, Seex Ahmadu Bamba dajale woon na téere yu bare, bëgg a sos néegu téere. Ci 1977 la doomam Seriñ Abdoul Ahad Mbacke, ñetteelu xalifay murid yi, matal coobare googu ci Tuubaa. Yal na ko Yàlla gërëm.",
+        "Daaray Kaamil, mi ñuy wooye itam Bibliothèque Cheikhoul Khadim, mooy denc téere yi sunuy mag bàyyi. Xasida bi xale bi daan dégg ñuy jàng ci ndajem daayira, bu màggee, mën na toog ci kanamu sëriñam, jàng ko baat ci baat, xam li muy tekki.",
+        "Tey, ci Complexe Cheikh Ahmadoul Khadim, ndongo yi mën nañu wéyal seen njàng ba ci universite. Yal na nu Yàlla may xam-xam bu am njariñ, te may nu nu jëfe li nu xam."
       ]
     ]
   },
   {
-    date: '2001',
-    title: ['Why we say Touba in Detroit', 'Pourquoi parler de Touba à Détroit ?', 'Lu tax ñuy tudd Tuubaa ci Detroit ?'],
-    paragraphs: [
+    "date": "2001",
+    "title": [
+      "The teachings of Serigne Touba in Detroit",
+      "De Touba à Détroit, un héritage à transmettre",
+      "Sunu bokk ci Tuubaa, fii ci Detroit"
+    ],
+    "paragraphs": [
       [
-        'In 2001, a small circle of disciples came together in Michigan. Serigne Saliou Mbacké, the fifth Khalif, gave our dahira the name Taissirul Hassir. In 2015, delegates gathered in Detroit under the guidance of Serigne Mame Mor Mbacké. Their meeting led to the creation of Fondation Cheikh Ahmadou Bamba.',
-        'The next time you hear a Khassida at Keur Serigne Touba Detroit, listen for the moment a new voice joins the others. Someone has taught that person the words. Someone has opened the room and made a place for them. This is how we carry the teachings of Serigne Touba from one generation to the next.',
-        'May Allah bless Touba, its people and its visitors, and grant us sincerity in serving one another. Ameen.'
+        "By the grace of Allah, a small circle of disciples came together in Michigan in 2001. Serigne Saliou Mbacké, the fifth Khalif of the Mourides, gave our dahira the name Taissirul Hassir. May Allah be pleased with him.",
+        "In 2015, delegates gathered in Detroit under the guidance of Serigne Mame Mor Mbacké. Their meeting led to the establishment of Fondation Cheikh Ahmadou Bamba.",
+        "At Keur Serigne Touba Detroit, our dahira, also known as Touba Michigan, gathers for prayer, the recitation of the Holy Qur’an and the Khassidas of Khadimou Rassoul. When a child joins the recitation for the first time, we give thanks for the parents, teachers and elders who have passed these words from one generation to the next.",
+        "O Allah, bless Touba, its people and all who visit it. Grant our dahira in Detroit steadfastness in worship, sincerity in service and love for Your Messenger Muhammad ﷺ. Accept our efforts, forgive our shortcomings and guide our children on the path of those who seek Your pleasure. Ameen."
       ],
       [
-        'En 2001, un petit cercle de disciples s’est réuni au Michigan. Serigne Saliou Mbacké, cinquième khalife, a donné à notre dahira le nom de Taissirul Hassir. En 2015, des délégués se sont retrouvés à Détroit sous la direction de Serigne Mame Mor Mbacké. De leur rencontre est née la Fondation Cheikh Ahmadou Bamba.',
-        'La prochaine fois que vous entendrez une khassida à Keur Serigne Touba Detroit, prêtez l’oreille au moment où une nouvelle voix se joint aux autres. Quelqu’un lui a appris ces vers. Quelqu’un a ouvert la salle et lui a fait une place. C’est ainsi que nous transmettons les enseignements de Serigne Touba de génération en génération.',
-        'Qu’Allah bénisse Touba, ses habitants et ses visiteurs, et nous accorde la sincérité dans le service de notre prochain. Amine.'
+        "C’est par la grâce d’Allah qu’en 2001 un petit cercle de disciples se réunit au Michigan. Serigne Saliou Mbacké, cinquième khalife général des mourides, donna à notre dahira le nom de Taissirul Hassir. En 2015, des délégués se retrouvèrent à Détroit sous la direction de Serigne Mame Mor Mbacké. De cette rencontre naquit la Fondation Cheikh Ahmadou Bamba.",
+        "À Keur Serigne Touba Detroit, nous nous réunissons pour adorer Allah, réciter le Saint Coran et les khassidas de Serigne Touba, et nous mettre au service les uns des autres. Chaque fois qu’un aîné enseigne un vers à un enfant, une part de ce précieux héritage passe d’une génération à la suivante.",
+        "Ô Allah, bénis Touba, ses habitants et tous ceux qui s’y rendent en visite pieuse. Accorde à notre communauté de Détroit la sincérité dans l’adoration, la fidélité à la Sunna de Ton Messager ﷺ et la constance dans le service de notre prochain. Amine."
       ],
       [
-        'Ci 2001 ay taalibe dañoo daje ci Michigan. Seriñ Saaliwu Mbacke, juróomeelu xalifa bi, moo tudde sunu daayira Taissirul Hassir. Ci 2015, ay ndaw daje nañu ci Detroit, Seriñ Maam Moor Mbacke jiite leen. Ci ndaje moomu la Fondation Cheikh Ahmadou Bamba juddoo.',
-        'Boo déggee ñuy jàng xasida ci Kër Seriñ Tuubaa Detroit, déglul ba kàddu gu bees bokk ci yeneen yi. Am na ku ko jàngal baat yi. Am na ku ko ubbil bunt bi te jox ko ab toogukaay. Noonu lanu di jottalee njàngalem Seriñ Tuubaa sunuy doom.',
-        'Yal na Yàlla barkeel Tuubaa, waa dëkk bi ak gan yi, te may nu nu di jàppalante ngir Moom rekk. Aamiin.'
+        "Ci 2001 la ay taalibey Seriñ Tuubaa daje ci Michigan. Seriñ Saaliwu Mbacke, juróomeelu xalifay murid yi, moo tudde sunu daayira Taissirul Hassir. Yal na ko Yàlla gërëm. Ci 2015, ay ndaw daje nañu ci Detroit ci njiteefu Seriñ Maam Moor Mbacke. Ndaje moomu moo jur Fondation Cheikh Ahmadou Bamba.",
+        "Fii ci Kër Seriñ Tuubaa Detroit, bu nu dajee di jàng xasaayid, am na ku ci jëkk a ànd ak nun. Am na ku ko jàngal, ku ko dalal te sédd ko bérab ci sunu biir. Noonu lanuy jottalee sunuy doom njàngalem Seex Ahmadu Bamba.",
+        "Yal na Yàlla barkeel Tuubaa, waa Tuubaa ak ñiy fa siyaare. Yal na Mu dëgëral sunu ngëm, sàmm sunu mbooloo, te may nu nu di jàppalante ngir ngërëmam rekk. Yal na Yàlla dolli julli ak jàmm ci sunu Sang Muhammad ﷺ. Aamiin."
       ]
     ]
   }
 ]
-module.exports = toubaHistory
