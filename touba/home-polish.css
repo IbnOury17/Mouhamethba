@@ -1,0 +1,61 @@
+#fridayHome, #fridayVisit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: #fff6dd;
+  font: 500 clamp(.91rem, 1.04vw, 1.1rem)/1.45 'DM Sans', sans-serif;
+  margin: 0 0 22px;
+}
+#fridayHome strong, #fridayVisit strong {
+  font: 600 1.48rem/1.12 'EB Garamond', serif;
+  color: #ffda89;
+}
+#fridayVisit, #events > div:first-child > span {
+  color: #063f34;
+  font-weight: 600;
+}
+#fridayVisit { margin: 12px 0 4px }
+#fridayVisit strong { color: #865414 }
+#contact .dahiraNames, #about .dahiraNames {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 56ch;
+}
+#contact .dahiraNames {
+  padding-top: 18px;
+  border-top: 1px solid #ad844b77;
+}
+#events > div:first-child > span {
+  display: block;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid #bc8634;
+}
+#give .giftCheck, #give .giftContact {
+  font: 500 .92rem/1.5 'DM Sans', sans-serif;
+  overflow-wrap: anywhere;
+  color: #083d32;
+  margin: 14px 0;
+}
+#give .giftCheck {
+  padding: 12px;
+  background: #f4e7c5;
+  border-radius: 12px;
+}
+#give .giftContact { padding-top: 14px; border-top: 1px solid #ac844777 }
+#give :is(.giftCheck, .giftContact) a {
+  display: inline-block;
+  color: inherit;
+  max-width: 100%;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+#bulletins.noDahiraNotice:not(:target), #members .family > a[href="#give"] { display: none }
+html.nightK :is(#fridayVisit, #fridayVisit strong, #events > div:first-child > span, #give .giftContact, #give .giftCheck) { color: #ffe1a0 }
+html.nightK #give .giftCheck { background: #064537 }
+html.nightK #give .pay { background: #052e26; color: #fff7e6 }
+@media (max-width: 760px) {
+  #fridayHome { justify-content: center; margin-bottom: 16px; gap: 4px 10px }
+  #fridayHome strong { font-size: 1.32rem }
+  #fridayHome span { font-size: .88rem }
+}
