@@ -13,7 +13,7 @@
   const inBody=y>=$('.opening').offsetHeight
   if(index===last&&!!$('.languages a').hash===inBody)return
   last=index
-  $('.counter').textContent=String(index+1).padStart(2,'0')+' / 09'
+  $('.counter').textContent=String(index+1).padStart(2,'0')+' / '+String(sections.length).padStart(2,'0')
   const hash='#'+sections[index].id
   for(const link of links){
    if(link.hash===hash)link.setAttribute('aria-current','location')

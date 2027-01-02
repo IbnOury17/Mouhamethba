@@ -14,7 +14,7 @@ function count(){
  while(n<365&&f.format(d)!=='2/18'){d.setUTCDate(d.getUTCDate()+1);n++}
  return n<365?{n,date:d.toLocaleDateString(locale,{timeZone:'America/Detroit',month:'long',day:'numeric',year:'numeric'})}:null
 }
-const page=()=>location.hash.slice(1)
+const page=()=>currentView().slice(1)
 function countdown(){
  const c=count()
  if(!q('#kstTime'))return
@@ -22,10 +22,10 @@ function countdown(){
 }
 function magalPage(){
  return '<div class="kstTop"><div><div class="kstKicker">18 SAFAR &nbsp; '+star+' &nbsp; TOUBA · DETROIT</div><h1>'+magal()+'</h1><p>'+L(stories[0][4][2][2])+'</p><div id="kstTime"></div><a class="kstBtn" href="#history-bamba">'+L('The story of the exile|Le récit de l’exil|Gàddaay gi')+' ↗</a></div>'+cover('media/36.jpeg','Touba')+'</div>'+
- '<div class="kstPaper"><div class="kstKicker">KEUR SERIGNE TOUBA · DETROIT</div><h2>'+L('Gathering in gratitude|Se réunir dans la gratitude|Sant Yàlla ci ndaje mi')+'</h2><p>'+L('The Magal commemorates the departure of Cheikh Ahmadou Bamba into exile in 1895. In remembrance of his steadfast devotion to Allah, we gather for prayer, recitation of Khassidas and service to one another.|Le Magal commémore le départ en exil de Cheikh Ahmadou Bamba en 1895. En souvenir de sa dévotion à Allah, nous nous réunissons pour prier, réciter les Khassidas et servir notre prochain.|Màggal gi dafay fàttali gàddaayu Seriñ Tuubaa ci 1895. Dañuy daje, julli, jàng xasida yi te di jàppalante.')+'</p><div class="kstCards">'+
- [[L('Detroit schedule|Programme à Détroit|Tëralinu Detroit'),L('The local date, time and venue await confirmation. The countdown follows the estimated lunar calendar.|Date, heure et lieu à confirmer. Le compte à rebours suit le calendrier lunaire estimé.|Bés bi, waxtu wi ak bérab bi dañuy xaar ndigal.'),'<a href="#events">'+L('Event calendar|Calendrier|Arminaat')+' ↗</a>'],
- [L('Lend a hand|Devenir bénévole|Jàppale'),L('Offer your time to welcome guests, prepare meals or help the team clean up.|Aidez à accueillir les invités, préparer les repas ou ranger la salle.|Jàppale ci teral gan yi, togg walla set-setal.'),'<button id="kstHelp">'+L('Volunteer by email|Proposer mon aide|Jàppale ci email')+' ↗</button>'],
- [L('Livestream|En direct|Ci saa si'),L('No broadcast is confirmed yet. Revisit the 2026 Detroit celebration on Touba USA TV.|Aucun direct confirmé. Retrouvez le Magal 2026 de Détroit sur Touba USA TV.|Amul ndigal ci siiwal gi. Seetaan Màggalu Detroit 2026 ci Touba USA TV.'),'<a href="https://youtu.be/IPfltLT8sFU" target="_blank" rel="noopener">▶ Detroit 2026</a>']].map(([h,p,a],i)=>'<div><small>0'+(i+1)+' '+star+'</small><h3>'+h+'</h3><p>'+p+'</p>'+a+'</div>').join('')+'</div>'+
+ '<div class="kstPaper"><div class="kstKicker">KEUR SERIGNE TOUBA · DETROIT</div><h2>'+L('Giving thanks to Allah in Detroit|Rendre grâce à Allah à Détroit|Sànt Yàlla fii ci Detroit')+'</h2><p>'+L('In Touba, a pilgrim arrives at the door and a family welcomes them to the table. We know this generous sharing of food as berndé. Here in Detroit we share in the same thanksgiving when we recite the Holy Qur’an, gather for the Khassidas of Khadimou Rassoul and make room at our table for a guest. May Allah accept our worship and our hospitality. Āmīn.|À Touba, un pèlerin se présente à la porte et une famille lui fait place à sa table. Nous appelons berndé cette généreuse offrande de nourriture. Ici à Détroit, nous prenons part à la même action de grâce lorsque nous récitons le Saint Coran et les khassaïdes de Khadimou Rassoul, et accueillons un hôte à notre table. Qu’Allah accepte nos actes d’adoration et notre hospitalité. Āmīn.|Ci Tuubaa, bu gan agsee ci bunt bi, waa kër gi dalal ko, séddoo ak moom seen ñam. Loolu lanuy wooye bernde. Fii ci Detroit itam, danuy bokk ci sànt Yàlla googu, di jàng Alxuraan ak xasaayidi Xaadimu Rasuul, di teral gan yi. Yal na Yàlla nangu sunu jaamu ak sunu teranga. Aamiin.')+'</p><div class="kstCards">'+
+ [[L('Our gathering in Detroit|Notre rencontre à Détroit|Sunu ndaje ci Detroit'),L('The countdown estimates 18 Safar. Please wait for the Dahira to confirm the date, time and place of our gathering before traveling.|Le décompte donne une estimation du 18 Safar. Avant de vous déplacer, attendez que le dahira confirme la date, l’heure et le lieu de notre rencontre.|Bésub 18 Safar bi ñu wone fii, yaakaar la. Bala ngeen di jóge, xaarleen ba daayira bi yégle bés bi, waxtu wi ak bérabu ndaje mi.'),'<a href="#events">'+L('Event calendar|Calendrier|Arminaat')+' ↗</a>'],
+ [L('Khidma at the Magal|La khidma au Magal|Liggéey ci Màggal gi'),L('Welcome a guest, serve a meal or stay to help put the room in order. We pray that Allah accepts every act of service, even one that only He sees.|Accueillir un hôte, servir un repas ou rester pour ranger la salle, autant de façons de servir. Qu’Allah accepte chaque geste, même celui que Lui seul voit.|Dalal gan, séddale ñam walla des ngir set-setal, lépp bokk na ci liggéey bi. Yal na Yàlla nangu jëf ju nekk, doonte kenn gisuko lu dul Moom.'),'<button id="kstHelp">'+L('Volunteer by email|Proposer mon aide|Jàppale ci email')+' ↗</button>'],
+ [L('Our Magal in 2026|Notre Magal de 2026|Sunu Màggalu 2026'),L('Join us in remembering the 2026 Magal in Detroit on Touba USA TV. The Dahira has yet to confirm a livestream for our next gathering.|Retrouvez notre Magal de 2026 à Détroit sur Touba USA TV. Le dahira n’a pas encore confirmé de retransmission en direct pour la prochaine rencontre.|Seetaanleen Màggalu Detroit gu 2026 ci Touba USA TV. Daayira bi biralul léegi ndax dinañu wone ndaje mi ci topp ci saa si.'),'<a href="https://youtu.be/IPfltLT8sFU" target="_blank" rel="noopener">▶ Detroit 2026</a>']].map(([h,p,a],i)=>'<div><small>0'+(i+1)+' '+star+'</small><h3>'+h+'</h3><p>'+p+'</p>'+a+'</div>').join('')+'</div>'+
  '<a class="kstArchive" href="#grand-magal"><img loading="lazy" src="'+photoFiles['1-0']+'" alt=""><span><small>DETROIT · 2026</small><strong>'+L('The Magal in pictures|Le Magal en images|Nataali Màggal gi')+' ↗</strong></span></a><a class="kstLine" href="#videos">'+L('Explore the video archive|Voir les vidéos|Seetaan widewo yi')+' →</a></div>'
 }
 function timeline(){return '<div id="lineage"></div>'}
@@ -44,9 +44,8 @@ function draw(){
  mountLineage(q("#lineage"))
 }
 function links(){
- if(!q('#communityList a[href="#discover"]'))q('#communityList a').insertAdjacentHTML('afterend','<a href="#discover">'+discover()+'</a><a href="#magal">'+magal()+'</a>')
+ if(!q('#communityList a[href="#discover"],#communityList a[data-destination="discover"]'))q('#communityList a').insertAdjacentHTML('afterend','<a href="#discover">'+discover()+'</a><a href="#magal">'+magal()+'</a>')
  q('#horizon a').href='#magal'
- if(!q('#journey .kstBtn'))q('#journey').insertAdjacentHTML('beforeend','<a class="kstBtn" href="#discover">'+discover()+' →</a>')
 }
 function tools(){
  const host=q('#toolsK')
@@ -58,25 +57,19 @@ function tools(){
  })
  add(L('Share & QR code|Partager et QR code|Séddoo ak QR'),()=>{
  show('<div class="kstDialog"><h2>Keur Serigne Touba</h2><img src="touba-qr.svg" width="228" alt="QR · mouhamethba.com/touba/"><p>'+base+'</p><a href="touba-qr.svg" download>QR ↓</a> · <a href="touba-card.pdf" target="_blank">'+L('Print|Imprimer|Móol')+' ↗</a><button id="kstShare">'+L('Share link|Partager|Séddoo')+'</button></div>')
- q('#kstShare').onclick=async e=>{const b=e.currentTarget;try{if(navigator.share)return await navigator.share({title:document.title,url:base+(location.hash==='#discover'?location.search:'')+location.hash});await navigator.clipboard.writeText(base+(location.hash==='#discover'?location.search:'')+location.hash);b.textContent='✓ '+L('Copied|Copié|Duppi')}catch(err){if(err.name!=='AbortError')b.textContent=base+(location.hash==='#discover'?location.search:'')+location.hash}}
+ q('#kstShare').onclick=async e=>{const b=e.currentTarget;try{if(navigator.share)return await navigator.share({title:document.title,url:location.href});await navigator.clipboard.writeText(location.href);b.textContent='✓ '+L('Copied|Copié|Duppi')}catch(err){if(err.name!=='AbortError')b.textContent=location.href}}
  })
  add(L('Give feedback|Votre avis|Sa xalaat'),()=>{
  show('<form class="kstDialog" id="kstFeedback"><h2>'+L('Your feedback|Votre avis|Sa xalaat')+'</h2><label>'+L('What worked well? What would you change?|Que garder ou améliorer ?|Lan nga bëgg nu soppi ?')+'<textarea maxlength="900" rows="6" required></textarea></label><button>'+L('Open email draft|Ouvrir le courriel|Ubbi email')+' ↗</button><p>FKRM2021@outlook.com</p></form>')
- q('#kstFeedback').onsubmit=e=>{e.preventDefault();location.href='mailto:FKRM2021@outlook.com?subject=Keur%20Serigne%20Touba%20%E2%80%94%20Website%20feedback&body='+encodeURIComponent(document.title+'\n'+base+(location.hash==='#discover'?location.search:'')+location.hash+'\n\n'+q('#kstFeedback textarea').value)}
+ q('#kstFeedback').onsubmit=e=>{e.preventDefault();location.href='mailto:FKRM2021@outlook.com?subject=Keur%20Serigne%20Touba%20%E2%80%94%20Website%20feedback&body='+encodeURIComponent(document.title+'\n'+location.href+'\n\n'+q('#kstFeedback textarea').value)}
  })
 }
-function route(){links();draw();document.querySelectorAll('#quickK a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function route(){links();draw();document.querySelectorAll('#quickK a').forEach(a=>{if((a.dataset.destination||a.hash.slice(1)||'home')===siteKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 window.addEventListener('hashchange',route)
 langD.addEventListener('change',()=>{tools();route()})
 window.addEventListener('communityready',()=>queueMicrotask(links))
 setInterval(()=>{countdown();links()},60000)
 tools();route()
-const intro=document.createElement('div')
-intro.id='kstIntro';intro.setAttribute('aria-hidden','true')
-intro.innerHTML='<img src="media/9.png" alt=""><span>Keur Serigne Touba</span><small>D E T R O I T</small>'
-if(!location.hash&&!sessionStorage.getItem('kstWelcome')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- sessionStorage.setItem('kstWelcome','1');document.body.append(intro);setTimeout(()=>intro.remove(),1550)
-}
 let y=null,x,armed=false
 const pull=document.createElement('div')
 pull.id='kstPull';document.body.append(pull)

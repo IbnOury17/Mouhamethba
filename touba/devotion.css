@@ -1,0 +1,68 @@
+/* The supplication sits within a double gilt mihrab. */
+.opening h1{font-size:clamp(3.05rem,6.25vw,6rem);line-height:1.02}
+.opening .words,.opening .arch{min-width:0}
+.verse{margin:0;position:relative;padding:16% 7% 9%;color:var(--gold);border:1px solid #f1cf8f;border-radius:50% 50% 13px 13px / 49% 49% 13px 13px;background:radial-gradient(ellipse at 50% 14%,#165442,#03362e 70%);box-shadow:0 0 0 7px #01342e,0 0 0 8px #e8c485af,0 24px 57px #011c1a80}
+.verse::before{content:'';position:absolute;inset:8px;border:1px solid #e9c99855;border-radius:inherit;pointer-events:none}
+.ornament{display:flex;align-items:center;justify-content:center;gap:.45em;margin-bottom:12px;font:2rem/1 EB,serif}
+.ornament::before,.ornament::after{content:'';height:1px;width:14%;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{transform:scaleX(-1)}
+.arabic{font:clamp(2.6rem,4.05vw,4.75rem)/1.52 Amiri,serif;color:#ffe1a5}
+.verse figcaption{margin:12px auto 0;color:#fff8e6}
+.verse figcaption p{font-size:clamp(1.2rem,1.68vw,1.56rem);max-width:28ch;margin:0 auto 22px}
+.verse figcaption span{display:inline-block;padding-top:13px;color:#f3d394;font-size:.82rem;border-top:1px solid #e6bb6f55;letter-spacing:.04em;line-height:1.6}
+#terms,.entry{scroll-margin-top:90px}
+#terms:focus,.entry:focus{outline-offset:5px}
+.lexicon{margin:0 0 48px}
+.lexicon .eyebrow{margin-bottom:15px}
+.lexicon div+div{display:flex;flex-wrap:wrap;gap:8px}
+.lexicon a{border-radius:30px;border:1px solid var(--line);padding:9px 15px;font-weight:700;font-size:.9rem;background:var(--light)}
+.lexicon a:hover,.lexicon a:focus-visible{background:var(--ink);color:var(--ivory)}
+dl{margin:0 0 22px}
+.entry{padding:16px 0 16px 23px;position:relative}
+.entry::before{position:absolute;content:'';inset:20px auto 18px 0;width:1px;background:var(--line)}
+.entry:target{background:#dca94412}
+.entry:target::before{width:3px;background:#c09547}
+.entry + .entry{margin-top:10px}
+dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+dt dfn{font:500 2.1rem/1.15 EB,Georgia,serif;letter-spacing:-.025em}
+.large dt dfn{font-size:2.55rem}
+dt small,dt span{color:var(--muted)}
+dt span{margin-left:auto;font:1.95rem/1.5 Amiri,serif}
+dt small{font-size:.95rem}
+dd{margin:9px 0 0}
+.entry p{margin:0}
+@media(prefers-reduced-motion:no-preference){
+.verse{animation:first .7s .08s ease-out both}
+.lexicon a{transition:color .16s,background-color .16s}
+}
+@media(max-width:950px){
+.opening .arch{margin-inline:1%}
+.verse{padding:22% 6% 10%}
+.arabic{font-size:4.6vw}
+}
+@media(max-width:720px){
+header{flex-wrap:wrap}
+.opening{padding-bottom:39px}
+.opening h1{font-size:clamp(2.6rem,11vw,4rem)}
+.opening .arch{width:min(94%,380px);margin:auto}
+.verse{padding:18% 8% 8%}
+.ornament{margin-bottom:10px}
+.arabic{font-size:clamp(1.85rem,9vw,2.7rem)}
+.verse figcaption{margin-top:6px}
+.verse figcaption p{margin-bottom:12px;font-size:1.18rem}
+.verse figcaption span{font-size:.76rem}
+.entry{padding-left:16px}
+dt{gap:5px 12px}
+dt dfn{font-size:1.85rem}
+dt span{font-size:1.65rem}
+.lexicon{margin-bottom:28px}
+}
+@media print{
+.arch,.verse{display:block;position:static;box-shadow:none;border:0;background:none;width:100%;padding:0;margin:0}
+.verse::before,.ornament,.arch svg,.lexicon{display:none}
+.verse .arabic,.verse figcaption,.verse figcaption span{color:#111}
+.verse .arabic{font-size:24pt}
+.verse figcaption p{max-width:65ch;margin-bottom:0}
+.verse figcaption span{border:0;padding:0}
+.entry,.verse{break-inside:avoid}
+}

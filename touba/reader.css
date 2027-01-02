@@ -117,3 +117,6 @@ h1{font-size:36pt}h2{font-size:23pt;break-after:avoid}article p{font-size:13pt!i
 .bismillah{font:400 clamp(1.85rem,3vw,2.7rem)/1.7 Amiri,serif;color:#f5d695;text-align:left;margin:0 0 10px}
 @media(max-width:720px){.bismillah{text-align:center}.opening{padding-top:20px}.opening p{font-size:1.27rem}}
 @media print{.bismillah{color:#111}}
+
+@view-transition {navigation:auto}
+@media (prefers-reduced-motion: reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}

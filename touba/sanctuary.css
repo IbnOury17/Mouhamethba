@@ -1,0 +1,143 @@
+/* Geometry and typography shared across the public sections. */
+:root{--k-green:#043d33;--k-gold:#e6ba68;--k-paper:#fff9eb;--tile:url('lattice.svg')}
+[data-inactive],#memories [hidden],#memories #communityHub,#media #tvNav,#media #toubaTV,.hero .label,#atAGlance,#featured[data-confirmed=no],#featured[data-confirmed=yes]~#notices,#prayers #friday:empty{display:none!important}
+body{overflow-x:clip}
+html{scroll-padding-top:98px}
+#communityList{max-height:min(74vh,610px);overflow-y:auto;overscroll-behavior:contain;padding:12px 19px}
+#communityList a{padding-block:11px}
+header a[aria-current=page]:not(.brand),nav a:focus-visible{color:#805114;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c48f38}
+header>.btn.gold{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+nav details summary{cursor:pointer}
+#quickK a[aria-current=page] svg{stroke:#ffdb90}
+.hero{isolation:isolate;padding:clamp(52px,5.3vw,100px) 7% clamp(102px,8.3vw,176px);grid-template-columns:1.02fr .98fr;gap:5.5vw;background:radial-gradient(ellipse at 76% 55%,#12614f 0%,transparent 56%),linear-gradient(118deg,#032b26,#033b32)}
+.hero>.rosette{display:none}
+.hero:after,.pageWelcome:after,#doors:after{display:block;content:'';position:absolute;inset:0;z-index:-1;width:auto;height:auto;pointer-events:none;transform:none;border:0;background:var(--tile) center/128px;mask-image:linear-gradient(95deg,transparent 26%,#000 87%);opacity:.22}
+.hero .copy{max-width:670px}
+.hero .invocation{margin:0 0 10px;font-size:clamp(2.3rem,3vw,3.4rem);line-height:1.45}
+.hero .actions .outline{display:inline-flex;gap:.5em;align-items:center}
+.hero .actions .outline:after{content:"↗";font-size:.87em}
+.hero .meaning{display:block;font:italic 500 clamp(.97rem,1.17vw,1.24rem)/1.4 'EB Garamond',serif;color:#fae7bc;max-width:52ch;text-wrap:balance}
+.hero h1{font-size:clamp(3.2rem,5.28vw,6.7rem);letter-spacing:-.04em;line-height:1.01;margin:clamp(20px,2vw,36px) 0}
+.hero p{line-height:1.65;font-size:clamp(1rem,1.12vw,1.23rem);max-width:54ch;color:#f8f2df;margin-bottom:20px}
+.hero .archFrame{max-width:580px;padding:4px;background:linear-gradient(132deg,#c5903c,#fff1bb 30%,#cb953c 62%,#f5d490);border:1px solid #eac06c;border-radius:50% 50% 10px 10px/49% 49% 10px 10px;box-shadow:0 0 0 7px #043a32,0 0 0 8px #e5bf73,0 0 0 14px #073f3488,0 0 0 15px #e9c17655,0 22px 64px #001d1970}
+.hero .archFrame:before,.hero .archFrame:after{position:absolute;content:'';width:35px;height:35px;top:auto;bottom:-18px;left:-18px;inset-inline-start:-18px;background:#053a31 var(--tile) center/76px;clip-path:polygon(50% 0,70% 21%,100% 21%,93% 50%,100% 80%,70% 80%,50% 100%,30% 80%,0 80%,7% 50%,0 21%,30% 21%);display:block;border:none;border-radius:0;animation:none}
+.hero .archFrame:after{left:auto;right:-18px}
+#vista{aspect-ratio:1.07}
+#vista .slideBar{justify-content:flex-end;bottom:4%;right:4%}
+#pausePic{backdrop-filter:blur(7px)}
+#vista .landscapes:after{background:linear-gradient(0deg,#001d1855,transparent 24%)}
+html[data-page=home] #prayers{position:relative;z-index:1;margin:-54px 6% 58px;padding:24px 3% 21px;box-shadow:0 20px 48px #052e2612;border-color:#d6b478}
+html[data-page=home] #prayers :is(#friday,#prefsBtn,#monthBtn,#monthTable),html[data-page=home] #times small{display:none!important}
+html[data-page=home] #times>div{padding:12px 4px}
+html[data-page=home] #calcNote{font-size:.8rem}
+.prayerRoutes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid #cdac725e;padding-top:15px;margin-top:16px}
+.prayerRoutes a,.reciteMore{font-weight:600;text-decoration:none;color:var(--k-green)}
+.prayerRoutes a span{color:#885b17;padding-left:5px}
+.prayerRoutes a:hover,.reciteMore:hover,#heritage a:hover{color:#976120}
+#doors{padding:clamp(48px,5vw,80px) 7%}
+#doors:after{mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);opacity:.15}
+#doors .rosette{opacity:.08}
+#doors h2{margin:0 0 42px}
+#doors h2:before,.gilded{content:'';display:block;width:54px;height:54px;background:var(--tile) 50% 50%/120px;margin:0 auto 15px}
+#memories{padding:clamp(40px,5vw,82px) 7%;background:linear-gradient(155deg,#fffbef,#faedcb)}
+#memories :is(#localStories,#toubaTV){padding:0;margin:0;border:none;background:transparent}
+#memories :is(#localStories>.label,#localStories>h2,.tvHead,#albumMI,.oldArchive,#posterHistory,.memoryGrid){display:none!important}
+#memories .eventShelf,#memories #toubaTV .filmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,25px);margin:24px 0}
+#memories #localStories .eventShelf a{aspect-ratio:1.35;grid-column:auto}
+#memories .filmGrid button,#memories .filmGrid button:first-child{display:block;grid-column:auto;text-align:left}
+#memories .filmGrid button .filmMeta{padding:16px}
+#memories .filmGrid .stillFrame{aspect-ratio:16/9}
+#memories .filmGrid button strong{font-size:1.34rem}
+.memoriesBar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.memoriesBar h2,#heritage h2{font:500 clamp(2.5rem,4vw,4.8rem)/1 'EB Garamond',serif;margin:8px 0 0}
+.memoriesBar small,.pageWelcome>span{letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;font-weight:700;color:#855111}
+.memoryChoice{display:flex;padding:4px;border:1px solid #c9954b;border-radius:30px}
+.memoryChoice button{padding:10px 22px;border-radius:30px;cursor:pointer;color:inherit;font-size:.96rem;font-weight:600}
+.memoryChoice button[aria-pressed=true]{background:var(--k-green);color:var(--k-paper)}
+.pageWelcome{position:relative;isolation:isolate;text-align:center;padding:clamp(38px,4vw,62px) 6% clamp(42px,5vw,76px);overflow:hidden;background:linear-gradient(125deg,#022b25,#064437);color:var(--k-paper)}
+.pageWelcome:after{opacity:.16;mask-image:linear-gradient(90deg,#000,transparent 37%,transparent 63%,#000)}
+.pageWelcome>span{color:#ffdb95}
+.pageWelcome h1{color:var(--k-paper);font:500 clamp(2.55rem,5vw,5.7rem)/1.05 'EB Garamond',serif;margin:16px auto;max-width:24ch;text-wrap:balance}
+.pageWelcome p{font:400 clamp(1rem,1.17vw,1.23rem)/1.7 'DM Sans',sans-serif;color:#fff2d7;max-width:68ch;margin:0 auto;text-wrap:pretty}
+html[data-page=prayers] #prayers{margin:42px auto 60px;width:min(90%,1300px)}
+html[data-page=events] #events{display:block;margin:36px auto;padding:0;width:min(88%,1140px)}
+html[data-page=events] #events>div:first-child{display:none}
+#events summary{cursor:pointer;font:500 2.05rem/1.2 'EB Garamond',serif}
+#events details{width:100%;max-width:none;margin:0}
+html[data-page=events] #events .split{margin-block:24px;align-items:center}
+html[data-page=events] #events details[open]{position:static}
+#horizon{margin:0}
+.listening #media{min-height:auto;padding-block:44px}
+.reciteMore{display:block;width:fit-content;margin:30px auto}
+#gallery #localStories>h1{font-size:clamp(2.45rem,4vw,4.2rem);margin:20px auto}
+#heritage{padding-block:42px;display:grid;grid-template-columns:1fr 1fr;gap:0 4%;scroll-margin-top:110px}
+#heritage h2{margin-bottom:22px;grid-column:1/-1}
+#heritage a{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:8px;color:inherit;border-bottom:1px solid #d2b274;text-decoration:none;font:500 1.55rem/1.12 'EB Garamond',serif}
+#heritage a:after{content:'↗';font:500 1rem 'DM Sans';color:#a97925}
+.siteTools{background:#032e28;text-align:center;color:#fff7e5;padding:16px 5%;border-top:1px solid #cdac72;margin:0}
+.siteTools summary{display:list-item;width:fit-content;margin:auto;cursor:pointer;color:#f4d499;font:500 .92rem 'DM Sans',sans-serif}
+.siteTools summary:after{display:none}
+footer{gap:18px;flex-wrap:wrap}
+body:not(.storyMode) #stories:empty{display:none}
+html.nightK :is(.prayerRoutes a,.reciteMore,.memoriesBar small,.memoryChoice button){color:#ffe0a1}
+html.nightK .memoryChoice button[aria-pressed=true]{background:#ffdf90;color:#073c32}
+@media(min-width:951px) and (max-width:1265px){header .brand div{display:none}header,.storyMode header{padding-inline:3%;gap:14px}}
+@media(max-width:950px){
+  .hero{grid-template-columns:1.15fr 1fr;padding-inline:5%}
+  .hero h1{font-size:5.6vw}.hero .meaning{font-size:1rem}
+  .hero .copy p{font-size:1rem}
+  #communityList{max-height:none}
+  nav.open{overflow-y:auto;max-height:calc(100dvh - 148px)}
+  #memories .eventShelf span{font-size:1.36rem}
+  #memories #localStories .eventShelf a{aspect-ratio:.85}
+}
+@media(max-width:720px){
+  html{scroll-padding-top:78px}
+  .hero{gap:35px;padding:30px 5% 74px}
+  .hero .copy .invocation{font-size:clamp(1.86rem,7.7vw,2.42rem);line-height:1.4}
+  .hero .actions .btn{padding:13px 14px;font-size:.88rem}
+  .hero .actions .outline:after{display:none}
+  .hero .actions{gap:8px}
+  html[lang=fr] .hero .actions .btn{font-size:.84rem;padding-inline:11px}
+  .hero .meaning{max-width:37ch;margin:auto;font-size:1rem}
+  .hero h1{font-size:clamp(2rem,10.85vw,3.55rem);line-height:1.01;margin:17px auto 14px}
+  .hero p{margin-bottom:14px;line-height:1.55}
+  .hero #fridayHome{gap:4px 9px}
+  #fridayHome span{font-size:.86rem}
+  .hero .archFrame{width:88%;border-radius:50% 50% 8px 8px/60% 60% 8px 8px;box-shadow:0 0 0 4px #043a32,0 0 0 5px #e5bf73,0 0 0 10px #073f3488,0 0 0 11px #e9c17655}
+  #vista{aspect-ratio:1.35}
+  .hero:after{mask-image:linear-gradient(0deg,#000 8%,transparent 62%);background-size:82px}
+  html[data-page=home] #prayers{margin:-30px 4% 38px;padding:20px 14px}
+  .prayerRoutes{gap:8px 18px;font-size:.89rem}
+  #memories{padding:38px 5%}
+  #memories .eventShelf,#memories #toubaTV .filmGrid{display:flex;overflow:auto;scroll-snap-type:x mandatory;padding:0 2px 10px;scrollbar-width:thin;scrollbar-color:#cda95c transparent}
+  #memories #localStories .eventShelf a,#memories #toubaTV .filmGrid button{scroll-snap-align:start;flex:0 0 83%;aspect-ratio:1.17}
+  #memories #toubaTV .filmGrid button{aspect-ratio:auto}
+  #memories .eventShelf a span{font-size:1.6rem}
+  #heritage{grid-template-columns:1fr}
+  .pageWelcome h1{font-size:clamp(2.22rem,9.8vw,3.6rem)}
+  .pageWelcome p{font-size:1rem}
+  .pageWelcome>span{font-size:.68rem}
+  .siteTools{padding-block:19px}
+  #communityList{position:static;min-width:auto}
+  .siteTools button{font-size:.86rem}
+  footer a{overflow-wrap:anywhere}
+}
+@media(max-width:380px){.hero .btn{padding-inline:12px}header,.storyMode header{padding-inline:3%;gap:5px}header .mark{width:80px}}
+/* Native cross-document transitions with a quiet fallback for older browsers. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  header{view-transition-name:site-header}
+  #quickK{view-transition-name:shortcuts}
+  ::view-transition-old(root){animation:quietOut .18s ease-out both}
+  ::view-transition-new(root){animation:quietIn .38s cubic-bezier(.19,.67,.28,1) both}
+  .pageWelcome>*:not(.gilded),.memoriesBar,.welcomeTop>div{animation:quietIn .54s ease-out backwards}
+  .memoryChoice button,#heritage a,.prayerRoutes a{transition:color .25s,background .3s}
+  #memories :is(.eventShelf,.filmGrid){animation:quietIn .36s ease-out}
+  @keyframes quietIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes quietOut{to{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+

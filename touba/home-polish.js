@@ -23,15 +23,15 @@
       setText(id + ' span', friday)
     }
     setText('#visit > div:first-child > p', t(
-      'As-salāmu ʿalaykum. We welcome you and your family to join us for Jumu’ah. For other gatherings, call the Dahira to confirm the time and location.',
-      'As-salāmu ʿalaykum. Nous vous accueillons avec votre famille pour la prière du vendredi. Pour les autres rencontres, appelez le dahira pour confirmer le lieu et l’heure.',
-      'Asalaamu maalekum. Dalal ak jàmm, yaw ak sa njaboot, ci julli àjjuma. Ngir yeneen ndaje yi, wooteel ci daayira bi ngir xam waxtu wi ak bérab bi.'
+      'Please join us for Jumu’ah at Keur Serigne Touba. If this is your first visit or you wish to attend another gathering, call the Dahira. We will be glad to guide you.',
+      'Retrouvons-nous à Keur Serigne Touba pour la prière du vendredi. Pour une première visite ou une autre rencontre, appelez le dahira. Nous serons heureux de vous guider.',
+      'Ñëwal nu bokk julli àjjuma ci Keur Serigne Touba. Su dee sa ñëw gu jëkk la walla bëgg nga bokk ci beneen ndaje, wooteel ci daayira bi. Dinañu la gindi ak mbégte.'
     ))
     setText('#contact h3', 'Khadimur Rassul Islamic Center of Michigan')
     const names = t(
-      'Our Detroit Mouride community, the Dahira, is also known as Touba Michigan. We gather at Keur Serigne Touba, the Islamic center that Fondation Cheikh Ahmadou Bamba helped establish.',
-      'Notre communauté mouride de Detroit, le dahira, est aussi connue sous le nom de Touba Michigan. Nous nous réunissons à Keur Serigne Touba, le centre islamique que la Fondation Cheikh Ahmadou Bamba a aidé à créer.',
-      'Sunu daayiray murid yi ci Detroit, ñu ngi koy wooye itam Touba Michigan. Ci Keur Serigne Touba lanuy daje, kër gi Fondation Cheikh Ahmadou Bamba jàppale ci sampam.'
+      'Our Detroit dahira is also known as Touba Michigan. In May 2014, the Foundation Khadimu Rassul of Michigan (FKRM) acquired our home on Schoolcraft Road. Here at Keur Serigne Touba we gather to worship Allah.',
+      'Notre dahira de Detroit porte aussi le nom de Touba Michigan. En mai 2014, la Foundation Khadimu Rassul of Michigan (FKRM) a acquis notre maison de Schoolcraft Road. C’est ici, à Keur Serigne Touba, que nous nous réunissons pour adorer Allah.',
+      'Sunu daayira ci Detroit, ñu ngi koy wooye itam Touba Michigan. Ci weeru me 2014 la Foundation Khadimu Rassul of Michigan (FKRM) jënd sunu kër gi ci Schoolcraft Road. Fii ci Keur Serigne Touba lanuy daje ngir jaamu Yàlla.'
     )
     document.querySelectorAll('.dahiraNames').forEach(p => { p.textContent = names })
     setText('#events > div:first-child > span', t(
@@ -41,13 +41,13 @@
     ))
     setText('#ask span', t('Ask about this date', 'Se renseigner sur cette date', 'Laajal bés bii'))
     setText('#members .family > p > span', t(
-      'Join us for Friday prayer at 2 PM or listen to a Khassida from home.',
-      'Retrouvons-nous le vendredi à 14 h pour la prière ou écoutez une khassida chez vous.',
-      'Ñëwal julli àjjuma ci 14 h walla déglu xasida ci kër ga.'
+      'Join us for Jumu’ah at 2 PM. Wherever we are, may Allah unite our hearts in His remembrance.',
+      'Retrouvons-nous le vendredi à 14 h pour la prière. Où que nous soyons, qu’Allah unisse nos cœurs dans Son rappel.',
+      'Ñëwal nu bokk julli àjjuma ci 14 h. Fu nu mana nekk, na Yàlla boole sunuy xol ci fàttaliku ko.'
     ))
 
     // The treasurer has not supplied a verified account display name or campaign total.
-    setText('#give .pay > b:first-child', t('Your gift', 'Votre don', 'Sa adiya'))
+    setText('#give .pay > b:first-child', t('Your gift to the Dahira', 'Votre don au dahira', 'Sa adiya ci daayira bi'))
     setText('#give .pay > p > span', t(
       'Enter the amount and purpose in your payment app.',
       'Indiquez le montant et le motif dans votre application de paiement.',

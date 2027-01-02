@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffd886" stroke-linejoin="round">
+<defs><g id="rose">
+<path d="M-25-10.36H-10.36V-25L0-14.64L10.36-25V-10.36H25L14.64 0L25 10.36H10.36V25L0 14.64L-10.36 25V10.36H-25L-14.64 0Z" stroke-width="1.2"/>
+<path d="M-7-7H7V7H-7ZM-10 0L0-10L10 0L0 10Z" stroke-width=".75"/>
+<path d="M-25-10.36L-35-35L-10.36-25L0-50L10.36-25L35-35L25-10.36L50 0L25 10.36L35 35L10.36 25L0 50L-10.36 25L-35 35L-25 10.36L-50 0Z" stroke-width=".7"/>
+</g></defs>
+<use href="#rose" x="60" y="60"/><use href="#rose"/><use href="#rose" x="120"/><use href="#rose" y="120"/><use href="#rose" x="120" y="120"/>
+<path stroke-width=".8" d="M50 0L60 10L70 0M0 50L10 60L0 70M120 50L110 60L120 70M50 120L60 110L70 120M25 25L35 35M85 35L95 25M35 85L25 95M85 85L95 95"/>
+</svg>
